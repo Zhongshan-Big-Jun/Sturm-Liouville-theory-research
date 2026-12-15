@@ -1,0 +1,54 @@
+{
+	"checked_paths": [
+		".lean-verify/checks/1873233a1a2d6eab0d2431a3.json",
+		".lean-verify/checks/e59074af1f013f003e6f5142.json",
+		".lean-verify/checks/ef2098372e59be87b5c18df5.json",
+		"definitions.txt",
+		"lean/Well.lean",
+		"plan.json",
+		"runs/citation2/lean-verification-runs/257b5bd228634df79440dc9c9e1ffb9b/input-snapshot.json",
+		"runs/root2/lean-verification-runs/b887dde4524a477ab29d8cab2f0716f4/input-snapshot.json",
+		"stage/Well.lean",
+		"stage/brief.json",
+		"stage/sources/confirmation.md",
+		"stage/sources/originals.txt",
+		"stage/sources/search.txt"
+	],
+	"claim_results": [
+		{
+			"id": "fact:Well",
+			"reason": "The submitted fact, blind readback, definitions and elaborated theorem agree. The right-hand neighborhood excludes zero; the density, strict bounds, symmetry and monotonicity on both closed half-intervals are correct. Spectrum requires strict enumeration and exhaustiveness in both directions for all real integral-solution eigenvalues. Existence is explicit, and the inequality holds for every enumeration, with E(2)/E(1) corresponding to λ₃/λ₂. The exact moments are 1/16 and 0, giving derivative 9π²/4 > 0 for 4E(s,2)−9E(s,1) at zero. The proof establishes denominator positivity and enumeration uniqueness. It does not extend the ratio conclusion to the entire shape interval.",
+			"verdict": "APPROVED"
+		},
+		{
+			"id": "citation:BVE.Well.regular_first_variation",
+			"reason": "The supplied primary-source extracts support separated Dirichlet enumeration, simplicity, the negative normalized weight derivative, the free eigenpair and the integral-solution interpretation. The formal axiom correctly requires one family on a common two-sided neighborhood, with differentiation separately at zero for every index. The recorded pinned-library and public searches address the relevant spectral and variation results and disclose no callable equivalent. However, the confirmation's asserted positivity radius uses the supremum of h rather than its absolute supremum. That assertion is false for general continuous real h, so the documented application of the regularity hypotheses requires correction. The formal axiom itself needs no strengthening or weakening.",
+			"verdict": "CHANGES_REQUIRED"
+		},
+		{
+			"id": "coverage",
+			"reason": "The sole inventoried result and its supporting local lemmas have Lean coverage. The staged and reviewed Lean files are byte-identical and match both verified input snapshots and the machine coverage record. The recorded closure contains only the standard foundational axioms and the disclosed regular_first_variation premise; the status correctly remains LEAN_WITH_EXTERNAL_AXIOMS. The remaining unsupported mathematical assertion is the explicit positivity radius in the submitted citation confirmation, which is neither guaranteed by the formal axiom nor valid as written.",
+			"verdict": "CHANGES_REQUIRED"
+		}
+	],
+	"findings": [
+		{
+			"claims": [
+				"citation:BVE.Well.regular_first_variation",
+				"coverage"
+			],
+			"line": 5,
+			"path": "stage/sources/confirmation.md",
+			"problem": "The stated bound |s| < 1/(1+M), with M the supremum of h on [0,1], does not ensure positivity of 1+sh. For h(x)=−4x, M=0 and s=1/2 satisfies the bound, but 1+sh(x)=1−2x is negative on (1/2,1]. Thus Zettl's positive-weight hypothesis fails on the asserted neighborhood.",
+			"required_change": "Define M explicitly as max_{x∈[0,1]} |h(x)|. Then |s| < 1/(1+M) implies 1+sh(x) ≥ 1−|s|M > 0 uniformly, supplying the common two-sided neighborhood required by the axiom. No change to the Lean theorem or axiom is necessary."
+		}
+	],
+	"limitations": [
+		"All thirteen supplied snapshot digests were checked against the frozen packet. Independent Lean compilation and replay of the verification manifests were unavailable within the permitted inputs.",
+		"Source confirmation was checked against the supplied primary-source extracts, not independently retrieved publisher or arXiv pages.",
+		"Library-search assessment relies on the supplied commands, recorded outputs, package revisions and public-search account. Independent searches were outside the frozen-packet scope."
+	],
+	"packet_sha256": "c0e2e4d7d23fec2cad97951de302695d27c0907d0a25b624a1772634bfe04299",
+	"readback": "",
+	"verdict": "CHANGES_REQUIRED"
+}

@@ -1,0 +1,29 @@
+2026-12-15. Pinned package versions as in B2 below, same toolchain and imports environment. Additional exact scan:
+rg --no-ignore -ni -g '*.lean' -g '!**/.lake/build/**' -g '!**/.git/**' 'sturm.{0,3}liouville|eigenvalue.{0,25}(deriv|weight)|(deriv|weight).{0,25}eigenvalue|vibrating.?string|Dirichlet.{0,18}(eigen|mode)' lean-proof/.lake/packages
+lean-proof/.lake/packages\mathlib\Mathlib\Algebra\Lie\Weights\Basic.lean:47:lie character, eigenvalue, eigenspace, weight, weight vector, root, root vector
+lean-proof/.lake/packages\mathlib\Mathlib\Algebra\Lie\Weights\Basic.lean:209:  /-- The family of eigenvalues corresponding to a weight. -/
+lean-proof/.lake/packages\mathlib\Mathlib\Algebra\Lie\Weights\Basic.lean:284:lemma hasEigenvalueAt (χ : Weight R L M) (x : L) :
+
+These are Lie algebra weights, not spectral derivatives for a string. Public lookup: site:github.com leanprover Lean mathlib eigenvalue derivative weighted Sturm Liouville Dirichlet vibrating string formalization. No callable match found. General derivatives, sine/cosine identities, integral and order lemmas do exist and are used in Well.lean. The B2 local result does not give any weight derivative. Older search for related string results:
+2026-12-15. Lean 4.31, mathlib + pinned transitive packages. Commands from source root:
+rg --no-ignore -ni -g '*.lean' -g '!**/.lake/build/**' -g '!**/.git/**' PATTERN lean-proof/.lake/packages
+The patterns and match counts below include variants for spectrum, Sturm-Liouville, weighted string, Dirichlet eigenvalues and asymptotics. Reused mathlib limits and order facts, not a differential-operator spectral result. Public search: '"Sturm-Liouville" "Lean 4" formalization spectrum weighted Weyl Dirichlet', 'site:github.com Lean4 "SturmLiouville" vibrating string spectral asymptotics theorem Lean', and 'site:leanprover-community.github.io/mathlib4_docs eigenvalue Weyl Sturm Liouville Dirichlet string'. No matching external library located. karlesmarin/airy-bouncer-lean treats a different Airy potential, not arbitrary positive L∞ string weights on a finite interval.
+Local historical comparison (rg -ni 'Weyl|regular_growth|inf_ratio' lean-proof): SL/Weighted/MeasurableDDWeyl.lean:177,184 contains a related development for the project's own special boundary_eigenvalue, on bundled globally Measurable representatives with a complex solution structure (Model.lean:23,47). This is not an external library or an axiom authority. Its theorem is not of the cited type: no quantification over arbitrary a.e.-measurable representatives on Ioo or simultaneous exhaustiveness in the real solution convention below. Keep as a candidate for a separate strict port, not as a citation. External premise here is solely the independently published classical spectral theorem. No previous local verdict assumed.
+mathlib 8169 files
+mathlib fabf563a7c95a166b8d7b6efca11c8b4dc9d911f
+plausible 63045536fe95024e6c18fc7b48e03f506701c5bc
+LeanSearchClient c5d5b8fe6e5158def25cd28eb94e4141ad97c843
+importGraph 5c7542ed018c78194f1e2b903eaf6a792b74c03d
+proofwidgets 24b0d9dc081c5423f8eec7e866c441e5184f29d9
+aesop e3cb2f741431ce31bf73549fb52316a57368b06f
+Qq f46324995fca5f0483b742e4eb4daec7f4ee50d2
+batteries fa08db58b30eb033edcdab331bba000827f9f785
+Cli 92564e5770e4d09f2d86dfbf8ada1e9c715b384c
+sturm.?liouville|liouville.?sturm|dirichlet.?spectrum|weighted.?string|weyl.{0,32}(law|spectrum|asymptotic)|eigenval.{0,20}asymptotic : 0
+dirichlet.{0,36}eigen|eigen.{0,36}dirichlet|vibrating.?string|regular.?growth|weighted.?eigenval|spectral.?asymptot|weyl.?counting : 0
+tendsto_one_div_add_atTop_nhds_zero_nat|theorem le_of_tendsto.  : 9
+lean-proof/.lake/packages\mathlib\Mathlib\Topology\Separation\PerfectlyNormal.lean:105:              exact ge_of_tendsto' tendsto_one_div_add_atTop_nhds_zero_nat (fun n => (h n).2.le)
+lean-proof/.lake/packages\mathlib\Mathlib\Topology\Category\LightProfinite\Sequence.lean:30:    tendsto_one_div_add_atTop_nhds_zero_nat
+lean-proof/.lake/packages\mathlib\Mathlib\Topology\Order\OrderClosed.lean:136:theorem le_of_tendsto' {x : Filter β} [NeBot x] (lim : Tendsto f x (𝓝 a))
+lean-proof/.lake/packages\mathlib\Mathlib\MeasureTheory\Measure\Portmanteau.lean:713:      (fun _ ↦ by positivity) tendsto_one_div_add_atTop_nhds_zero_nat
+lean-proof/.lake/packages\mathlib\Mathlib\MeasureTheory\Measure\HasOuterApproxClosed.lean:227:              (fun _ ↦ Nat.one_div_pos_of_nat) tendsto_one_div_add_atTop_nhds_zero_nat F

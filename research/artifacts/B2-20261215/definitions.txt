@@ -1,0 +1,29 @@
+import Mathlib.Analysis.SpecificLimits.Basic
+import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
+import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.Ring
+
+open Set Filter MeasureTheory Topology
+noncomputable section
+
+namespace BVE
+
+def Admissible (L a b : ℝ) (w : ℝ → ℝ) : Prop :=
+  AEMeasurable w (volume.restrict (Ioo 0 L)) ∧
+  ∀ᵐ x ∂volume.restrict (Ioo 0 L), a ≤ w x ∧ w x ≤ b
+
+def Dirichlet (L : ℝ) (w : ℝ → ℝ) (μ : ℝ) : Prop :=
+  ∃ u v : ℝ → ℝ, ContinuousOn u (Icc 0 L) ∧ ContinuousOn v (Icc 0 L) ∧
+    u 0 = 0 ∧ u L = 0 ∧ (∃ x ∈ Ioo 0 L, u x ≠ 0) ∧
+    ∀ x ∈ Icc 0 L, u x = (∫ t in (0 : ℝ)..x, v t) ∧
+      v x = v 0 - μ * (∫ t in (0 : ℝ)..x, w t * u t)
+
+def Spectrum (L : ℝ) (w : ℝ → ℝ) (E : ℕ → ℝ) : Prop :=
+  StrictMono E ∧ ∀ μ, Dirichlet L w μ ↔ ∃ n, μ = E n
+
+def ratio (E : ℕ → ℝ) (n : ℕ) : ℝ := E (n + 1) / E n
+
+def Ratios (L a b : ℝ) : Set ℝ :=
+  {r | ∃ w E, Admissible L a b w ∧ Spectrum L w E ∧ ∃ n, r = ratio E n}
+
+end BVE

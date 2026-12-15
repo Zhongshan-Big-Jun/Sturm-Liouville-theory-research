@@ -1,0 +1,5 @@
+{
+  "file": "Main.lean",
+  "declaration": "BVE.regular_growth",
+  "expected_type": "∀ (L a b : ℝ) (w : ℝ → ℝ), 0 < L → 0 < a → a ≤ b →\n    BVE.Admissible L a b w → ∃ E : ℕ → ℝ, BVE.Spectrum L w E ∧ (∀ n, 0 < E n) ∧\n      ∃ c : ℝ, 0 < c ∧ Filter.Tendsto (fun n : ℕ => E n / ((n : ℝ) + 1)^2)\n        Filter.atTop (nhds c)"
+}

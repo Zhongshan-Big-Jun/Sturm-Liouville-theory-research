@@ -1,0 +1,50 @@
+{
+	"checked_paths": [
+		".lean-verify/checks/74e974c64e47e21f1b21c16e.json",
+		".lean-verify/checks/9b1a3bd05405821fa95e02a5.json",
+		".lean-verify/checks/b100402c38cd8da747ea5246.json",
+		"definitions.txt",
+		"lean/Main.lean",
+		"plan.json",
+		"runs/citation1/lean-verification-runs/1bd9ea9874b048c1bc59b404a888c354/input-snapshot.json",
+		"runs/theorem1/lean-verification-runs/c4fc22b951c04e9cb6f8bf03b0158764/input-snapshot.json",
+		"stage/Main.lean",
+		"stage/brief.json",
+		"stage/sources/confirmation.md",
+		"stage/sources/search.txt"
+	],
+	"claim_results": [
+		{
+			"id": "fact:B2",
+			"reason": "提交陈述、完整实际类型、定义及盲读一致。参数满足 L>0、0<a≤b，允许 a=b；密度仅在开区间上要求几乎处处可测和有界。实积分解要求闭区间连续、两端为零、内部非平凡，且两个积分恒等式对闭区间每一点成立。Spectrum 同时要求严格递增和全部实特征值的双向穷尽。compare_enum 通过强归纳比较两个枚举，交换角色后得到唯一性；successive 利用正的二次增长极限及相邻尺度因子趋于 1 得到所需极限。严格不等式、全体密度和相邻序号上的最大下界以及 1 不属于比值集合均具有正确极性。常密度 a 提供下确界逼近序列，包括 a=b 情形。结论不包含一致收敛速度。该证明明确依赖 BVE.regular_growth。",
+			"verdict": "APPROVED"
+		},
+		{
+			"id": "citation:BVE.regular_growth",
+			"reason": "按 confirmation.md 给出的归一化转述，取 p=1、q=s=0、r=w 的特化、实积分解与绝对连续系统的对应、分离 Dirichlet 边界、正性及编号转换在数学上相容。若所引原文确如转述，则 D=(1/π)∫√w 满足 0<D<∞，从 n/√λₙ→D 可以得到 E(k)/(k+1)²→D⁻²。该外部输入本身不直接断言相邻比值或其优化结论。search.txt 记载了固定版本、搜索表达式、命中数及相关候选差异。但是冻结材料仅提供归一化转述、少量引语和外部链接，没有包含足以独立核对关键原文陈述及其适用假设的来源快照。尤其无法从冻结原文独立确认 Theorem 4.3(ii) 的完整假设和结论，以及有关完整枚举与单重性的原文依据。因此本项要求的精确定位独立核验尚未满足。",
+			"verdict": "CHANGES_REQUIRED"
+		},
+		{
+			"id": "coverage",
+			"reason": "brief.json 仅登记 B2，未发现另行提交而遗漏的引理、反例或有限计算结论。两个辅助定理和主定理均包含在提交的 Lean 源中。两个 Main.lean 快照字节一致，与两次验证输入记录及机器覆盖记录的源码 SHA256 一致；定义、预期类型、实际类型、运行标识、语义标识及环境标识相互匹配。唯一登记的非标准公理 BVE.regular_growth 在主证明中用于提供完整正谱及二次增长，后续枚举比较、相邻比值极限和下确界论证由 Lean 源完成。机器状态明确为 LEAN_WITH_EXTERNAL_AXIOMS，两项 exact_root_passed 均为 false，没有据此声称无条件形式化闭合。此项批准仅针对覆盖与版本对应，不替代外部引文核验。",
+			"verdict": "APPROVED"
+		}
+	],
+	"findings": [
+		{
+			"claim_id": "citation:BVE.regular_growth",
+			"path": "stage/sources/confirmation.md",
+			"problem": "当前冻结包不足以独立核对关键引用的原始定理文本及其完整假设。归一化转述可以接受数学一致性检查，但不能同时作为其自身准确性的独立来源证据。",
+			"required_change": "在冻结输入中补入可核对的原始页面或包含完整上下文的原文摘录，覆盖 Tilli–Zucco Remark 2.7、式 (21) 前的谱编号识别、Theorem 4.3(ii) 及其适用假设，Zettl 式 (2.8) 后的单重性陈述，以及 Eckhardt 等人所引系统和正则端点结论。保留准确版本与定位，使独立审查能够直接比较原文和公理。",
+			"severity": "blocking"
+		}
+	],
+	"limitations": [
+		"按照冻结包只读边界，未访问外部链接、作者工作树或其他未列入输入的材料，无法独立重查原始文献页面。",
+		"已审查搜索记录及候选排除理由，未在固定版本库或外部代码库中重新执行搜索；现有记录不能证明不存在任何可调用等价结果。",
+		"未提供可独立重放的 Lean 环境及完整验证运行清单，本次未执行内核重编译。机器结果与源码对应依据所附实际类型、机器覆盖记录、输入快照及文件摘要核对。"
+	],
+	"packet_sha256": "85998fc26ba1368ee4bbaf87f081e426f645fe73a323e7d498a0e5ce26810634",
+	"readback": "",
+	"verdict": "CHANGES_REQUIRED"
+}

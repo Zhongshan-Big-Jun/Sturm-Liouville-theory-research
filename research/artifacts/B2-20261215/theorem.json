@@ -1,0 +1,5 @@
+{
+  "file": "Main.lean",
+  "declaration": "BVE.b2",
+  "expected_type": "∀ (L a b : ℝ), 0 < L → 0 < a → a ≤ b →\n    (∀ w : ℝ → ℝ, BVE.Admissible L a b w →\n      (∃ E, BVE.Spectrum L w E) ∧\n      ∀ E, BVE.Spectrum L w E →\n        (∀ n, 1 < BVE.ratio E n) ∧ Filter.Tendsto (BVE.ratio E) Filter.atTop (nhds 1)) ∧\n    IsGLB (BVE.Ratios L a b) 1 ∧ 1 ∉ BVE.Ratios L a b"
+}

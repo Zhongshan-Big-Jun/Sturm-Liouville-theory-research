@@ -93,7 +93,6 @@ Cards and notes are retrieval leads. Check their scope and evidence before reuse
 | ratio-first-pair-variational | [card](<ratio-first-pair-variational.md>) | 2 |
 | reflection-branch-reduction | [card](<reflection-branch-reduction.md>) | 0 |
 | residual-exactness | [card](<residual-exactness.md>) | 0 |
-| single-well-intersection | [card](<single-well-intersection.md>) | 0 |
 | sturm-oscillation | [card](<sturm-oscillation.md>) | 0 |
 | symline-n1-monotonicity | [card](<symline-n1-monotonicity.md>) | 0 |
 | tension-ratio-chain | [card](<tension-ratio-chain.md>) | 0 |

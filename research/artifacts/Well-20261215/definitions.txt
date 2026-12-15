@@ -1,0 +1,18 @@
+def Dirichlet (L : ℝ) (w : ℝ → ℝ) (μ : ℝ) : Prop :=
+  ∃ u v : ℝ → ℝ, ContinuousOn u (Icc 0 L) ∧ ContinuousOn v (Icc 0 L) ∧
+    u 0 = 0 ∧ u L = 0 ∧ (∃ x ∈ Ioo 0 L, u x ≠ 0) ∧
+    ∀ x ∈ Icc 0 L, u x = (∫ t in (0 : ℝ)..x, v t) ∧
+      v x = v 0 - μ * (∫ t in (0 : ℝ)..x, w t * u t)
+
+def Spectrum (L : ℝ) (w : ℝ → ℝ) (E : ℕ → ℝ) : Prop :=
+  StrictMono E ∧ ∀ μ, Dirichlet L w μ ↔ ∃ n, μ = E n
+
+def C (k : ℝ) (x : ℝ) : ℝ := Real.cos (2 * k * Real.pi * x)
+
+def direction (x : ℝ) : ℝ := C 1 x - (1 / 8 : ℝ) * C 2 x
+
+def density (s x : ℝ) : ℝ := 1 + s * direction x
+
+def IsWell (w : ℝ → ℝ) : Prop :=
+  ContDiff ℝ ⊤ w ∧ (∀ x ∈ Icc (0 : ℝ) 1, (1:ℝ)/2 < w x ∧ w x < (3:ℝ)/2 ∧ w (1-x) = w x) ∧
+  StrictAntiOn w (Icc 0 (1/2)) ∧ StrictMonoOn w (Icc (1/2) 1)

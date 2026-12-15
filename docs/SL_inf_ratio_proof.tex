@@ -99,17 +99,47 @@ $\rho > 0$ a.e. 时基础解系零点交错, 谱单重, 见 \cite{ls}).
 	达到 (不取到).
 \end{remark}
 
-\begin{remark}[收敛速度]
-	对固定 $\rho$, 比值 $\to 1$ 的速度由 Weyl 余项控制:
-	只要 $\rho$ 分段光滑, 经典余项
-	$\lambda_n = (n\pi/L_\rho)^2 + O(1)$ 成立 (见 \cite[Ch.~I]{ls} 与
-	\cite{am1987}), 于是
+\begin{remark}[收敛速度与密度跳跃]\label{rem:jump-rate}
+	一般固定 $\rho\in\mathcal P(a,A)$ 的 Weyl 主项只给出
+	$\lambda_{n+1}/\lambda_n=1+o(1)$, 不给出这里所需的定量余项.
+	对有限分段常数密度, 下节的计数函数 $O(1)$ 余项给出
 	\[
-		\frac{\lambda_{n+1}}{\lambda_n} - 1
-		= \frac{2}{n} + O\Bigl(\frac{1}{n^2}\Bigr).
+		\sqrt{\lambda_n}=\frac{n\pi}{L_\rho}+O(1),\qquad
+		\lambda_n=\Bigl(\frac{n\pi}{L_\rho}\Bigr)^2+O(n),\qquad
+		\frac{\lambda_{n+1}}{\lambda_n}-1=O(n^{-1}).
 	\]
-	数值见 4.2 节: 两跳配置 $n = 50$ 时比值 $= 1.0328$, 余项 $= 0.0328$,
-	与 $2/n = 0.04$ 同阶.
+	这些常数可依赖固定密度. 允许跳跃时, 不能把第二式加强为 $O(1)$ 余项,
+	也不能普遍断言最后一式的首项是 $2/n$.
+
+	一个完全显式的反例是单位区间上的 Dirichlet 问题: 左半密度为 $1$,
+	右半为 $4$, 接口处 $u,u'$ 连续. 令 $\omega=\sqrt\lambda>0$,
+	$a=\omega/2$. 从 $u(0)=0,u'(0)=1$ 出发, 两段传播给出
+	\[
+		u(1)=\frac{\sin a\cos(2a)+\tfrac12\cos a\sin(2a)}{\omega}
+		=\frac{\sin a\,(3\cos^2a-1)}{\omega}.
+	\]
+	令 $\alpha=\arccos(1/\sqrt3)\in(0,\pi/3)$. 分母非零,
+	故全部正根按一基谱序号恰为
+	\[
+		\sqrt{\lambda_{3k}}=2k\pi\quad(k\ge1),\qquad
+		\sqrt{\lambda_{3k+1}}=2(k\pi+\alpha),\qquad
+		\sqrt{\lambda_{3k+2}}=2((k+1)\pi-\alpha)\quad(k\ge0).
+	\]
+	这里 $0<\alpha<\pi-\alpha<\pi$ 保证排序且没有漏根;
+	$\omega=0$ 不是特征值, 因为零参数初值解为 $u(x)=x$.
+	因此沿 $n=3k$,
+	\[
+		 n\Bigl(\frac{\lambda_{n+1}}{\lambda_n}-1\Bigr)
+		 =\frac{6\alpha}{\pi}+\frac{3\alpha^2}{k\pi^2}
+		 \longrightarrow\frac{6\alpha}{\pi}\approx1.82452\ne2.
+	\]
+	同时 $L_\rho=3/2$, 而
+	\[
+		\lambda_{3k+1}-\Bigl(\frac{(3k+1)\pi}{L_\rho}\Bigr)^2
+		=8k\pi(\alpha-\pi/3)+4(\alpha^2-\pi^2/9),
+	\]
+	具有非零线性项. 这同时否定原 $O(1)$ 特征值余项和
+	$2/n+O(n^{-2})$ 比值展开, 不影响定理 \ref{thm:inf} 的主结论.
 \end{remark}
 
 \section{加权 Weyl 定律}
@@ -147,15 +177,10 @@ $\rho > 0$ a.e. 时基础解系零点交错, 谱单重, 见 \cite{ls}).
 		N(\lambda) = \Bigl\lfloor \frac{\varphi(L)}{\pi}\Bigr\rfloor
 		= \frac{\sqrt\lambda}{\pi} L_\rho + O(1).
 	\]
-	这比 (4) 更强 (余项 $O(1)$). 反解得 (5): 由
-	$\frac{\sqrt{\lambda_n}}{\pi} L_\rho + O(1) = n$ 得
-	$\lambda_n = (n\pi/L_\rho)^2 + O(n)$? 需要小心:
-	$\sqrt{\lambda_n} = n\pi/L_\rho + O(1)$, 平方得
-	$\lambda_n = (n\pi/L_\rho)^2 + O(n)$——余项 $O(n)$ 只给
-	$\lambda_n = (n\pi/L_\rho)^2(1+O(1/n))$? 重新算:
-	$\sqrt{\lambda_n} = \frac{n\pi}{L_\rho} + O(1)$,
-	故 $\lambda_n = \frac{n^2\pi^2}{L_\rho^2}\bigl(1 + \frac{2L_\rho O(1)}{n\pi}
-	+ O(n^{-2})\bigr) = \frac{n^2\pi^2}{L_\rho^2}(1 + O(1/n))$.
+	这是计数函数的 $O(1)$ 余项. 在 $\lambda_n$ 处反解得到
+	$\sqrt{\lambda_n}=n\pi/L_\rho+O(1)$, 平方只保证
+	$\lambda_n=(n\pi/L_\rho)^2+O(n)
+	=(n\pi/L_\rho)^2(1+O(1/n))$, 不是特征值的 $O(1)$ 余项.
 	代入比值:
 	\[
 		\frac{\lambda_{n+1}}{\lambda_n}
@@ -275,9 +300,11 @@ $\lambda_n / n^2 \to (\pi/L_\rho)^2$, $L_\rho = \int\sqrt\rho$:
 		常数. 于是单阱类中 $\sup_\rho \lambda_{n+1}/\lambda_n =
 		((n+1)/n)^2$ 在常数密度处达到——单阱相邻比值问题完全封闭,
 		见进展文档第 4 条.
-	\item \textbf{相邻间距 (开放问题 3)}: 本定理说明比值的下确界趋于 1,
-		但间距 $\lambda_{n+1} - \lambda_n \sim (2n+1)\pi^2/L_\rho^2$ 发散,
-		两者方向相反; 间距的最优界问题独立存在.
+	\item \textbf{相邻间距 (开放问题 3)}: 本定理只给出相邻比值趋于 $1$,
+		不能将 Weyl 主项相减来断言
+		$\lambda_{n+1}-\lambda_n\sim(2n+1)\pi^2/L_\rho^2$.
+		注 \ref{rem:jump-rate} 的同一反例沿 $n=3k$ 给出间距与该表达式之比
+		趋于 $3\alpha/\pi\ne1$. 间距的最优界问题仍独立存在.
 \end{enumerate}
 
 \section{涉及到的数学知识}
@@ -288,10 +315,13 @@ $\lambda_n / n^2 \to (\pi/L_\rho)^2$, $L_\rho = \int\sqrt\rho$:
 	\item[Weyl 渐近/计数函数] 计数函数 $N(\lambda) \sim
 		\frac{\sqrt\lambda}{\pi}\int\sqrt\rho$ 是一维 Weyl 定律;
 		加权形式由 Atkinson--Mingarelli \cite{am1987} 对 $L^1$ 密度建立.
-	\item[Prufer 相角] $\theta' = \sqrt{\lambda\rho} + O(\lambda^{-1/2})$
-		把特征值计数化为相角增长; 对逐段常数密度是精确的.
-	\item[反函数渐近] 由 $N(\lambda_n) = n$ 反解
-		$\lambda_n = (n\pi/L_\rho)^2(1+O(1/n))$.
+	\item[Prufer 相角] 对逐段常数密度, 每个常数段内
+		$\varphi'=\sqrt{\lambda\rho}$ 精确成立; 在接口处按 $y,y'$ 连续处理
+		有界相角跳变. 由此得到的是计数函数的 $O(1)$ 余项.
+	\item[反函数渐近] 对有限分段常数密度, 由
+		$N(\lambda)=\sqrt\lambda L_\rho/\pi+O(1)$ 及 $N(\lambda_n)=n$ 得
+		$\lambda_n=(n\pi/L_\rho)^2(1+O(1/n))$;
+		一般 $\rho\in\mathcal P(a,A)$ 的 Weyl 主项只给出 $1+o(1)$ 相对余项.
 \end{description}
 
 \begin{thebibliography}{9}

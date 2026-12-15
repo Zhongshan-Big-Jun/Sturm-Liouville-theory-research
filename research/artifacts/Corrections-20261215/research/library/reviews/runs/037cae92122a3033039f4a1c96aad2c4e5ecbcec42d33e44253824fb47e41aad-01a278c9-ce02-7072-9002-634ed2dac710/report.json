@@ -1,0 +1,42 @@
+{
+	"checked_paths": [
+		".lean-verify/checks/1fcf66eb408166c0877e3add.json",
+		".lean-verify/checks/3b08074ff3cd7dea14071b3b.json",
+		".lean-verify/checks/6fbc2e462db5787a69c3b423.json",
+		"definitions.txt",
+		"lean/Gap.lean",
+		"lean/Repairs.lean",
+		"plan.json",
+		"runs/repairs1/lean-verification-runs/c1d19e5aef82469894b4261d906e2336/input-snapshot.json",
+		"runs/table1/lean-verification-runs/80eef2d785e74f1596e0905d08266a25/input-snapshot.json",
+		"stage/Gap.lean",
+		"stage/Repairs.lean",
+		"stage/brief.json"
+	],
+	"claim_results": [
+		{
+			"id": "fact:Replacements",
+			"reason": "The submitted statement, blind readback, elaborated type and source agree on all three conjuncts. A5 retains the initial conditions, all three hypotheses for m≥2, inclusive products and sums starting at 2, both pointwise growth comparisons, the logarithmic limit and all three limits for every positive real exponent. The induction establishes nonnegativity and monotonicity before using the recurrence inequality. At m=1 the empty product is 1 and the empty sum is 0; division by log m is used only on the eventual positive tail. B1 quantifies over arbitrary real sequences and positive natural n, keeps both scaling identities as premises and derives positivity and the correctly oriented ratio without additional spectral assumptions. B4 includes every stated strict comparison and rational identity. The proof establishes the necessary arccos domain, angle ordering and positive denominators; the successive derivative comparisons justify the trigonometric bounds. Independent exact arithmetic confirms the rational comparisons and the final inequality has the requested polarity.",
+			"verdict": "APPROVED"
+		},
+		{
+			"id": "fact:D12table",
+			"reason": "The closed theorem asserts tableau=true and all three integer arithmetic assertions. The supplied definitions agree with the verified source, including scale, all 13 endpoints, outward integer division, 13 Horner iterations, alternating density, simultaneous state updates and the validity predicate. An independent exact-integer recomputation passed all 78 step-validity checks and reproduced all six sign lists and terminal velocity signs. The two indeterminate signs correspond to boxes straddling zero, not assertions of exact vanishing. Independently, 20·28!−3^14·10^24=1314797892234277210030080000000>0 and n+1−d=255933600<255938260 with slack 4660. The submission correctly confines this result to finite integer computation.",
+			"verdict": "APPROVED"
+		},
+		{
+			"id": "coverage",
+			"reason": "Both inventory facts map to the stated theorem roots. All submitted mathematical conclusions occur in those roots, and the supporting recurrence, limit, ratio, mean-value and trigonometric lemmas have Lean proofs in the supplied source. The finite algorithm is covered by the kernel-decision theorem. Every listed snapshot matches its packet digest. The staged and supplied Lean sources are identical and match the source digests in both verification input snapshots. The root contracts, run identifiers, input-snapshot digests, declaration names, expected types, environment digests and semantic digests agree across the relevant records. The formal evidence reports only propext, Classical.choice and Quot.sound for BVE.repairs and no axioms for BVE.Gap.certificate; there are no cited external axioms or additional local axioms. The submitted brief does not claim a proof of the spectral scaling premises, a real-valued enclosure theorem, eigenvalue identification or unconditional closure beyond the two stated facts.",
+			"verdict": "APPROVED"
+		}
+	],
+	"findings": [],
+	"limitations": [
+		"The frozen packet supplies machine-verification summaries and input snapshots, but not the complete run manifests, compiled environments or kernel proof objects. Independent Lean compilation, kernel replay and reconstruction of the transitive axiom closures were therefore unavailable.",
+		"The referenced results/ERRATA.md is not a listed input. The correspondence review is limited to the submitted statements in stage/brief.json and the supplied formal evidence.",
+		"The finite integer certificate establishes no analytic bridge to real-valued solutions, spectral roots or their numbering; these are explicitly outside the submitted scope."
+	],
+	"packet_sha256": "037cae92122a3033039f4a1c96aad2c4e5ecbcec42d33e44253824fb47e41aad",
+	"readback": "",
+	"verdict": "APPROVED"
+}

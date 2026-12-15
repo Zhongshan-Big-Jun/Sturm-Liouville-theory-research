@@ -1,0 +1,44 @@
+{
+	"checked_paths": [
+		".lean-verify/checks/74e974c64e47e21f1b21c16e.json",
+		".lean-verify/checks/9b1a3bd05405821fa95e02a5.json",
+		".lean-verify/checks/b100402c38cd8da747ea5246.json",
+		"definitions.txt",
+		"lean/Main.lean",
+		"plan.json",
+		"runs/citation1/lean-verification-runs/1bd9ea9874b048c1bc59b404a888c354/input-snapshot.json",
+		"runs/theorem1/lean-verification-runs/c4fc22b951c04e9cb6f8bf03b0158764/input-snapshot.json",
+		"stage/Main.lean",
+		"stage/brief.json",
+		"stage/sources/confirmation.md",
+		"stage/sources/originals.txt",
+		"stage/sources/search.txt"
+	],
+	"claim_results": [
+		{
+			"id": "fact:B2",
+			"reason": "The submitted fact, complete elaborated type, definitions and blind readback agree. For every L>0 and 0<a≤b, the admissibility condition is precisely a.e. measurability and the stated a.e. bounds on (0,L). The real integral solution definition includes both endpoint conditions, continuity of both components, interior nontriviality and both identities at every point of [0,L]. Spectrum requires strict increase and exhaustive equivalence for every real spectral parameter. The theorem supplies existence and quantifies the ratio conclusions over every such enumeration, including n=0. The convergence is for each fixed weight and enumeration. The global conclusion is exactly IsGLB at 1 together with nonmembership of 1. The proof transfers positivity and growth from the supplied enumeration by proving uniqueness through strong induction in both directions. The shifted normalized sequence quotient multiplied by ((n+2)/(n+1))² gives the required ratio limit, with positive denominators. The constant weight a witnesses sharpness even when a=b. No uniform rate or additional shape assumption is introduced.",
+			"verdict": "APPROVED"
+		},
+		{
+			"id": "citation:BVE.regular_growth",
+			"reason": "The supplied original-source extracts independently support the cited specialization. Tilli–Zucco Remark 2.7 enumerates the real eigenvalues of the Dirichlet boundary problem itself; §4 identifies the indexed variational eigenvalues with the Sturm–Liouville eigenvalues, and Theorem 4.3(ii) gives their stated asymptotics. Zettl (2.8) with α=0 and β=π supplies the separated Dirichlet conditions and the subsequent simplicity statement. Eckhardt et al. Hypothesis 2.1, (2.1)–(2.4) and Theorem 2.6 support the solution convention and endpoint passage. Taking p=1, q=s=0 and r=w gives u′=v and v′=−μwu. The bounded interval and essential bounds ensure integrability, regular endpoints and equivalence of the integral identities with the absolutely continuous system. Null-set modifications do not affect these identities. Real and imaginary parts suffice for real spectral parameters. The attained positive Dirichlet quotient excludes nonpositive eigenvalues. With D=π⁻¹∫₀ᴸ√w, the positive finite bounds on D justify inversion and squaring of n/√λₙ→D, yielding E(k)/(k+1)²→D⁻². The axiom only existentially quantifies this positive coefficient. The search record documents pinned package revisions, broad terminology variants, match counts, positive controls, public-library queries and consideration of a related local development with different solution and measurability interfaces. No callable equivalent is established by the supplied evidence. The premise is an independently supported spectral theorem, not an assumption of the ratio or optimization conclusion.",
+			"verdict": "APPROVED"
+		},
+		{
+			"id": "coverage",
+			"reason": "The inventory contains one submitted fact and one expressly declared external premise. The submitted and verified Main.lean snapshots are byte-identical and their SHA256 matches both run input snapshots and both machine coverage records. The definitions agree with definitions.txt, and the expected contracts agree with the elaborated declarations and blind readback. Both private mathematical lemmas, enumeration comparison and the successive-ratio limit, have Lean proofs and are used in BVE.b2. The lower-bound, constant-weight sharpness and nonattainment arguments are present in its proof. The citation documentation explains the external theorem's specialization rather than asserting additional independent project results. No omitted finite result or counterexample was found. The recorded axiom closure contains BVE.regular_growth alongside the standard logical axioms, consistently with LEAN_WITH_EXTERNAL_AXIOMS and exact_root_passed=false. The submission therefore establishes conditional Lean coverage, not unconditional kernel closure of the external spectral input.",
+			"verdict": "APPROVED"
+		}
+	],
+	"findings": [],
+	"limitations": [
+		"Review was confined to the frozen packet and its listed snapshots. Original-source extracts were inspected; the full publications were not independently retrieved.",
+		"The library-search evidence was audited as supplied. Searches were not rerun against the pinned repositories or public indexes, and absence of any equivalent in every possible library is not established.",
+		"The complete executable Lean environment, run manifests and proof objects were not supplied for independent kernel replay. Source identity and contract correspondence were checked against the supplied machine records and input snapshots.",
+		"BVE.regular_growth remains an explicitly cited external axiom. Approval does not constitute its Lean formalization or an unconditional exact-root verification."
+	],
+	"packet_sha256": "90908f9734a1325467bbfe632bfd3851771a9627e3ffdae312b17c4a30f97ba2",
+	"readback": "For all real L,a,b with L>0 and 0<a≤b, every real-valued weight that is a.e. measurable and lies between a and b almost everywhere on (0,L) admits a strictly increasing enumeration E:ℕ→ℝ of exactly its real Dirichlet eigenvalues in the stated integral solution convention. Every such enumeration satisfies E(n+1)/E(n)>1 for every natural n, and these ratios converge to 1 for the fixed weight and enumeration. The union of all such ratios over admissible weights, enumerations and natural indices has greatest lower bound 1 and does not contain 1. The declared external premise supplies, separately for each admissible weight, an exhaustive strictly increasing positive enumeration and some c>0 such that E(n)/(n+1)² tends to c.",
+	"verdict": "APPROVED"
+}

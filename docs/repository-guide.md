@@ -1,10 +1,10 @@
 # 目录, 文档与复现
 
-[中文首页](../README.md) | [English](../README_EN.md) | [数学阅读导航](research-guide.md) | [当前续接](../state/RESUME.md)
+[中文首页](../README.md) | [English](../README_EN.md) | [问题地图](../problems/README.md) | [当前续接](../state/RESUME.md)
 
 ## 文档与目录职责
 
-首页负责介绍, [research_map](../research_map.md) 负责当前问题/结果/缺口, [研究导航](research-guide.md) 负责选择证明和前置材料. [PROJECT](../PROJECT.md) 说明定位, [AGENTS](../AGENTS.md) 说明工作规则, [RESUME](../state/RESUME.md)/[current.json](../state/current.json) 承担人工/机器续接; [会话日志](../state/AGENTS_SESSION_LOG.md) 保存详细过程. [项目理解](PROJECT_UNDERSTANDING.md) 保留数学理解和人的批注, 不作另一份状态台账.
+首页负责介绍, [问题地图](../problems/README.md) 负责当前编号、证据和缺口. [旧研究图](../research_map.md) 与 [原证明导航](research-guide.md) 已被历史审查绑定, 按当时版本读取. [现用版本表](../reports/closure-20261215/README.md) 连接首次复审和修订文本, 优先于旧标签. [PROJECT](../PROJECT.md) 说明定位, [AGENTS](../AGENTS.md) 说明工作规则, [RESUME](../state/RESUME.md)/[current.json](../state/current.json) 承担人工/机器续接; [会话日志](../state/AGENTS_SESSION_LOG.md) 保存详细过程. [项目理解](PROJECT_UNDERSTANDING.md) 保留数学理解和人的批注, 不作另一份状态台账.
 
 | 位置 | 内容与使用者 |
 | --- | --- |
@@ -14,7 +14,9 @@
 | [blueprint](../blueprint/) | canonical 图, inventory, submissions, 审查和接收历史 |
 | [research/artifacts](../research/artifacts/), [research/runs](../research/runs/), [runs](../runs/) | 活动/冻结工件及不同布局时期的 run; 各路径可能被证据精确绑定 |
 | [scripts](../scripts/README.md), [misc](../misc/) | 数值诊断, 有理证书, 历史实现; 当前/退役用途见脚本导航 |
-| [lean-proof](../lean-proof/STATUS.md) | 形式化片段, 条件接口及脚手架; 对照具体根声明和依赖 |
+| [results](../results/) | 按问题保存后继证明与反例; 原稿在 docs 留档 |
+| [formal](../formal/README.md) | 新 Lean 交付与旧符号检索; 在仓库根目录构建, 三个核验包位于 research/artifacts 下的 B2, Well, Corrections 日期目录 |
+| [lean-proof](../lean-proof/STATUS.md) | 历史工程与脚手架. 保留原路径供审查复现, 不从此处取当前批准 |
 | [papers](../papers/), [literature](../literature/), [research_cache](../research_cache/) | 来源及读取资料, 保留版本/许可/实际读取范围 |
 | [collaborator_min_direction_verification](../collaborator_min_direction_verification/) | 合作者最小方向结果的核验上下文 |
 | [state](../state/), [reports](../reports/), [docs/history](history/) | 续接/历史状态, 实际交付/失败记录, 未覆盖的原字节快照 |
@@ -37,7 +39,7 @@
 
 ## 状态接口与历史程序
 
-`state/current.json` 继续作为 v1 机器摘要. 已安装 manage 插件的 assets/current-state.template.json 定义数组身份, lifecycle_state, current_objective, latest_checkpoint_path 与 updated_at; init_project.py 生成此文件, validate_project.py 检查存在性/project_id 和 checkpoint 提示. 本项目还含旧别名 project_lifecycle_state/objective/latest_checkpoint/last_updated 和单个 active 字段. 本轮保留旧键及类型, 增补模板键并同步别名; 无本轮派发时活动 ID 清空, 旧 ID/状态原文保存在 [原状态快照](history/current.pre-organization-20261008.txt). 历史预算数值不作为当前预算.
+`state/current.json` 继续作为 v1 机器摘要. 已安装 manage 插件的 assets/current-state.template.json 定义数组身份, lifecycle_state, current_objective, latest_checkpoint_path 与 updated_at; init_project.py 生成此文件, validate_project.py 检查存在性/project_id 和 checkpoint 提示. 本项目还含旧别名 project_lifecycle_state/objective/latest_checkpoint/last_updated 和单个 active 字段. 本轮保留旧键及类型, 增补模板键并同步别名; 无本轮派发时活动 ID 清空, 旧 ID/状态原文保存在 [原状态快照](history/current.pre-organization-20261008.txt). 历史预算数值不作为当前预算. 2026-12-15 改为保留 v1 顶层字段和类型, 旧 full_formalization 的详细作业树由 本机原状态快照 `history/rebuild-20261215/state--current.json.snapshot` 完整承载; 新旧验证分别读 formal_delivery 和历史记录.
 
 仓库 scripts/_json_update.py 和 _tmp_update_state.py 是旧一次性写入器, _act.py/_agents.py 含当时记录. workflow 的 research_state.py 管理另行版本绑定的进度/checkpoint, 未找到其以 state/current.json 为当前读写入口的代码. 本轮未创建另一份 current 文件, 未改 checkpoint/progress 原快照, 也未启动旧状态写入器.
 
@@ -57,8 +59,8 @@ xelatex -interaction=nonstopmode -halt-on-error -output-directory=build SL_ratio
 
 实际构建前检查是否会覆盖被绑定的 build/PDF/日志, 为新版本选独立输出位置. [归档规则](archive-policy.md) 要求保留证据日志; 本轮未编译任何文稿.
 
-Blueprint 读取与维护通过当前安装插件的 runtime/blueprintctl.py: 先 ensure, 再按具体任务 query/validate. 本轮只核对 runtime 绑定, 不提交/接收命题或执行退役项目内维护器. Lean 复现遵循 [工程状态](../lean-proof/STATUS.md), toolchain 与具体审核合同; 构建成功不建立全部数学形式化.
+Blueprint 读取与维护通过当前安装插件的 runtime/blueprintctl.py: 先 ensure, 再按具体任务 query/validate. 本轮只核对 runtime 绑定, 不提交/接收命题或执行退役项目内维护器. Lean 复现遵循 [当前入口](../formal/README.md), toolchain 与具体审核合同; 构建成功不建立全部数学形式化.
 
 ## 历史入口
 
-[2026-09-09 整理报告](../reports/repository-cleanup-20260909/REPORT.md) 与 [旧清单](../reports/repository-cleanup-20260909/cleanup-manifest.json) 保留当时删除/保护记录. 本轮没有删除文件. [2026-10-08 维护记录](../state/AGENTS_SESSION_LOG.md#2026-10-08-仓库入口与续接整理) 和 [原字节快照清单](history/entry-snapshots-20261008.json) 保存本次范围, 引用/绑定检查和验证结果; [最早中文](history/README.pre-v2.zh.txt)/[英文](history/README.pre-v2.en.txt) 快照不覆盖. 历史未提交/未发布状态保持当时语境, 后续发布看 [RESUME](../state/RESUME.md).
+[2026-09-09 整理报告](../reports/repository-cleanup-20260909/REPORT.md) 与 [旧清单](../reports/repository-cleanup-20260909/cleanup-manifest.json) 保留当时删除/保护记录. 2026-12-15 仅移除已归档且不受证据绑定的旧编译缓存, 见 [退役说明](../formal/README.md). [2026-10-08 维护记录](../state/AGENTS_SESSION_LOG.md#2026-10-08-仓库入口与续接整理) 和 [原字节快照清单](history/entry-snapshots-20261008.json) 保存当时范围, 引用/绑定检查和验证结果; [最早中文](history/README.pre-v2.zh.txt)/[英文](history/README.pre-v2.en.txt) 快照不覆盖. 历史未提交/未发布状态保持当时语境, 后续发布看 [RESUME](../state/RESUME.md).

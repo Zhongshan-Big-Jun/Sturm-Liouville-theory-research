@@ -1,0 +1,103 @@
+{
+	"citations": {
+		"BVE.regular_growth": {
+			"citation": "P. Tilli & D. Zucco, Optimal partitioning of an interval and applications to Sturm-Liouville eigenvalues, arXiv:1905.02432; A. Zettl, Self-Adjoint Boundary Conditions, Baylor BAF22; J. Eckhardt, F. Gesztesy, R. Nichols & G. Teschl, Weyl–Titchmarsh Theory for Sturm–Liouville Operators with Distributional Potentials, arXiv:1208.4677",
+			"declaration": "BVE.regular_growth",
+			"environment_sha256": "9d118fc930624cd12a3cb2571f7d40df9bb2f6214b0f68bbd4920e98885b03a3",
+			"exact_root_passed": false,
+			"expected_type": "∀ (L a b : ℝ) (w : ℝ → ℝ), 0 < L → 0 < a → a ≤ b →\n    BVE.Admissible L a b w → ∃ E : ℕ → ℝ, BVE.Spectrum L w E ∧ (∀ n, 0 < E n) ∧\n      ∃ c : ℝ, 0 < c ∧ Filter.Tendsto (fun n : ℕ => E n / ((n : ℝ) + 1)^2)\n        Filter.atTop (nhds c)",
+			"external_axioms": [
+				"BVE.regular_growth"
+			],
+			"file": "Main.lean",
+			"input_snapshot_sha256": "f2aa38950d454f22e16e0b1b8a1ff4de4c1ca5cbb8af041f1c7898e335520c21",
+			"locator": "Tilli–Zucco §4 pp.14–16, (21), (22) and Theorem 4.3(ii); Zettl §2 pp.1–2, (2.1)–(2.8) and simplicity immediately after (2.8); Tilli–Zucco Remark 2.7 p.4 and text immediately preceding (21); Eckhardt et al. Hyp. 2.1, (2.1)–(2.4), Thm 2.6 pp.5–7",
+			"machine_verification_passed": true,
+			"manifest_sha256": "dd64e46da5ff8eb19194fb4c8681d10c6ba1bf3d04612f668fb82924652833e2",
+			"run_id": "1bd9ea9874b048c1bc59b404a888c354",
+			"semantic_sha256": "b6769a2acce8554bc2cc460478231fdcf4d13838cad07c0c0c62f85c4279b767",
+			"source_sha256": "64852e01c30e31784c9443e7d3f564da114c4e9d7b1d5044d96e428a5cba4f5e"
+		}
+	},
+	"declarations": [
+		{
+			"actual_type": "∀ (L a b : Real),\n  @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) L →\n    @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) a →\n      @LE.le.{0} Real Real.instLE a b →\n        And\n          (∀ (w : Real → Real),\n            BVE.Admissible L a b w →\n              And (@Exists.{1} (Nat → Real) fun (E : Nat → Real) => BVE.Spectrum L w E)\n                (∀ (E : Nat → Real),\n                  BVE.Spectrum L w E →\n                    And\n                      (∀ (n : Nat),\n                        @LT.lt.{0} Real Real.instLT\n                          (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)) (BVE.ratio E n))\n                      (@Filter.Tendsto.{0, 0} Nat Real (BVE.ratio E) (@Filter.atTop.{0} Nat Nat.instPreorder)\n                        (@nhds.{0} Real\n                          (@UniformSpace.toTopologicalSpace.{0} Real\n                            (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))\n                          (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))))))\n          (And\n            (@IsGLB.{0} Real Real.instLE (BVE.Ratios L a b)\n              (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))\n            (Not\n              (@Membership.mem.{0, 0} Real (Set.{0} Real) (@Set.instMembership.{0} Real) (BVE.Ratios L a b)\n                (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))))",
+			"axioms": [
+				"propext",
+				"BVE.regular_growth",
+				"Classical.choice",
+				"Quot.sound"
+			],
+			"declaration": "BVE.b2",
+			"environment_sha256": "9d118fc930624cd12a3cb2571f7d40df9bb2f6214b0f68bbd4920e98885b03a3",
+			"kind": "theorem",
+			"lean_version": "Lean (version 4.31.0, x86_64-w64-windows-gnu, commit 68218e876d2a38b1985b8590fff244a83c321783, Release)",
+			"semantic_sha256": "7b3143e92cbcd5e62ad8d0a2e41e446dd190e8a62b50850d5705deb00af27a40",
+			"type_sha256": "bd9ee6e7f65b2d2e73115f1dc34982f7ec4f96b0e2668b21293255e659acf7b4",
+			"universes": []
+		},
+		{
+			"actual_type": "∀ (L a b : Real) (w : Real → Real),\n  @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) L →\n    @LT.lt.{0} Real Real.instLT (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) a →\n      @LE.le.{0} Real Real.instLE a b →\n        BVE.Admissible L a b w →\n          @Exists.{1} (Nat → Real) fun (E : Nat → Real) =>\n            And (BVE.Spectrum L w E)\n              (And\n                (∀ (n : Nat),\n                  @LT.lt.{0} Real Real.instLT\n                    (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) (E n))\n                (@Exists.{1} Real fun (c : Real) =>\n                  And\n                    (@LT.lt.{0} Real Real.instLT\n                      (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) c)\n                    (@Filter.Tendsto.{0, 0} Nat Real\n                      (fun (n : Nat) =>\n                        @HDiv.hDiv.{0, 0, 0} Real Real Real\n                          (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid)) (E n)\n                          (@HPow.hPow.{0, 0, 0} Real Nat Real\n                            (@instHPow.{0, 0} Real Nat (@Monoid.toPow.{0} Real Real.instMonoid))\n                            (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)\n                              (@Nat.cast.{0} Real Real.instNatCast n)\n                              (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))\n                            (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))\n                      (@Filter.atTop.{0} Nat Nat.instPreorder)\n                      (@nhds.{0} Real\n                        (@UniformSpace.toTopologicalSpace.{0} Real\n                          (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))\n                        c))))",
+			"axioms": [
+				"propext",
+				"BVE.regular_growth",
+				"Classical.choice",
+				"Quot.sound"
+			],
+			"declaration": "BVE.regular_growth",
+			"environment_sha256": "9d118fc930624cd12a3cb2571f7d40df9bb2f6214b0f68bbd4920e98885b03a3",
+			"kind": "axiom",
+			"lean_version": "Lean (version 4.31.0, x86_64-w64-windows-gnu, commit 68218e876d2a38b1985b8590fff244a83c321783, Release)",
+			"semantic_sha256": "b6769a2acce8554bc2cc460478231fdcf4d13838cad07c0c0c62f85c4279b767",
+			"type_sha256": "ee36a20cc197e56aef01c430b6f352e45f2be8e0a5574d30907a54d5a8a9a867",
+			"universes": []
+		}
+	],
+	"files": {
+		"Main.lean": "64852e01c30e31784c9443e7d3f564da114c4e9d7b1d5044d96e428a5cba4f5e",
+		"brief.json": "00a3d3bfbb638277abceb7ca58a1c3b2c1cf6a3e90750c839962ea9e70282347",
+		"sources/confirmation.md": "b6c9fdbd00a053b5061533332cbf255ba61fb797520255b37ee6611f7174faf8",
+		"sources/originals.txt": "7297d0b6cda80add9d17010c8b0ed1efbdb3d2d4bf6f64ae3d5de1271c161a50",
+		"sources/search.txt": "7b0c117f37e577824cac9e49e10dce0edd1e359263e90a1e22e90d8b492692ce"
+	},
+	"limitations": {
+		"readback": [
+			"This is a formal-statement readback only. No proof terms or independently executable Lean environment were supplied, and no kernel replay was performed.",
+			"BVE.regular_growth is an explicitly recorded nonstandard axiom in the dependency list of BVE.b2. Its mathematical validity is not established by this readback.",
+			"The supplied definitions were read as source text; their identity with the definitions in the recorded Lean environment was not independently verified."
+		],
+		"review": [
+			"Review was confined to the frozen packet and its listed snapshots. Original-source extracts were inspected; the full publications were not independently retrieved.",
+			"The library-search evidence was audited as supplied. Searches were not rerun against the pinned repositories or public indexes, and absence of any equivalent in every possible library is not established.",
+			"The complete executable Lean environment, run manifests and proof objects were not supplied for independent kernel replay. Source identity and contract correspondence were checked against the supplied machine records and input snapshots.",
+			"BVE.regular_growth remains an explicitly cited external axiom. Approval does not constitute its Lean formalization or an unconditional exact-root verification."
+		]
+	},
+	"readback": "e13933c2c4c6355ae5701b262f042ff34d282decbc1e1f910a1463b596502839",
+	"review": "90908f9734a1325467bbfe632bfd3851771a9627e3ffdae312b17c4a30f97ba2",
+	"reviewers": [
+		"01a278a4-38a6-71c1-b55f-238710b4eaa0",
+		"01a278b1-832d-7e23-97a5-f0cba1be15dc"
+	],
+	"roots": {
+		"B2": {
+			"declaration": "BVE.b2",
+			"environment_sha256": "9d118fc930624cd12a3cb2571f7d40df9bb2f6214b0f68bbd4920e98885b03a3",
+			"exact_root_passed": false,
+			"expected_type": "∀ (L a b : ℝ), 0 < L → 0 < a → a ≤ b →\n    (∀ w : ℝ → ℝ, BVE.Admissible L a b w →\n      (∃ E, BVE.Spectrum L w E) ∧\n      ∀ E, BVE.Spectrum L w E →\n        (∀ n, 1 < BVE.ratio E n) ∧ Filter.Tendsto (BVE.ratio E) Filter.atTop (nhds 1)) ∧\n    IsGLB (BVE.Ratios L a b) 1 ∧ 1 ∉ BVE.Ratios L a b",
+			"external_axioms": [
+				"BVE.regular_growth"
+			],
+			"file": "Main.lean",
+			"input_snapshot_sha256": "ff1662f3eb3074b3df8992f293426513d096fbfa32fbf184c4debe83740264ad",
+			"machine_verification_passed": true,
+			"manifest_sha256": "634657b9cf58c4d58cc2deef00cefe26dd4b4344f320a6aeaa3ad592cb2c19f1",
+			"run_id": "c4fc22b951c04e9cb6f8bf03b0158764",
+			"semantic_sha256": "7b3143e92cbcd5e62ad8d0a2e41e446dd190e8a62b50850d5705deb00af27a40",
+			"source_sha256": "64852e01c30e31784c9443e7d3f564da114c4e9d7b1d5044d96e428a5cba4f5e"
+		}
+	},
+	"schema": "lean-submission/v1",
+	"status": "LEAN_WITH_EXTERNAL_AXIOMS",
+	"trust": "COORDINATOR_ATTESTED_TOOL_TRANSCRIPT"
+}

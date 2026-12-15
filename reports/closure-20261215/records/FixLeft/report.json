@@ -1,0 +1,64 @@
+{
+	"checked_paths": [
+		"results/revisions/Left.md",
+		"docs/SL_h2_completeness_proof.tex",
+		"docs/SL_h3_completeness_proof.tex",
+		"docs/SL_hs_orthogonal_systems_proof.tex",
+		"docs/SL_denseness_criteria.tex",
+		"docs/SL_stability_moment_jump.tex",
+		"docs/SL_h2_research_summary.tex",
+		"docs/SL_h3_research_summary.tex"
+	],
+	"claim_results": [
+		{
+			"id": "FixLeft-1",
+			"reason": "边界负项、二重零模态及两支阶乘下界正确。整函数逆像给出固定展开，一致收敛保证系数唯一；六个投影残差平方均经独立有理消元核实。",
+			"verdict": "APPROVED"
+		},
+		{
+			"id": "FixLeft-2",
+			"reason": "型范数等价及谱完备化成立。两支谱系数首项均非零，临界7/2调和发散；四迹右逆与谱截断证明窗口内稠密。两项投影平方复算一致。",
+			"verdict": "APPROVED"
+		},
+		{
+			"id": "FixLeft-3",
+			"reason": "真逆与代数逆的域判别、分块右逆、正交化及四次根分类成立。但第247行声称r=1时v_n=p_n，代入n=6即不成立。",
+			"verdict": "CHANGES_REQUIRED"
+		},
+		{
+			"id": "FixLeft-4",
+			"reason": "逐项符号条件保证归纳和乘积下界；反例确有u₃及后续项全零。复矩表示须用模平方，对角临界3/2处仍发散，阶乘权反例成立。",
+			"verdict": "APPROVED"
+		},
+		{
+			"id": "FixLeft-5",
+			"reason": "两支扰动均给出系数差至少c+7j/2，故超多项式增长属于乘积及实际解。对角判据、两个临界端点和有限前缀反例均成立。",
+			"verdict": "APPROVED"
+		},
+		{
+			"id": "FixLeft-6",
+			"reason": "谱矩微分公式含零频延拓；两支增长与矩唯一性论证完整。复算u₄=1180及N=10投影平方一致，边界残差排除非零同形扰动。",
+			"verdict": "APPROVED"
+		},
+		{
+			"id": "FixLeft-7",
+			"reason": "两支尺度变换、二阶差分、最小解及反推成立；盒反例精确给出d₃=-1/160。带源求和两次取极限消去自由量，指定轨迹的配对不等式成立。",
+			"verdict": "APPROVED"
+		}
+	],
+	"findings": [
+		{
+			"claim_id": "FixLeft-3",
+			"line": 247,
+			"path": "results/revisions/Left.md",
+			"reason": "r=1时修正公式给出v₆=x⁶−3x²，而p₆=x⁶−3x⁴/2。实际v₆=p₆+3p₄/2。应改为两族逐阶张成空间相同，故首一正交化结果相同。"
+		}
+	],
+	"limitations": [
+		"仅核对冻结包内的解析推导；未查阅包外文献、删项分类原稿及其他链接材料，未核验其引文位置或原始证明。",
+		"未执行历史实验脚本或形式化验证；投影数值采用独立有理数消元复算。"
+	],
+	"packet_sha256": "bb0272f762f38c2f9f4c60690d9c6488e7976ce125e199c0a8a3a7e4d8eac4d1",
+	"readback": "",
+	"verdict": "CHANGES_REQUIRED"
+}

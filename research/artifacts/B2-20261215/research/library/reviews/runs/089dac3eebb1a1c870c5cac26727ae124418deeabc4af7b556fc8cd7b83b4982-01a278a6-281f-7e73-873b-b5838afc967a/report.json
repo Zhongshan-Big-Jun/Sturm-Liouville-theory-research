@@ -1,0 +1,53 @@
+{
+	"checked_paths": [
+		".lean-verify/checks/74e974c64e47e21f1b21c16e.json",
+		".lean-verify/checks/b100402c38cd8da747ea5246.json",
+		".lean-verify/checks/f8e851511646ce140b7fbe30.json",
+		"definitions.txt",
+		"lean/Main.lean",
+		"plan.json",
+		"runs/citation1/lean-verification-runs/1bd9ea9874b048c1bc59b404a888c354/input-snapshot.json",
+		"runs/theorem1/lean-verification-runs/c4fc22b951c04e9cb6f8bf03b0158764/input-snapshot.json",
+		"stage/Main.lean",
+		"stage/brief.json",
+		"stage/sources/confirmation.md",
+		"stage/sources/search.txt"
+	],
+	"claim_results": [
+		{
+			"id": "fact:B2",
+			"reason": "The submitted fact, blind readback, elaborated type and source agree. The hypotheses permit a=b and arbitrary almost-everywhere measurable representatives on (0,L). The spectrum definition requires strict ordering and exhaustive equivalence for every real eigenvalue, with zero-based indexing. The conclusion quantifies over every admissible weight and every corresponding enumeration, asserts strict inequalities at every index and pointwise convergence, and gives both the global greatest lower bound and nonattainment. The enumeration comparison uses valid strong induction; the shifted quadratic-growth quotient has limit one because c>0; and the constant weight a supplies a nonempty admissible family approaching the lower bound, including when a=b. No uniform rate is asserted. This approval concerns the stated relative theorem, whose dependence on BVE.regular_growth is explicit.",
+			"verdict": "APPROVED"
+		},
+		{
+			"id": "citation:BVE.regular_growth",
+			"reason": "The coefficient specialization and passage from n/sqrt(λ_n)→D>0 to E(n)/(n+1)^2→D^(-2) are mathematically consistent. The external premise does not import the adjacent-ratio or optimization conclusion. However, the supplied source witnesses do not independently establish the full cited premise at the specified locators. In particular, tz15 establishes the displayed min-max enumeration and associated differential equation, not the converse assertion that every integral-form eigenvalue occurs in that enumeration. The additional compact-operator argument in confirmation.md supplies that connection in prose rather than through a cited witness establishing it. The Zettl extract also omits (2.8) itself, preventing independent inspection of the stated boundary-parameter specialization. The search record documents broad pinned-library patterns, package revisions, public queries and a related local development; it provides reasonable evidence of search effort, but does not resolve the missing source confirmation.",
+			"verdict": "CHANGES_REQUIRED"
+		},
+		{
+			"id": "coverage",
+			"reason": "The submitted and verified Main.lean snapshots have identical SHA256 values, matching both run input snapshots and the machine coverage record. The definitions agree with the supplied definition excerpt. The two private lemmas and the final ratio and infimum argument are present in Lean. The recorded external dependency is exactly BVE.regular_growth beyond the foundational axioms; machine_verification_passed=true and exact_root_passed=false are consistent with the explicitly relative status. The remaining coverage defect is the nontrivial identification of the cited min-max spectrum with the exhaustive integral-solution spectrum: confirmation.md invokes compactness, reciprocal spectral enumeration and weak-to-regular equivalence, while the Lean source absorbs their conclusion into the axiom without independently confirmed citation coverage for that whole identification. The current inventory therefore does not establish that all locally supplied mathematical bridges are covered.",
+			"verdict": "CHANGES_REQUIRED"
+		}
+	],
+	"findings": [
+		{
+			"claim": "citation:BVE.regular_growth",
+			"path": "stage/sources/confirmation.md",
+			"reason": "The frozen witnesses omit the actual separated boundary conditions (2.8) and do not explicitly establish exhaustiveness of the min-max enumeration for the integral-form problem. Supply independently checkable source passages covering these connections, including the applicable hypotheses."
+		},
+		{
+			"claim": "coverage",
+			"path": "stage/sources/confirmation.md",
+			"reason": "The compact mass-operator and weak-to-integral solution arguments currently function as local mathematical bridges inside the justification of the axiom. Establish their coverage by an independently confirmed external result of the required scope or by Lean proofs deriving the exhaustive Spectrum assertion from appropriately delimited external premises."
+		}
+	],
+	"limitations": [
+		"The review was restricted to the frozen packet and its twelve listed snapshots. Original publications, external repositories and the local historical development were not accessed independently.",
+		"The recorded searches were inspected but not rerun; the absence of callable equivalents could not be independently reproduced.",
+		"No Lean kernel replay was performed. The supplied machine records and their source-snapshot bindings were inspected, but the complete run manifests and executable environment were not supplied."
+	],
+	"packet_sha256": "089dac3eebb1a1c870c5cac26727ae124418deeabc4af7b556fc8cd7b83b4982",
+	"readback": "",
+	"verdict": "CHANGES_REQUIRED"
+}

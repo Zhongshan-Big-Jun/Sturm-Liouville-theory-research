@@ -1,0 +1,48 @@
+{
+	"checked_paths": [
+		"docs/SL_gap_extremals.tex",
+		"docs/SL_gap_n1_O3a_phase_rigidity_proof.tex",
+		"docs/SL_gap_n1_global_goodroot_proof.tex",
+		"docs/SL_gap_n1_proof.tex",
+		"docs/SL_gap_n1_research_summary.tex",
+		"results/revisions/First.md"
+	],
+	"claim_results": [
+		{
+			"id": "FixFirst-1",
+			"reason": "交叉测试与正测集变分覆盖全部可测极值子。能量归一化给出r²<1，结合p+s<π强制对称。垒侧FP及阱侧零点导数估计均成立，退化边界已排除。",
+			"verdict": "APPROVED"
+		},
+		{
+			"id": "FixFirst-2",
+			"reason": "阱稿残差与公共记号反号，两个偏导符号正确。对角线与三个顶点分别处理，严格内点比较及商的单调性使任意极小元均为同一对称好根。",
+			"verdict": "APPROVED"
+		},
+		{
+			"id": "FixFirst-3",
+			"reason": "零集零测及饱和等价成立，但L254末句不成立。饱和使(ρfₙ)′=ρfₙ′，故两模能量差u′ₙ₊₁²−u′ₙ²−ρfₙ恒为2Dₙ，fₙ两端负二阶，内零点由交错及Wronskian知均简单。",
+			"verdict": "CHANGES_REQUIRED"
+		},
+		{
+			"id": "FixFirst-4",
+			"reason": "交叉乘积覆盖接口恰为节点的模态，奇支极点单独处理正确。凸函数切线给出97/2000下界，q=1时Hₓ取等不影响J₁下界及闭盒组合。",
+			"verdict": "APPROVED"
+		},
+		{
+			"id": "FixFirst-5",
+			"reason": "归一化与移动接口符号正确。奇支交叉项为负；代换e=1/q后P递增、N/P递减，原例区间G₂确随q递增。角点界、常权零点及反射映射定义域均成立。",
+			"verdict": "APPROVED"
+		}
+	],
+	"findings": [
+		"FixFirst-3 L254：令d为端距，m=∫d|h|。零点分层得m²≲‖h‖∞∫|hfₙ|，初值方程给C¹差O(m)，交叉式余项O(m²)，故(7)保证严格L∞局部极大。L¹及全局充分性改为未证。"
+	],
+	"limitations": [
+		"包内未提供对称阱极限、薄重块构造及精确开关定理的完整引用稿，未复审这些外引证明。",
+		"未提供原始数表JSON及旧区间证书。独立浮点重建n4_SUP所得四个成对导数与修订相符，不能核实原始残差记录。",
+		"本次仅作解析复核，未执行形式化验收。"
+	],
+	"packet_sha256": "b963b1982a4ed99c7ffc0be2dca986addf3f8400ff0fa1d2d794b525b822b6b2",
+	"readback": "",
+	"verdict": "CHANGES_REQUIRED"
+}

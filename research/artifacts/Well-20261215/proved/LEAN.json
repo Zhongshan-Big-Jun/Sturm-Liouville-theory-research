@@ -1,0 +1,103 @@
+{
+	"citations": {
+		"BVE.Well.regular_first_variation": {
+			"citation": "A. Zettl, Recent Developments in Sturm-Liouville Theory (2021); Nersesyan and Nersisyan, arXiv:1201.3445v1; Eckhardt et al., arXiv:1208.4677v3",
+			"declaration": "BVE.Well.regular_first_variation",
+			"environment_sha256": "571b049d72b24d6b67814b5830116862454ee76f9c0d007febafab7c079098eb",
+			"exact_root_passed": false,
+			"expected_type": "∀ h : ℝ → ℝ, Continuous h →\n    ∃ E : ℝ → ℕ → ℝ, (∀ᶠ s in nhds (0 : ℝ), BVE.Well.Spectrum 1 (fun x => 1 + s * h x) (E s)) ∧\n      ∀ n : ℕ, E 0 n = (((n : ℝ)+1) * Real.pi)^2 ∧\n        HasDerivAt (fun s => E s n)\n          (-(E 0 n) * (∫ x in (0 : ℝ)..1,\n            h x * (2 * Real.sin (((n : ℝ)+1) * Real.pi * x)^2))) 0",
+			"external_axioms": [
+				"BVE.Well.regular_first_variation"
+			],
+			"file": "Well.lean",
+			"input_snapshot_sha256": "d423f9047e5c5ac8f71dd1850c4b2fcb1c5d3402221789541d9d50137ac5cec7",
+			"locator": "Zettl §§1.1–1.4, Thm 1.4.1(1)–(3), and Thm 1.6.2(3), (1.39); arXiv:1201.3445 p.4 between (1.12) and (1.13); arXiv:1208.4677 pp.5–7, (2.4), Thm 2.6",
+			"machine_verification_passed": true,
+			"manifest_sha256": "007d070c36972cd10f0cbf802a8164fc21f05838da7f65b042f69e8f4377f447",
+			"run_id": "257b5bd228634df79440dc9c9e1ffb9b",
+			"semantic_sha256": "0cf31e81f2bd3f3c2a603210e401daa8c8016df4aae1794643ed1f61af921889",
+			"source_sha256": "61d66dc6c97196b29da2ed4bd98eacb88fdb620b0b463bacbb96f6f0cb32f1bc"
+		}
+	},
+	"declarations": [
+		{
+			"actual_type": "@Filter.Eventually.{0} Real\n  (fun (s : Real) =>\n    And (BVE.Well.IsWell (BVE.Well.density s))\n      (And\n        (@Exists.{1} (Nat → Real) fun (E : Nat → Real) =>\n          BVE.Well.Spectrum (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))\n            (BVE.Well.density s) E)\n        (∀ (E : Nat → Real),\n          BVE.Well.Spectrum (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))\n              (BVE.Well.density s) E →\n            @LT.lt.{0} Real Real.instLT\n              (@HDiv.hDiv.{0, 0, 0} Real Real Real\n                (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))\n                (@OfNat.ofNat.{0} Real (nat_lit 9)\n                  (@instOfNatAtLeastTwo.{0} Real (nat_lit 9) Real.instNatCast\n                    (@Nat.instAtLeastTwoHAddOfNat (@OfNat.ofNat.{0} Nat (nat_lit 8) (instOfNatNat (nat_lit 8)))\n                      (@Nat.instNeZeroSucc (@OfNat.ofNat.{0} Nat (nat_lit 7) (instOfNatNat (nat_lit 7)))))))\n                (@OfNat.ofNat.{0} Real (nat_lit 4)\n                  (@instOfNatAtLeastTwo.{0} Real (nat_lit 4) Real.instNatCast\n                    (@Nat.instAtLeastTwoHAddOfNat (@OfNat.ofNat.{0} Nat (nat_lit 3) (instOfNatNat (nat_lit 3)))\n                      (@Nat.instNeZeroSucc (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))))))\n              (@HDiv.hDiv.{0, 0, 0} Real Real Real\n                (@instHDiv.{0} Real (@DivInvMonoid.toDiv.{0} Real Real.instDivInvMonoid))\n                (E (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))\n                (E (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1))))))))\n  (@nhdsWithin.{0} Real\n    (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))\n    (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))\n    (@Set.Ioi.{0} Real Real.instPreorder (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))))",
+			"axioms": [
+				"propext",
+				"Classical.choice",
+				"Quot.sound",
+				"BVE.Well.regular_first_variation"
+			],
+			"declaration": "BVE.Well.counterexample",
+			"environment_sha256": "571b049d72b24d6b67814b5830116862454ee76f9c0d007febafab7c079098eb",
+			"kind": "theorem",
+			"lean_version": "Lean (version 4.31.0, x86_64-w64-windows-gnu, commit 68218e876d2a38b1985b8590fff244a83c321783, Release)",
+			"semantic_sha256": "09ece32b1de9382323c5f1ab290291189318328a3ab5e7699ccca211adb520bc",
+			"type_sha256": "ab38b76bd05aed41e00db363f691406e2af00af4133e37b4b1fbe4e89d8725e0",
+			"universes": []
+		},
+		{
+			"actual_type": "∀ (h : Real → Real),\n  @Continuous.{0, 0} Real Real\n      (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))\n      (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))\n      h →\n    @Exists.{1} (Real → Nat → Real) fun (E : Real → Nat → Real) =>\n      And\n        (@Filter.Eventually.{0} Real\n          (fun (s : Real) =>\n            BVE.Well.Spectrum (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))\n              (fun (x : Real) =>\n                @HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)\n                  (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))\n                  (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) s (h x)))\n              (E s))\n          (@nhds.{0} Real\n            (@UniformSpace.toTopologicalSpace.{0} Real\n              (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))\n            (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))))\n        (∀ (n : Nat),\n          And\n            (@Eq.{1} Real (E (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) n)\n              (@HPow.hPow.{0, 0, 0} Real Nat Real (@instHPow.{0, 0} Real Nat (@Monoid.toPow.{0} Real Real.instMonoid))\n                (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n                  (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)\n                    (@Nat.cast.{0} Real Real.instNatCast n)\n                    (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))\n                  Real.pi)\n                (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2)))))\n            (@HasDerivAt.{0, 0} Real (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField)\n              Real Real.instAddCommGroup\n              (@Semiring.toModule.{0} Real\n                (@DivisionSemiring.toSemiring.{0} Real\n                  (@Semifield.toDivisionSemiring.{0} Real\n                    (@Field.toSemifield.{0} Real\n                      (@NormedField.toField.{0} Real\n                        (@NontriviallyNormedField.toNormedField.{0} Real\n                          (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField)))))))\n              (@UniformSpace.toTopologicalSpace.{0} Real\n                (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))\n              (@IsModuleTopology.toContinuousSMul.{0, 0} Real\n                (@UniformSpace.toTopologicalSpace.{0} Real\n                  (@PseudoMetricSpace.toUniformSpace.{0} Real\n                    (@SeminormedRing.toPseudoMetricSpace.{0} Real\n                      (@SeminormedCommRing.toSeminormedRing.{0} Real\n                        (@NormedCommRing.toSeminormedCommRing.{0} Real\n                          (@NormedField.toNormedCommRing.{0} Real\n                            (@NontriviallyNormedField.toNormedField.{0} Real\n                              (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))))\n                Real Real.instAdd\n                (@SMulZeroClass.toSMul.{0, 0} Real Real\n                  (@AddZero.toZero.{0} Real\n                    (@AddZeroClass.toAddZero.{0} Real\n                      (@AddMonoid.toAddZeroClass.{0} Real\n                        (@SubNegMonoid.toAddMonoid.{0} Real\n                          (@AddGroup.toSubNegMonoid.{0} Real\n                            (@AddCommGroup.toAddGroup.{0} Real Real.instAddCommGroup))))))\n                  (@DistribSMul.toSMulZeroClass.{0, 0} Real Real\n                    (@AddMonoid.toAddZeroClass.{0} Real\n                      (@SubNegMonoid.toAddMonoid.{0} Real\n                        (@AddGroup.toSubNegMonoid.{0} Real (@AddCommGroup.toAddGroup.{0} Real Real.instAddCommGroup))))\n                    (@DistribMulAction.toDistribSMul.{0, 0} Real Real\n                      (@Semiring.toMonoid.{0} Real\n                        (@DivisionSemiring.toSemiring.{0} Real\n                          (@Semifield.toDivisionSemiring.{0} Real\n                            (@Field.toSemifield.{0} Real\n                              (@NormedField.toField.{0} Real\n                                (@NontriviallyNormedField.toNormedField.{0} Real\n                                  (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField)))))))\n                      (@SubNegMonoid.toAddMonoid.{0} Real\n                        (@AddGroup.toSubNegMonoid.{0} Real (@AddCommGroup.toAddGroup.{0} Real Real.instAddCommGroup)))\n                      (@Module.toDistribMulAction.{0, 0} Real Real\n                        (@DivisionSemiring.toSemiring.{0} Real\n                          (@Semifield.toDivisionSemiring.{0} Real\n                            (@Field.toSemifield.{0} Real\n                              (@NormedField.toField.{0} Real\n                                (@NontriviallyNormedField.toNormedField.{0} Real\n                                  (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))\n                        (@AddCommGroup.toAddCommMonoid.{0} Real Real.instAddCommGroup)\n                        (@Semiring.toModule.{0} Real\n                          (@DivisionSemiring.toSemiring.{0} Real\n                            (@Semifield.toDivisionSemiring.{0} Real\n                              (@Field.toSemifield.{0} Real\n                                (@NormedField.toField.{0} Real\n                                  (@NontriviallyNormedField.toNormedField.{0} Real\n                                    (@DenselyNormedField.toNontriviallyNormedField.{0} Real\n                                      Real.denselyNormedField)))))))))))\n                (@UniformSpace.toTopologicalSpace.{0} Real\n                  (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))\n                (@IsTopologicalSemiring.toIsModuleTopology.{0} Real Real.semiring\n                  (@UniformSpace.toTopologicalSpace.{0} Real\n                    (@PseudoMetricSpace.toUniformSpace.{0} Real\n                      (@SeminormedRing.toPseudoMetricSpace.{0} Real\n                        (@SeminormedCommRing.toSeminormedRing.{0} Real\n                          (@NormedCommRing.toSeminormedCommRing.{0} Real\n                            (@NormedField.toNormedCommRing.{0} Real\n                              (@NontriviallyNormedField.toNormedField.{0} Real\n                                (@DenselyNormedField.toNontriviallyNormedField.{0} Real Real.denselyNormedField))))))))\n                  (@IsTopologicalRing.toIsTopologicalSemiring.{0} Real\n                    (@UniformSpace.toTopologicalSpace.{0} Real\n                      (@PseudoMetricSpace.toUniformSpace.{0} Real\n                        (@SeminormedRing.toPseudoMetricSpace.{0} Real\n                          (@SeminormedCommRing.toSeminormedRing.{0} Real\n                            (@NormedCommRing.toSeminormedCommRing.{0} Real\n                              (@NormedField.toNormedCommRing.{0} Real\n                                (@NontriviallyNormedField.toNormedField.{0} Real\n                                  (@DenselyNormedField.toNontriviallyNormedField.{0} Real\n                                    Real.denselyNormedField))))))))\n                    (@NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing.{0} Real\n                      (@NonUnitalCommRing.toNonUnitalNonAssocCommRing.{0} Real\n                        (@NonUnitalNormedCommRing.toNonUnitalCommRing.{0} Real\n                          (@NormedCommRing.toNonUnitalNormedCommRing.{0} Real Real.normedCommRing))))\n                    instIsTopologicalRingReal)))\n              (fun (s : Real) => E s n)\n              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n                (@Neg.neg.{0} Real Real.instNeg\n                  (E (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero)) n))\n                (@intervalIntegral.{0} Real Real.normedAddCommGroup\n                  (@InnerProductSpace.toNormedSpace.{0, 0} Real Real Real.instRCLike\n                    (@NormedAddCommGroup.toSeminormedAddCommGroup.{0} Real Real.normedAddCommGroup)\n                    (@RCLike.toInnerProductSpaceReal.{0} Real Real.instRCLike))\n                  (fun (x : Real) =>\n                    @HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul) (h x)\n                      (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n                        (@OfNat.ofNat.{0} Real (nat_lit 2)\n                          (@instOfNatAtLeastTwo.{0} Real (nat_lit 2) Real.instNatCast\n                            (@Nat.instAtLeastTwoHAddOfNat (@OfNat.ofNat.{0} Nat (nat_lit 1) (instOfNatNat (nat_lit 1)))\n                              (@Nat.instNeZeroSucc (@OfNat.ofNat.{0} Nat (nat_lit 0) (instOfNatNat (nat_lit 0)))))))\n                        (@HPow.hPow.{0, 0, 0} Real Nat Real\n                          (@instHPow.{0, 0} Real Nat (@Monoid.toPow.{0} Real Real.instMonoid))\n                          (Real.sin\n                            (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n                              (@HMul.hMul.{0, 0, 0} Real Real Real (@instHMul.{0} Real Real.instMul)\n                                (@HAdd.hAdd.{0, 0, 0} Real Real Real (@instHAdd.{0} Real Real.instAdd)\n                                  (@Nat.cast.{0} Real Real.instNatCast n)\n                                  (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne)))\n                                Real.pi)\n                              x))\n                          (@OfNat.ofNat.{0} Nat (nat_lit 2) (instOfNatNat (nat_lit 2))))))\n                  (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))\n                  (@OfNat.ofNat.{0} Real (nat_lit 1) (@One.toOfNat1.{0} Real Real.instOne))\n                  (@MeasureTheory.MeasureSpace.volume.{0} Real Real.measureSpace)))\n              (@OfNat.ofNat.{0} Real (nat_lit 0) (@Zero.toOfNat0.{0} Real Real.instZero))))",
+			"axioms": [
+				"propext",
+				"Classical.choice",
+				"Quot.sound",
+				"BVE.Well.regular_first_variation"
+			],
+			"declaration": "BVE.Well.regular_first_variation",
+			"environment_sha256": "571b049d72b24d6b67814b5830116862454ee76f9c0d007febafab7c079098eb",
+			"kind": "axiom",
+			"lean_version": "Lean (version 4.31.0, x86_64-w64-windows-gnu, commit 68218e876d2a38b1985b8590fff244a83c321783, Release)",
+			"semantic_sha256": "0cf31e81f2bd3f3c2a603210e401daa8c8016df4aae1794643ed1f61af921889",
+			"type_sha256": "0493b1205478d02d2fcef23400ebbcfb415061ca9fd1bc0c99803ba5a4aef55e",
+			"universes": []
+		}
+	],
+	"files": {
+		"Well.lean": "61d66dc6c97196b29da2ed4bd98eacb88fdb620b0b463bacbb96f6f0cb32f1bc",
+		"brief.json": "31bab6e7e90e23ebcad2da7bf5d2f49e838bc7c4871c1fae4aa8231182d35f95",
+		"sources/confirmation.md": "a88de2048b09ef53243f5b81a421e2e26cddacc3d31f7cca3f8ea633bb32f8de",
+		"sources/originals.txt": "fc8610b0fc5ac524a1ef6977860f30bfc70fa49341309e66b85d7fc517763c45",
+		"sources/search.txt": "701467270c8a42ee3e36b7bc179c7d2463ffdbd3b0dfc4c88f69905a6296ceef"
+	},
+	"limitations": {
+		"readback": [
+			"This is a formal readback of the supplied declaration records and definitions, not a proof audit or a comparison with an intended theorem.",
+			"Both input snapshot digests match the packet. The Lean environment, proof terms and independent compilation were not available for verification.",
+			"BVE.Well.regular_first_variation is recorded as an axiom. Its mathematical validity and external justification are outside this readback.",
+			"The supplied definitions do not expand the imported ContDiff predicate or its order type. The readback retains the literal top-order regularity requirement."
+		],
+		"review": [
+			"Review was confined to the frozen packet and its listed snapshots. The original PDFs and external library repositories were not independently retrieved; citation and search assessment uses the supplied source extracts and search evidence.",
+			"Lean compilation and kernel checking were not independently rerun. The machine-verification evidence was checked for consistency and linkage to the supplied source.",
+			"Both machine records report exact_root_passed as false and machine_verification_passed as true. Approval is limited to the explicitly disclosed external-axiom scope, not an axiom-free formal proof."
+		]
+	},
+	"readback": "e107b48671a7f58241277a76adc879c2f3d5e003690e4c0b9ece5e2319b071c4",
+	"review": "ee8b3a783152d684a4049c22d95d0d54a89c5eb32b1f7a166c3f6175366f57e6",
+	"reviewers": [
+		"01a278c7-a4b5-73b0-b5bb-e9bdbdcdad68",
+		"01a278d1-a8db-7300-9ecc-f6130186ad8a"
+	],
+	"roots": {
+		"Well": {
+			"declaration": "BVE.Well.counterexample",
+			"environment_sha256": "571b049d72b24d6b67814b5830116862454ee76f9c0d007febafab7c079098eb",
+			"exact_root_passed": false,
+			"expected_type": "∀ᶠ s in nhdsWithin (0 : ℝ) (Set.Ioi 0), BVE.Well.IsWell (BVE.Well.density s) ∧\n    (∃ E, BVE.Well.Spectrum 1 (BVE.Well.density s) E) ∧\n    ∀ E, BVE.Well.Spectrum 1 (BVE.Well.density s) E → (9:ℝ)/4 < E 2 / E 1",
+			"external_axioms": [
+				"BVE.Well.regular_first_variation"
+			],
+			"file": "Well.lean",
+			"input_snapshot_sha256": "bde1499f632d98f41f2d9897a975a2b8563fe56cd1cc64c32168a5ef2f441ab4",
+			"machine_verification_passed": true,
+			"manifest_sha256": "aa68d7d294ec901e90bcb7797b720fe80df24de0c0035727296c8bda237218d6",
+			"run_id": "b887dde4524a477ab29d8cab2f0716f4",
+			"semantic_sha256": "09ece32b1de9382323c5f1ab290291189318328a3ab5e7699ccca211adb520bc",
+			"source_sha256": "61d66dc6c97196b29da2ed4bd98eacb88fdb620b0b463bacbb96f6f0cb32f1bc"
+		}
+	},
+	"schema": "lean-submission/v1",
+	"status": "LEAN_WITH_EXTERNAL_AXIOMS",
+	"trust": "COORDINATOR_ATTESTED_TOOL_TRANSCRIPT"
+}

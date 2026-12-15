@@ -1,49 +1,43 @@
-# Sturm-Liouville 边值问题研究
+# Sturm–Liouville 边值问题研究
 
-[English](README_EN.md) | [按问题阅读](docs/research-guide.md) | [问题与剩余缺口](research_map.md) | [接续研究](state/RESUME.md)
+[English](README_EN.md) · [27 个问题](problems/README.md) · [42 份稿件的现用版本](reports/closure-20261215/README.md) · [Lean](formal/README.md) · [当前接续](state/RESUME.md)
 
-本仓库保存 Sturm-Liouville 理论的人机合作研究: 证明, 反例, 失败路线, 计算工具和部分 Lean 形式化. 数学来源包括既有文献, 合作者工作和项目推导, 归属与证据以原文和研究包为准. 项目使用 [数学研究插件](https://github.com/xsoc1/rigorous-open-math-research) 支持长期研究与验证.
+这个项目研究两个问题: 在真实算子幂域里, 删掉哪些多项式仍能逼近任意函数? 在密度受限的弦上, 相邻特征值的比值和间距能有多大、能有多小?
 
-## 两条研究主线
+## 从一个可核对的结论开始
 
-- **左定空间与正交系.** 研究 Krein 模型中的算子幂域, 原稀疏多项式族的完备性, 删项闭包, 有限约束及稳定替代系. 区分代数多项式传输, 抽象完备化和真实自伴算子域.
-- **特征值比值与谱隙.** 研究 Dirichlet 问题 $-y''=\lambda\rho y$ 的相邻比值与间距极值, 开关结构, 对称性及唯一性. 各证明的权重类与参数范围分别保留.
+对两端固定、密度有正上下界的弦, 每个相邻特征值比值都大于 1, 但可以任意接近 1. **全体密度和指标上的下确界是 1, 而且取不到.** 常密度就能给出逼近序列; 要对每个固定密度证明收敛, 才用到谱渐近.
 
-## 代表成果与适用范围
+[读 B2 证明](results/B2/README.md) · [分段密度与收敛速度](results/B2/steps.md) · [核对 Lean 依赖](formal/README.md)
 
-| 问题 | 已有成果 | 推荐证明 |
+**复审更正.** 单阱形状并不保证所有相邻比值都以常密度为上界. 对一个光滑的对称单阱扰动, 第三与第二特征值之比超过 $9/4$. [读反例](results/B2/single-well.md). 此结果不涉及首对比值.
+
+## 一张数表的反例
+
+密度介于 1 和 4 时, 第十二谱隙能小到什么程度? [一根给定的分层弦](results/revisions/Gap12.md) 满足
+$$
+\lambda_{13}-\lambda_{12}<0.255933600<0.25593826.
+$$
+右端是旧表的数值, 因此它不是最小值. [整数区间计算](research/artifacts/Corrections-20261215/lean/Gap.lean) 已由 Lean 内核核验; 两根的存在与编号见解析证明. 真正的最小值仍待确定.
+
+## 选择研究线
+
+| 想查什么 | 推荐起点 | 使用时注意 |
 | --- | --- | --- |
-| 全序列相邻比值 B1/B2 | 在原文权重类中有上确界闭式; 下确界为 1 且不达到 | [上确界](docs/SL_ratio_proof.tex), [下确界](docs/SL_inf_ratio_proof.tex) |
-| 固定指标候选 B3 | 平衡候选的 2n 简单根计数, 候选比值严格递减及其极限; 与全局最优值相等仍开放 | [候选谱证明](docs/SL_fixed_n_supremum.tex) |
-| n=1 谱隙 B4 | 归一化盒类 $1\le\rho\le R$ 中全部 $R>1$ 的 SUP/INF 证明链 | [主证明及前置材料](docs/research-guide.md#n1-谱隙) |
-| n>=2 谱隙 B4 | 有限块与精确开关结构, 弱反差局部唯一性; G2 对全部精确零点在 $1\le R\le R_{max}$ 上给统一正块宽 | [局部证明](docs/SL_gap_nge2_symmetry_local_proof.tex), [完整 G2 补证](docs/SL_G2_compactness_proof.md) |
-| 原族与删项 A1/A11/A12 | 固定 $c>0$, 真实复 $\mathcal H_c^s$, $0\le s<7/2$: 原族稠密; 任意保留集的稠密充要判据, 两奇偶倒数和发散时的精确缺迹闭包, 任一收敛时无限余维 | [成员窗口](docs/SL_fractional_left_definite.tex), [全窗口删项](docs/SL_full_window_deletions_and_finite_constraints.md) |
-| 有限约束 A3-KREIN-FINITE | 同一模型及窗口内, 逐个成员筛选的完备性恰对应连续中心迹的部分坐标核交 | [完整证明第 7 节](docs/SL_full_window_deletions_and_finite_constraints.md#7-任意有限个连续约束下的逐项筛选分类) |
-| 整数阶替代系 A10 | 每个固定 $c>0$ 和非负整数阶的 Hermite-Legendre Riesz 替代基; 次数一致界, 速率另需加权系数条件 | [完整整数阶证明](docs/SL_integer_left_definite_riesz_systems.md) |
-| 有界方向谱尾 B11 | 正有界密度及实 $L^\infty$ 方向的 Parseval 剩余与两侧谱尾界; 符号认证需可靠有限输入包络 | [完整谱尾证明](docs/SL_bounded_direction_spectral_tail.md) |
+| 原多项式族能在哪些阶数使用? | [成员窗口](docs/SL_fractional_left_definite.tex) · [独审](reports/reaudit-20261215/Awindow.md) | 固定 $c>0$, $0\le s<7/2$. 进入幂域先于讨论稠密性. |
+| 删项、有限约束与替代基 | [全窗口删项](docs/SL_full_window_deletions_and_finite_constraints.md) · [整数阶替代系](docs/SL_integer_left_definite_riesz_systems.md) | 逐项筛选不同于投影或更换基. |
+| 固定序号的比值上确界 | [平衡候选](docs/SL_fixed_n_supremum.tex) · [独审](reports/reaudit-20261215/Bratio.md) | 候选序列的极限不证明全局最优性. |
+| 谱隙极值与对称性 | [首隙极值](results/revisions/First.md) · [多开关与质量型](results/revisions/Multi.md) | 精确零点的块宽控制不解决高阶 ND/G1. |
+| 能否复用旧证明? | [逐项替换表](reports/closure-20261215/README.md) · [首次审阅](reports/reaudit-20261215/README.md) | 16 份原稿按复审范围使用, 26 份按新稿替换相应段落. |
 
-这些条目分别指向具体数学合同. G2 不证明 ND/G1 或无条件全局唯一性; Riesz 结论针对新替代系, 不改变原族非基结论; 谱尾结论不覆盖 delta/delta-prime 界面方向. [研究地图](research_map.md) 保留全部稳定编号及依赖, [研究导航](docs/research-guide.md) 说明前置材料和历史替代关系.
+## 核对证明
 
-## 主要开放问题
+在仓库根目录运行 `lake build`, 再运行 `lake env lean formal/Audit.lean` 检查四个定理的公理依赖. [核验清单](formal/README.md) 区分不含项目公理的两项证明和各用一条外部谱论输入的两项证明.
 
-- 固定 n 比值的全局最优性 O1/O2; n>=2 谱隙的 ND/G1, 无条件全局唯一性与最优值.
-- 收敛删项侧闭包全部元素的描述, 一般非对角 A3/A4, 无限约束, 非整数阶稳定替代系及 $c\downarrow0$ 一致性.
-- 一般递推的非齐次源项控制和更广系数族. M3/KP-DET 的已有局部或 chart 结果与剩余全局问题分别见 [导航](docs/research-guide.md#局部-chart-与外部结果).
+## 仓库怎么用
 
-## 阅读与接手
+- **接手或找资料**: [问题地图](problems/README.md) 给出编号和依赖; [工具库](tools/README.md) 记录复用限制; [脚本导航](scripts/README.md) 区分数值与证书.
+- **核对版本**: [仓库说明](docs/repository-guide.md) 解释源稿、PDF 和旧审查. [历史研究图](research_map.md) 与 [旧证明导航](docs/research-guide.md) 保留供追溯.
+- **继续工作**: [协作约定](AGENTS.md) · [研究直觉与人的批注](docs/PROJECT_UNDERSTANDING.md) · [接续记录](state/RESUME.md).
 
-| 需要什么 | 入口 |
-| --- | --- |
-| 数学理解, 直觉, 失败路线与人的批注 | [项目理解](docs/PROJECT_UNDERSTANDING.md) |
-| 当前计算接口, 精确证书和历史实现 | [脚本导航](scripts/README.md) |
-| 工具卡, 检索门禁和版本证据 | [工具入口](tools/README.md) |
-| 目录职责, 源文件与 PDF 对应, 复现 | [仓库说明](docs/repository-guide.md) |
-| 长期工作规则与本次维护 | [AGENTS.md](AGENTS.md) |
-| 最新完成工作, 未完成事项及历史发布证据 | [RESUME](state/RESUME.md) |
-
-数学证明, 独立审查, 软件测试, 工具库接收, Blueprint 接收, Lean 与远端发布分别登记. [Lean 状态](lean-proof/STATUS.md) 和对应声明的代码/日志界定形式化范围. [R14](reports/proof-audit-round14-20261004/REPORT.md), [R15](reports/proof-audit-round15-20261005/REPORT.md), [R16](reports/proof-audit-round16-20261006/REPORT.md) 保留各轮真实结果和失败回执; 整理前的入口原文在 [历史快照清单](docs/history/entry-snapshots-20261008.json), 完整对话在 [会话日志](state/AGENTS_SESSION_LOG.md).
-
-
-## 最近的 Lean 与知识复用增量
-
-真实区间复L2/Krein/加权DD局部形式化及三个精确合取根, 与面向当前问题的检索、知识包和经验复用已完成有范围验证. [Lean与证据还原](research/artifacts/lean-development-20261008/PUBLICATION.md), [五问实际使用与限制](research/artifacts/manage-context-20261009/README.md) 分别说明范围和开放连接.
+本仓库汇集既有文献、合作者材料与人机合作推导, 归属以实际来源为准. 研究与核验使用 [数学研究插件](https://github.com/xsoc1/rigorous-open-math-research).

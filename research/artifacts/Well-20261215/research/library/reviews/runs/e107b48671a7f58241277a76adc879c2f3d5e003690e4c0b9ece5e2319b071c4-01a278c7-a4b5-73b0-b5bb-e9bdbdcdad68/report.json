@@ -1,0 +1,28 @@
+{
+	"checked_paths": [
+		".lean-verify/checks/e59074af1f013f003e6f5142.json",
+		"definitions.txt"
+	],
+	"claim_results": [
+		{
+			"id": "1",
+			"reason": "The elaborated theorem asserts three simultaneous properties for every sufficiently small strictly positive real s: the specified density satisfies IsWell, a Spectrum exists, and every such Spectrum satisfies 9/4 < E(2)/E(1). The indices are zero-based. The neighborhood excludes s = 0. The recorded axiom closure includes BVE.Well.regular_first_variation.",
+			"verdict": "APPROVED"
+		},
+		{
+			"id": "2",
+			"reason": "The elaborated declaration is an axiom quantified over every globally continuous real-valued function on ℝ. A single family E is existentially quantified before the two-sided neighborhood condition and the universal index quantifier. The neighborhood includes zero and is common to the entire spectrum. The derivative is two-sided at zero, with negative sign, factor E(0,n), normalization factor 2, and frequency (n+1)π.",
+			"verdict": "APPROVED"
+		}
+	],
+	"findings": [],
+	"limitations": [
+		"This is a formal readback of the supplied declaration records and definitions, not a proof audit or a comparison with an intended theorem.",
+		"Both input snapshot digests match the packet. The Lean environment, proof terms and independent compilation were not available for verification.",
+		"BVE.Well.regular_first_variation is recorded as an axiom. Its mathematical validity and external justification are outside this readback.",
+		"The supplied definitions do not expand the imported ContDiff predicate or its order type. The readback retains the literal top-order regularity requirement."
+	],
+	"packet_sha256": "e107b48671a7f58241277a76adc879c2f3d5e003690e4c0b9ece5e2319b071c4",
+	"readback": "Definitions. Let ℕ include zero. All integrals below are real interval integrals with respect to volume.\n\nFor L ∈ ℝ, w : ℝ → ℝ and μ ∈ ℝ, Dirichlet(L,w,μ) means that there exist functions u,v : ℝ → ℝ such that both are continuous on [0,L], u(0) = u(L) = 0, there exists x ∈ (0,L) with u(x) ≠ 0, and for every x ∈ [0,L] both identities hold:\n  u(x) = ∫₀ˣ v(t) dt,\n  v(x) = v(0) − μ ∫₀ˣ w(t)u(t) dt.\nThe definition imposes no separate positivity hypothesis on L or w and no normalization on v(0).\n\nFor L ∈ ℝ, w : ℝ → ℝ and E : ℕ → ℝ, Spectrum(L,w,E) means that E is strictly increasing, i.e. E(i) < E(j) whenever i,j ∈ ℕ and i < j, and that for every μ ∈ ℝ,\n  Dirichlet(L,w,μ) ↔ ∃ n ∈ ℕ, μ = E(n).\n\nFor k,x ∈ ℝ, C(k,x) = cos(2kπx). For x ∈ ℝ, direction(x) = C(1,x) − (1/8)C(2,x). For s,x ∈ ℝ, density(s,x) = 1 + s·direction(x).\n\nFor w : ℝ → ℝ, IsWell(w) means the conjunction of:\n  (i) ContDiff ℝ ⊤ w globally on ℝ;\n  (ii) for every x ∈ [0,1], 1/2 < w(x) < 3/2 and w(1−x) = w(x);\n  (iii) for every x,y ∈ [0,1/2] with x < y, w(y) < w(x);\n  (iv) for every x,y ∈ [1/2,1] with x < y, w(x) < w(y).\n\n1. BVE.Well.counterexample (theorem). There exists δ > 0 such that for every real s with 0 < s < δ, writing wₛ(x) = 1 + s[cos(2πx) − (1/8)cos(4πx)], all three statements hold:\n  IsWell(wₛ);\n  ∃ E : ℕ → ℝ, Spectrum(1,wₛ,E);\n  ∀ E : ℕ → ℝ, Spectrum(1,wₛ,E) → 9/4 < E(2)/E(1).\nThe ratio uses the third and second entries of the zero-based enumeration. No assertion at s = 0 is included. The recorded axioms are propext, Classical.choice, Quot.sound and BVE.Well.regular_first_variation.\n\n2. BVE.Well.regular_first_variation (axiom). For every h : ℝ → ℝ, if h is continuous on ℝ, there exists E : ℝ → ℕ → ℝ satisfying both of the following:\n  (i) There exists δ > 0 such that for every s ∈ ℝ with |s| < δ, Spectrum(1, x ↦ 1 + s·h(x), E(s)) holds.\n  (ii) For every n ∈ ℕ, E(0,n) = ((n+1)π)², and the function s ↦ E(s,n) has derivative at s = 0 equal to\n    −E(0,n) ∫₀¹ h(x)·2 sin²((n+1)πx) dx.\nHere n is coerced to ℝ in the frequency and eigenvalue formulas. The spectrum condition uses a full neighborhood of zero, including zero itself. The derivative condition is imposed separately for every index at zero; it does not assert differentiability throughout that neighborhood.",
+	"verdict": "APPROVED"
+}

@@ -1,0 +1,43 @@
+{
+	"checked_paths": [
+		".lean-verify/checks/1873233a1a2d6eab0d2431a3.json",
+		".lean-verify/checks/e59074af1f013f003e6f5142.json",
+		".lean-verify/checks/ef2098372e59be87b5c18df5.json",
+		"definitions.txt",
+		"lean/Well.lean",
+		"plan.json",
+		"runs/citation2/lean-verification-runs/257b5bd228634df79440dc9c9e1ffb9b/input-snapshot.json",
+		"runs/root2/lean-verification-runs/b887dde4524a477ab29d8cab2f0716f4/input-snapshot.json",
+		"stage/Well.lean",
+		"stage/brief.json",
+		"stage/sources/confirmation.md",
+		"stage/sources/originals.txt",
+		"stage/sources/search.txt"
+	],
+	"claim_results": [
+		{
+			"id": "fact:Well",
+			"reason": "The elaborated theorem and blind readback establish the submitted statement with its correct polarity and quantifiers. The right-hand neighborhood excludes zero and asserts the three conclusions simultaneously for every sufficiently small positive s. The density, global regularity requirement, strict bounds, symmetry and strict monotonicity on both closed half-intervals are represented. Spectrum requires strict increase and exhaustive enumeration of exactly the real integral-solution eigenvalues. Existence is explicit, and the inequality holds for every such enumeration, with zero-based indices 2 and 1 corresponding to λ₃ and λ₂. The proof establishes uniqueness of enumeration by comparison in both directions. Independently, the direction moments are 1/16 and 0 for frequencies 2 and 3, respectively, so the derivative of 4λ₃−9λ₂ at zero is 9π²/4 > 0, while its value at zero is zero. The denominator remains positive by continuity. The shape bound s < 4/9 is not misrepresented as a bound on the full interval of validity of the ratio inequality.",
+			"verdict": "APPROVED"
+		},
+		{
+			"id": "citation:BVE.Well.regular_first_variation",
+			"reason": "The supplied original extracts support the stated specialization. Zettl (1.1)–(1.4), (1.17)–(1.18), Theorem 1.2.1 and Theorem 1.4.1(1)–(3) give the regular separated self-adjoint problem and exhaustive, simple, strictly ordered spectrum. For continuous h, compactness gives M = max |h| on [0,1], and |s| < 1/(1+M) ensures positive integrable weights uniformly for all indices, including s = 0. Theorem 1.6.2(3), (1.39), gives the negative eigenvalue factor and normalized squared eigenfunction in the weight derivative. The supplied free Dirichlet eigenpair yields ((n+1)π)² and 2 sin²((n+1)πx). Restriction to the line of weights gives the two-sided scalar derivative at zero. Eckhardt et al. (2.4) and Theorem 2.6 support the integral formulation with both endpoints; continuous integrands give the converse by the fundamental theorem of calculus. Taking a nonzero real or imaginary component handles complex solutions. The common local enumeration can be extended arbitrarily outside the neighborhood without affecting the derivative. The search record identifies pinned packages, broad spectral and derivative searches, actual local matches and their irrelevance, and external searches with a related but inapplicable development. No callable equivalent is evidenced. The axiom is direction-independent and contains neither the chosen Fourier moments nor the target inequality.",
+			"verdict": "APPROVED"
+		},
+		{
+			"id": "coverage",
+			"reason": "The inventory contains one submitted fact and one disclosed external axiom. The Lean source covers the shape, enumeration comparison, trigonometric and integral identities, exact moments, derivative comparison, denominator positivity and the resulting universal ratio assertion. The supplied definitions agree with the source. The staged and verified Lean files are byte-identical, with SHA256 61d66dc6c97196b29da2ed4bd98eacb88fdb620b0b463bacbb96f6f0cb32f1bc, matching both run input snapshots and machine coverage records. Both input-snapshot digests, run identifiers, declarations and expected types match their corresponding records. The elaborated declarations share the recorded environment and agree with the contracts. The theorem's recorded axiom closure contains only the standard logical axioms and the disclosed regular_first_variation premise. The status LEAN_WITH_EXTERNAL_AXIOMS accurately distinguishes this result from unconditional formal closure. No additional submitted mathematical result lacks coverage.",
+			"verdict": "APPROVED"
+		}
+	],
+	"findings": [],
+	"limitations": [
+		"Review was confined to the frozen packet and its listed snapshots. The original PDFs and external library repositories were not independently retrieved; citation and search assessment uses the supplied source extracts and search evidence.",
+		"Lean compilation and kernel checking were not independently rerun. The machine-verification evidence was checked for consistency and linkage to the supplied source.",
+		"Both machine records report exact_root_passed as false and machine_verification_passed as true. Approval is limited to the explicitly disclosed external-axiom scope, not an axiom-free formal proof."
+	],
+	"packet_sha256": "ee8b3a783152d684a4049c22d95d0d54a89c5eb32b1f7a166c3f6175366f57e6",
+	"readback": "",
+	"verdict": "APPROVED"
+}

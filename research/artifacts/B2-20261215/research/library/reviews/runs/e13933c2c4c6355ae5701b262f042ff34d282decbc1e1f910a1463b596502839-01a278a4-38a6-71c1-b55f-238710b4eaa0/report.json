@@ -1,0 +1,27 @@
+{
+	"checked_paths": [
+		".lean-verify/checks/74e974c64e47e21f1b21c16e.json",
+		"definitions.txt"
+	],
+	"claim_results": [
+		{
+			"id": "1",
+			"reason": "The complete supplied type of BVE.b2 admits an unambiguous readback. It asserts spectral existence for each admissible weight, strict ratio inequalities and convergence for every spectrum of that weight, and a global unattained greatest lower bound. The convergence is pointwise in the weight and spectrum. The declaration is a theorem whose recorded axiom dependencies include BVE.regular_growth.",
+			"verdict": "APPROVED"
+		},
+		{
+			"id": "2",
+			"reason": "The complete supplied type of BVE.regular_growth admits an unambiguous readback. It existentially quantifies a positive spectrum and a positive quadratic-growth coefficient after fixing the parameters and admissible weight. The denominator is the square of the real number obtained by casting n and adding one. The declaration is explicitly an axiom, not a proved theorem.",
+			"verdict": "APPROVED"
+		}
+	],
+	"findings": [],
+	"limitations": [
+		"This is a formal-statement readback only. No proof terms or independently executable Lean environment were supplied, and no kernel replay was performed.",
+		"BVE.regular_growth is an explicitly recorded nonstandard axiom in the dependency list of BVE.b2. Its mathematical validity is not established by this readback.",
+		"The supplied definitions were read as source text; their identity with the definitions in the recorded Lean environment was not independently verified."
+	],
+	"packet_sha256": "e13933c2c4c6355ae5701b262f042ff34d282decbc1e1f910a1463b596502839",
+	"readback": "All natural-number indices below belong to ℕ = {0, 1, 2, …}. All functions and sequences have the indicated total domains.\n\nDefinitions:\n\n1. For L, a, b ∈ ℝ and w : ℝ → ℝ, Admissible(L,a,b,w) means that w is almost-everywhere measurable with respect to Lebesgue measure restricted to (0,L), and a ≤ w(x) ≤ b for almost every x with respect to that same restricted measure. These conditions impose no pointwise bounds at the endpoints or outside (0,L).\n\n2. For L ∈ ℝ, w : ℝ → ℝ and μ ∈ ℝ, Dirichlet(L,w,μ) means that there exist u,v : ℝ → ℝ, both continuous on [0,L], such that u(0) = u(L) = 0, there exists x ∈ (0,L) with u(x) ≠ 0, and for every x ∈ [0,L] both identities hold:\n   u(x) = ∫₀ˣ v(t) dt,\n   v(x) = v(0) − μ ∫₀ˣ w(t)u(t) dt.\nThe integrals are the real interval integrals appearing in the definition. No separate normalization of v(0) is stated.\n\n3. For L ∈ ℝ, w : ℝ → ℝ and E : ℕ → ℝ, Spectrum(L,w,E) means that E is strictly increasing, namely for all m,n ∈ ℕ, m < n implies E(m) < E(n), and for every μ ∈ ℝ, Dirichlet(L,w,μ) holds if and only if there exists n ∈ ℕ such that μ = E(n).\n\n4. For E : ℕ → ℝ and n ∈ ℕ, ratio(E,n) = E(n+1)/E(n), using Lean's real division.\n\n5. For L,a,b ∈ ℝ, Ratios(L,a,b) is the set of all r ∈ ℝ for which there exist w : ℝ → ℝ and E : ℕ → ℝ such that Admissible(L,a,b,w), Spectrum(L,w,E), and there exists n ∈ ℕ with r = ratio(E,n).\n\nClaim 1 — BVE.b2 (theorem):\nFor every L,a,b ∈ ℝ, if 0 < L, 0 < a and a ≤ b, then both of the following hold:\n(a) For every w : ℝ → ℝ satisfying Admissible(L,a,b,w), there exists E : ℕ → ℝ satisfying Spectrum(L,w,E); moreover, for every E : ℕ → ℝ satisfying Spectrum(L,w,E), one has ratio(E,n) > 1 for every n ∈ ℕ and lim_{n→∞} ratio(E,n) = 1.\n(b) The real number 1 is a greatest lower bound of Ratios(L,a,b), and 1 does not belong to Ratios(L,a,b). Explicitly, every member of this set is at least 1, and every real lower bound of this set is at most 1.\nThe hypotheses allow a = b. The limit is taken along the natural-number atTop filter in the usual real topology, with w and E fixed.\n\nClaim 2 — BVE.regular_growth (axiom):\nFor every L,a,b ∈ ℝ and every w : ℝ → ℝ, if 0 < L, 0 < a, a ≤ b and Admissible(L,a,b,w), then there exists E : ℕ → ℝ such that Spectrum(L,w,E), E(n) > 0 for every n ∈ ℕ, and there exists c ∈ ℝ with c > 0 such that\n   lim_{n→∞} E(n)/((n : ℝ)+1)² = c.\nHere n is cast to ℝ before adding 1, and the exponent is the natural number 2. The limit is along the natural-number atTop filter in the usual real topology. The hypotheses allow a = b. The coefficient c is existentially quantified inside the scope of the chosen spectrum and need not be common to different weights.",
+	"verdict": "APPROVED"
+}

@@ -4057,3 +4057,43 @@ gateway v13实际ensure ALREADY_READY/changes[]及snapshot exit0, runtime API ma
 ## 2026-10-09 最新插件与研究仓库上传授权
 
 用户在Lean和manage两项本地验收后明确要求"上传推送最新版本插件与研究仓库", 本轮授权覆盖两项联合增量, 精确提交并按origin后fork正常快进推送. 原KP-DET及原未跟踪工作不纳入. 18份超限JSON保持原路径/原字节, 按SHA去重gzip发布并附完整还原映射和拒绝覆盖的还原器; 不截短或改写旧机器/语义证据. 源码与回执引用副本、README和续接指针同步, 不修改全局安装或canonical、不自动续跑研究. [实际打包与范围](../research/artifacts/lean-development-20261008/PUBLICATION.md) 保留命令. 精确提交/推送/远端读回以F:/tools/joint-publication-20261009/DELIVERY.json和真实远端为准; 本条不预先宣称发布完成.
+
+
+## 2026-12-15 BVE 重构与 B2 试点
+
+### 请求与取舍
+
+用户在多项目资产复用工作中指出 BVE 仓库需要大规模重构, 随后提出旧 Lean 工程可能需要全部删去、改用已确认且外库不可调用的引用公理方案, 余下数学证明重审整理, 并确认“做”. 按本地重构、重新审阅和 B2 先行处理. 旧资料有未跟踪成果和审查绑定, 协作者采取保留原路径、独立新工程、旧工程停止作为新交付入口的可逆方案. 不推断已有破坏性清理或远端发布授权. 未重开旧 R17 或跨项目试验.
+
+### 恢复和入口
+
+- 起点 main/9f8b913cb408f5bb1f896d9df87ab5d3fd0cce9e. 初始工作树有 15 个已跟踪修改与 13764 个未跟踪条目. 未把 KP-DET、前轮形式化、密度余项修订及其他旧工作算成本轮新作. 现行 gateway ensure 成功, 只刷新 research/work/runtime 状态, 不改 canonical.
+- F:/tools/bve-rebuild-20261215/ 下有 history.bundle (git bundle verify 全历史, 含 stash), before.zip (35762 个文件, 未压缩 21895244503 字节), preserved.json、inventory.json 和 status.txt. ZIP 完整 CRC 检查通过, 另有 4 件抽样恢复及旧源逐字节比对. 工作副本归档不含 .git、lean-proof/.lake、_xsoc1_work、_ai4math_pages、tmp_ai4math. 依赖缓存保留原地. 恢复时在另一个空目录验证 bundle 和 ZIP, 按原路径选择性取回, 不在脏工作树直接覆盖.
+- [本次入口快照](../docs/history/rebuild-20261215/manifest.json) 保留切换前的实际工作树, 含旧 AGENTS、RESUME、current 全树及工具库纠错前指针. 本日志保留原前缀. 旧图和研究指南仍为历史审查的输入. [新问题地图](../problems/README.md) 接管当前 27 个 ID 及证据边界. 原有 v1 机器状态顶层字段、类型和历史预算保留, full_formalization 保留接续指针, 完整历史字段从原状态快照取回. 本轮无新的 Q-/R- 研究任务 ID.
+
+### 数学审阅与纠错
+
+- 使用安装版 manage 2.2.0 的 research_review.py, 在外部 audit 中冻结最小输入, 原生新上下文分 10 个专题包、3 个综述包及 2 个后继包独立审阅. 逐项对应 [索引](../reports/reaudit-20261215/inventory.tsv), 受审文本与当前路径配对, 外部 transcripts 存原始派发/完成. 35 份专题稿 16 份逐项通过、19 份退修, 7 份综述退修. 仅 Awindow 作为旧专题整包通过; 其他包有可保留单项. 未将已提交报告等同于原文所有外引、实验、Lean、Blueprint 或工具接收.
+- B2 原稿第 298–302 行引用的全指标单阱界被反例否定. 核对 Hedhly arXiv:2111.01728 第 2 页方程/定义、定理 1 (2.4), 另人复核 [扰动反例](../results/B2/single-well.md): 对数比值的一阶系数为 1/16. 不推翻首对或另立的间距结论. 通过 research_corrections.py issue 与独立证据隔离 single-well-intersection, [真实请求](../research/library/corrections/requests/7bddf0fef78711123eff07c2ac64cc1ab0dd4319535ac42ce3c3cf02999a3787.json). 当前索引可用项 60→59, 受阻 34→35. 跨项目预览目录查询该标识无命中, 不据此认定各外部副本均已同步.
+- [后继审阅](../reports/reaudit-20261215/Repaired.md) 覆盖 [B2](../results/B2/README.md)、[相角计数与两层反例](../results/B2/steps.md) 及 [三条局部替换](../results/ERRATA.md). 改正 A5 的乘积/对数混用、B1 胞元编号和 B4 错误的 π 下界. 无本轮全局最优性、数值表或全部证明修复结论. 高阶间距表的 R=4、n=12 线索仍应独立认证.
+
+### 形式化边界
+
+- [旧工程索引](../formal/legacy.tsv) 的 318 项中 65 个已跟踪, 253 个未跟踪. 旧源码、28 个库目标、.lake 包和冻结快照均留原地. [短名表](../formal/symbols.tsv) 是词法候选. 不把注释命中当作内核漏洞, 不沿用旧编译批准.
+- 新工程位于 research/artifacts/B2-20261215/lean, 仅从已有包缓存取库. 仓库外 Lean 4.31.0, mathlib fabf563a7c95a166b8d7b6efca11c8b4dc9d911f. 初次试写上下界次序用错, 在 trial1.log 保留, 改为 ge_of_tendsto'. 以安装版 lean-verify 2.3.0 的 verify_lean_project.py --direct 检查 theorem.json 和 citation.json, 均 exit 0, machine_verification_passed=true, exact_root_passed=false. 旧本地可测 DD 发展不等于可直接调用的同合同外库定理.
+- lean_submission.py readback 后, 第一次比对要求补枚举穷尽性、边界及积分解约定, 第二次比对要求原文证据. 补入 Tilli–Zucco Remark 2.7 与定理 4.3(ii), Zettl (2.8), Eckhardt 等 (2.4) 与定理 2.6 原文. 补足摘录最后数行时, 一次 prepare 检出 input changed 而拒绝建包, 对最终固定原文另起成功. 不改主证明和已读类型. 新审查者批准事实、唯一外引与覆盖后 seal 成功. [原回执及重放入口](../formal/README.md), [封包](../research/artifacts/B2-20261215/proved/LEAN.json). B2 的全谱枚举及增长是有外引的前提, 不是 Lean 无条件证明. 未将单阱反例、其他后继稿或旧仓库纳入这个包. 没有远端提交、推送、插件安装或 Blueprint 接收.
+
+### 本轮交付检查
+
+实际核对 27 个问题编号、424 个当前本地链接及所用行号目标, 15 份解析包的分项和受审源对应、4 份 Lean 审查回执、封包 material 与 stage、当前摘要 v1 顶层兼容性、11 个改版前入口快照及隔离前后集合. 备份范围 35762 个原路径无缺失, 除明确可变入口外做大小比对, 其中 2854 个保护对象另逐字节核对. 对 Git 基线检查时, 本文件原有第 16808 行末尾空格仍被报出, 已在工作前快照确认并按保留日志前缀要求不改. 其他入口 git diff --check 无错误, 日志本轮追加段无新尾随空白. 核查脚本与本地操作记录见外部恢复目录的 AGENTS.md. 未重编全旧库或所有历史文稿.
+
+
+## 2026-12-15 修订整合与发布范围
+
+用户在首轮试点后明确要求继续到本轮重构完成, 必要的内容直接删除, 完成后同步推送 GitHub. 本轮从研究 main 9f8b913 起步. 保留既有 SL_inf_ratio_proof.tex 的跳跃密度余项修正作为该稿实际受审版本. 公开日志仅在公开基线后追加本轮记录, 本机原前缀及未发布旧任务树留本机.
+
+- 25 项替换分为 Left, Ratios, First, Rigid 和 Multi, 另 1 项 B2 用先前已独审的后继文本. 每包由作者以外的新上下文按冻结替换段和对应原稿复审, 走 manage 2.2.0 research_review 派发与接收. Left 首退后改正基逐项相等的误述, First 首退后撤回对局部充分性的无依据判断. 分别换人通过. 见[逐稿对应](../reports/closure-20261215/README.md).
+- [Gap12](../results/revisions/Gap12.md) 独审另算六行整数外包并复核连续性与编号, 排除旧表给出的最小值. 有限计算与解析桥分开. 推翻单阱全指标界的证据通过原插件纠错协议隔离工具卡, 不因新稿自动解除.
+- 根目录用 Lean 4.31.0 与锁定包的相同提交, 以 `lake --packages=<本机 deps.json> build` 构建四个目标 (2691 jobs), 同一包配置执行 `env lean formal/Audit.lean` 核验合并导入和公理闭包. 不代替空缓存测试. 安装版 lean-verify 2.3.0 实际核验 Well root2/citation2 与 Corrections repairs1/table1, 通过 lean_submission 的 readback, review 和 seal. Well 初次合同命名空间问题已改, 比对退回后用连续方向绝对值的最大值确定共同双侧邻域, 复审通过. 仅有 regular_growth 和 regular_first_variation 两条外引. 见[四根范围](../formal/README.md).
+- 旧 318 份 Lean 源与三份配置从备份读回, 对工作树与压缩包逐份配对. 旧 .lake/build 按路径、名称、哈希及用途排除可能受引用的工件. 1150 个可再生文件共 548850004 字节, 完整备份并逐文件核对后删除; [清单](../formal/cache-retirement.json). 旧包缓存与其余 507 个可能受绑定的文件留原处.
+- 本机 F:/tools/bve-rebuild-20261215/ 保存 before.zip, history.bundle, retired-build.zip, cache-retirement.json, audit, transcripts, root-build.log, root-axioms.log. 快照在 docs/history/rebuild-20261215/ 与 docs/history/release-20261215/. 不覆盖原路径恢复. 不发布本机原文摘录、转录和大体积运行快照, 不进行 Blueprint 接收. 本次授权先 origin 再 fork, 以远端 main 读回与本机 publication.json 为准.

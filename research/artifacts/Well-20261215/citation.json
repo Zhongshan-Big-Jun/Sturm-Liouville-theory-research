@@ -1,0 +1,5 @@
+{
+  "file": "Well.lean",
+  "declaration": "BVE.Well.regular_first_variation",
+  "expected_type": "∀ h : ℝ → ℝ, Continuous h →\n    ∃ E : ℝ → ℕ → ℝ, (∀ᶠ s in nhds (0 : ℝ), BVE.Well.Spectrum 1 (fun x => 1 + s * h x) (E s)) ∧\n      ∀ n : ℕ, E 0 n = (((n : ℝ)+1) * Real.pi)^2 ∧\n        HasDerivAt (fun s => E s n)\n          (-(E 0 n) * (∫ x in (0 : ℝ)..1,\n            h x * (2 * Real.sin (((n : ℝ)+1) * Real.pi * x)^2))) 0"
+}
