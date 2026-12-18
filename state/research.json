@@ -1,0 +1,2521 @@
+{
+  "baseline": {
+    "1. 多项式可以用到几阶": {
+      "inputs": {
+        "claim-A-Parity": 2,
+        "claim-A1": 2,
+        "claim-A7": 2,
+        "ref-scale": 2,
+        "sym-family": 1,
+        "sym-operator": 1,
+        "sym-space": 1,
+        "topic-aDomain": 2
+      },
+      "text": "固定 $c>0$. 在 $L^2(-1,1)$ 中取算子 [$K_c$](#sym-operator), 令\n\n$$\n\\begin{aligned}\nK_cf&=-f''+cf,\\\\\nD(K_c)&=\\left\\{f\\in H^2(-1,1):\nf'(\\pm1)=\\frac{f(1)-f(-1)}2\\right\\}.\n\\end{aligned}\n$$\n\n对 $s\\ge0$, 用 [$\\mathcal H_c^s$](#sym-space) 表示 $D(K_c^{s/2})$, 范数为 $\\|K_c^{s/2}f\\|_2$. 这采用了 [Fischbacher 等人的左定空间约定](#ref-scale). 具体的边界条件仍须逐阶检验.\n\n**定义 1.** 从 $1,x$ 开始, 对每个 $m\\ge2$ 和 $\\delta\\in\\{0,1\\}$ 定义[原多项式族](#sym-family)\n\n$$\np_0=1,\\qquad p_1=x,\\qquad\np_{2m+\\delta}=x^{2m+\\delta}\n-\\frac{m}{m-1}x^{2m-2+\\delta}.\n$$\n\n为什么要减去第二项? 偶函数须满足 $f'(1)=0$, 奇函数须满足 $f'(1)=f(1)$. 代入这两个等式, 得到同一个系数 $m/(m-1)$. [奇偶分解](#claim-A-Parity)还把区间缩至 $(0,1)$, 在 $0$ 处分别取 Neumann 与 Dirichlet 条件.\n\n**定理 1. [原族的稠密性](#claim-A1).** 全部 $p_j$ 属于 $\\mathcal H_c^s$ 且张成稠密子空间, 当且仅当 $0\\le s<7/2$. 从 $s=7/2$ 起, 除 $1,x$ 外, 各项都不再属于该空间.\n\n以 $p_4=x^4-2x^2$ 为例. 它满足原边界条件, 但 $p_4'''(1)=24$. 对偶支的余弦系数分部积分, 第一层边界项消失, 第二层留下非零的 $k^{-4}$ 首项. 相应特征值为 $(k\\pi)^2+c$, 幂域范数平方的尾部因而与\n\n$$\n\\sum_{k\\ge1} k^{2s-8}\n$$\n\n同敛散. 这说明了临界阶的来源. 要证明稠密, 还需在幂域范数中逼近任意函数. [完整论证](#topic-aDomain)先将 $f$ 谱截断为 $f_M=\\mathbf{1}_{[c,M]}(K_c)f$, 再用满足两层边界条件的多项式 $q$ 在 $\\mathcal H_c^4$ 中逼近 $f_M$. 因为 $K_c\\ge cI$, 有\n\n$\n\\|f-q\\|_{s,c}\\le \\|f-f_M\\|_{s,c}\n+c^{(s-4)/2}\\|f_M-q\\|_{4,c}.\n$\n\n两项可以依次任意减小, 而每个这样的 $q$ 都是原族的有限线性组合. 在较高阶中, 个别项失去资格也不排除其代数组合重新满足条件. 例如 $p_6-\\tfrac72 p_4=x^6-5x^4+7x^2$ 属于 $\\mathcal H_c^4$."
+    },
+    "2. 删项与中心迹": {
+      "inputs": {
+        "claim-A-SparseExamples": 2,
+        "claim-A1": 2,
+        "claim-A11": 2,
+        "claim-A11-open": 2,
+        "claim-A12": 2,
+        "ref-muntz": 1,
+        "sym-closure": 1,
+        "sym-traces": 1
+      },
+      "text": "以下设 $0\\le s<7/2$. 令 $N\\subset\\{0,1,4,5,\\ldots\\}$ 为保留的指标, [$V_N$](#sym-closure) 为相应多项式在 $\\mathcal H_c^s$ 中的闭复线性包. 把高次项分成两支:\n\n$$\nS_\\delta=\\{m\\ge2:2m+\\delta\\in N\\},\\qquad\nH_\\delta=\\sum_{m\\in S_\\delta}\\frac1m,\\qquad \\delta=0,1.\n$$\n\n**定理 2. [任意删项的闭包与余维](#claim-A11).** 若 $H_0=H_1=\\infty$, 则 $V_N$ 恰由下表中生效的条件刻画, 每一个条件贡献一维余维. 若至少一个级数收敛, 则 $V_N$ 的余维无穷.\n\n| 被删的项 | 生效的阶数 | 余下各项共同满足的条件 |\n| --- | --- | --- |\n| $p_0$ | $s>1/2$ | $f(0)=0$ |\n| $p_1$ | $s>3/2$ | $f'(0)=0$ |\n| $p_4$ | $s>5/2$ | $f''(0)=0$ |\n\n严格不等号不能换成等号. 例如删掉 $p_4$ 而保留其余各项. 因为 $p_4''(0)=-4$, 在三阶空间中丢失了一个独立的[中心迹](#sym-traces). 在 $s=5/2$ 时, 二阶导数的点值还不是连续泛函, 删去这一项仍稠密.\n\n**证明: 发散情形.** 设连续复线性泛函 $\\ell$ 在保留族上为零. 把偶支的指标改成复参数, 在 $\\Re z>0$ 定义\n\n$$\nP_z(x)=|x|^{z+6}-\\frac{z+6}{z+4}|x|^{z+4}.\n$$\n\n$P_z$ 和 $xP_z$ 满足相应边界条件. 在目标空间中它们关于 $z$ 全纯, 范数为 $O((1+|z|)^4)$. 因此 $\\ell(P_z)/(1+z)^4$ 是右半平面上的有界解析函数. 对保留的 $m\\ge4$, 它在 $z=2m-6$ 处为零. 若 $H_0=\\infty$, 这些零点违反非零有界解析函数的 Blaschke 条件, 故该函数恒为零. 奇支同理. 令 $z$ 趋于零补入 $m=3$, 遂知 $\\ell$ 消去所有次数至少为 $6$ 的列. 由对偶性, 只需应用[有限删项的闭包公式](#claim-A12).\n\n**证明: 收敛情形.** 把收敛支的每一列拆成两个单项式并去重, 所得指数集 $E$ 仍满足 $\\sum_{\\alpha\\in E}(\\alpha+1)^{-1}<\\infty$. 对有限子集 $J\\subset E$ 和 $q=1/2$, Gram 行列式给出\n\n$$\n\\operatorname{dist}_{L^2(0,1)}^2\n\\left(x^q,\\operatorname{span}\\{x^\\alpha:\\alpha\\in J\\}\\right)\n=\\frac1{2q+1}\\prod_{\\alpha\\in J}\n\\left(\\frac{q-\\alpha}{q+\\alpha+1}\\right)^2 .\n$$\n\n各因子均非零, 且它们与 $1$ 之差的绝对值之和有限. 故右侧有与 $J$ 无关的正下界, 额外添入有限个整数指数也不改变这一点. 若余维有限, 则由普通多项式的稠密性, 有限个单项式就能补满商空间, 矛盾. 将这些正交障碍按相应奇偶性延拓, 再限制到在 $L^2$ 中稠密的幂域, 仍得到无穷多个独立的连续泛函.\n\n例如在二阶空间中保留 $1,x$, 两支都取 $m=2j$ 时仍稠密, 都取 $m=2^j$ 时则余维无穷, 这里 $j\\ge1$. [这两种删法](#claim-A-SparseExamples)的区别在于保留指标的倒数和, 而非删去项的个数.\n\n[尚待刻画的是收敛侧的闭包本身](#claim-A11-open). [Fricain 与 Lefèvre](#ref-muntz)把纯幂的 $L^2$ 闭包对应到 Hardy 空间中的模型空间. 上面的拆项扩大了原线性包, 丢掉了同一列中两个系数之间的比例, 因而不能直接从纯幂闭包读出原问题的答案."
+    },
+    "3. 筛选与投影有何不同": {
+      "inputs": {
+        "claim-A1": 2,
+        "claim-A10": 2,
+        "claim-A11": 2,
+        "claim-A11-open": 2,
+        "claim-A12": 2,
+        "claim-A3": 2,
+        "claim-A3-KREIN-FINITE": 2,
+        "claim-A4": 2,
+        "topic-bDeletion": 2,
+        "topic-cBasis": 2
+      },
+      "text": "设 $0\\le s<7/2$, $V$ 是 $\\mathcal H_c^s$ 中有限个连续线性泛函的核交. 只留下本来就属于 $V$ 的 $p_j$, 与先把每个 $p_j$ 正交投影到 $V$ 中, 是两种不同的逼近方法.\n\n**定理 3. [逐项筛选的充要条件](#claim-A3-KREIN-FINITE).** 在 $0\\le s<7/2$ 内, 留下的多项式在 $V$ 中稠密, 当且仅当 $V$ 是上一节所列连续中心迹中若干个的核交, 允许空交.\n\n**证明.** 事实上, 若筛选成功, 所得闭包有有限余维, 两支倒数和就必定都发散. 删项定理随即给出必要性. 反之, 每个生效的中心迹恰好剔除对应的一列, [余有限删项](#topic-bDeletion)即给出充分性.\n\n若允许投影, 对任意列族 $E$ 和闭子空间 $V$, 正交投影 $P_V$ 满足\n\n$$\n\\overline{\\operatorname{span}}(P_V E)=V\n\\quad\\Longleftrightarrow\\quad V\\cap E^\\perp=\\{0\\}.\n$$\n\n这是因为对 $v\\in V$ 有 $\\langle v,P_Ve\\rangle=\\langle v,e\\rangle$. [投影判据](#claim-A4)适用于任意闭子空间, 却没有回答[一般约束下如何从原族选列](#claim-A3).\n\n若还要求展开系数稳定, 可以换用[按次数分层的 Riesz 基](#claim-A10). 对任意整数 $r\\ge1$, 先用次数至多 $2r-1$ 的 Hermite 多项式匹配允许的端点数据. 余项及其前 $r-1$ 阶导数在两端全为零, 其 $r$ 阶导数对次数小于 $r$ 的多项式正交. 因此可从第 $r$ 次 Legendre 多项式起逐项积分 $r$ 次. 这一构造在所有整数阶都可用, 且对 $N\\ge2r-1$ 有\n\n$$\n\\dim(\\Pi_N\\cap\\mathcal H_c^r)=N+1-2\\lfloor r/2\\rfloor,\n$$\n\n其中 $\\Pi_N$ 是次数不超过 $N$ 的多项式空间. [这一替代基](#topic-cBasis)的稳定性来自端点数据和导数的范数等价, 不能由原族的稠密性推出."
+    },
+    "4. 一根弦的高频谱": {
+      "inputs": {
+        "claim-B2": 2,
+        "claim-B2-Step": 2,
+        "ref-weyl": 2,
+        "sym-optical": 1,
+        "sym-pair": 1,
+        "sym-spectrum": 1
+      },
+      "text": "令 $0<a\\le\\rho(x)\\le b<\\infty$ 几乎处处成立, $\\rho$ 可测. 对两端固定的弦\n\n$$\n-u''=\\lambda\\rho u,\\qquad 0<x<L,\\qquad u(0)=u(L)=0,\n$$\n\n记从小到大排列的[特征值](#sym-spectrum)为 $0<\\lambda_1<\\lambda_2<\\cdots$. 记其[相邻比值与谱隙](#sym-pair):\n\n$$\nr_n=\\frac{\\lambda_{n+1}}{\\lambda_n},\\qquad\nD_n=\\lambda_{n+1}-\\lambda_n.\n$$\n\n**定理 4. [固定密度的极限](#claim-B2).** 对每一根这样的弦, $r_n\\to1$. 因而同时改变密度与指标时, 比值的下确界是 $1$, 且不取到.\n\n**证明.** 记[光学长度](#sym-optical) $T=\\int_0^L\\sqrt{\\rho(x)}\\,dx$. [Tilli 与 Zucco 的谱渐近公式](#ref-weyl)取主系数为 $1$, 势为 $0$, 给出 $n/\\sqrt{\\lambda_n}\\to T/\\pi$. 于是\n\n$$\nr_n=\\left(1+\\frac1n\\right)^2\n\\frac{\\lambda_{n+1}/(n+1)^2}{\\lambda_n/n^2}\\longrightarrow1.\n$$\n\n严格大于 $1$ 来自单重性. 若只求联合下确界, 常密度的比值 $(1+1/n)^2$ 已足够.\n\n**收敛速度会随跳点改变.** 对单位弦, 左半密度为 $1$, 右半为 $4$. 从 $u(0)=0,\\ u'(0)=1$ 出发, 令 $t=\\sqrt\\lambda/2$. 分别解两段常系数方程, 在中点接合 $u,u'$, 得到\n\n$$\nu(1)=\\frac{\\sin t\\,(3\\cos^2 t-1)}{\\sqrt\\lambda}.\n$$\n\n置 $\\alpha=\\arccos(1/\\sqrt3)$. 每个 $(k\\pi,(k+1)\\pi]$ 内依次有三个根 $k\\pi+\\alpha,(k+1)\\pi-\\alpha,(k+1)\\pi$. 因而对 $k\\ge1$,\n\n$$\nr_{3k}=\\left(1+\\frac{\\alpha}{k\\pi}\\right)^2,\\qquad\n3k(r_{3k}-1)\\longrightarrow\\frac{6\\alpha}{\\pi}\\ne2.\n$$\n\n[这根两层弦](#claim-B2-Step)说明, 即使只允许一个跳点, 也不能把常密度的首项 $2/n$ 作为 $r_n-1$ 的普遍渐近式."
+    },
+    "5. 相邻比值的最大值": {
+      "inputs": {
+        "claim-B-BandCount": 2,
+        "claim-B1": 2,
+        "claim-B1-cell": 2,
+        "claim-B3": 2,
+        "claim-B3-CANDIDATE-LIMIT": 2,
+        "ref-mahar": 2,
+        "sym-box": 1,
+        "sym-candidate": 1,
+        "topic-eRatios": 2
+      },
+      "text": "现固定 $L=1$, 令密度在[容许类](#sym-box) $\\mathcal K_R=\\{\\rho:1\\le\\rho\\le R\\text{ a.e.}\\}$ 中变化, $R>1$. 将密度乘以常数会使特征值按相反的比例变化, 所以 $r_n$ 只需考虑反差 $R$, 而 $D_n$ 还依赖密度的绝对尺度.\n\n**定理 5. [联合上确界](#claim-B1).** 设 $\\kappa=\\sqrt R$, $\\theta=\\arccos(\\kappa/(\\kappa+1))$. 则\n\n$$\n\\sup_{\\rho\\in\\mathcal K_R,\\ n\\ge1}r_n\n=\\max_{\\rho\\in\\mathcal K_R}r_1\n=\\left(\\frac{\\pi-\\theta}{\\theta}\\right)^2=:\\nu(R).\n$$\n\n首对极大密度从左到右取 $1,R,1$, 三段宽度之比为 $\\kappa:1:\\kappa$. [Mahar 与 Willner](#ref-mahar)考察了分段连续类中的首对极值. [可测密度的论证](#topic-eRatios)先用弱星紧性和固定编号特征值的连续性取得极值, 再由变分确定其形状.\n\n从首对到所有指标, 关键是倍指标比较 $\\lambda_{2n}/\\lambda_n\\le\\nu(R)$. 由 $n+1\\le2n$ 即得上界, 取 $n=1$ 就能达到. 反过来, 把首对最优的密度压缩成 $n$ 个相同的胞元, 只能使 $\\lambda_{2n}/\\lambda_n$ 达到这个值. 原来第 $k$ 个模态在每个胞元内有 $k-1$ 个零点, 加上 $n-1$ 个接缝, 总数为 $kn-1$. [重复胞元](#claim-B1-cell)对应的是第 $kn$ 个模态. 当 $n>1$ 时, 第 $2n$ 个模态不是第 $n+1$ 个模态.\n\n**固定指标时的候选.** 对 $n\\ge2$, 交替排列 $n+1$ 个轻块与 $n$ 个重块, 两端都是轻块. 令轻块宽 $\\kappa t_n$, 重块宽 $t_n=1/((n+1)\\kappa+n)$, 则每一块的光学长度相等. 比较这个配置与重复胞元可见, 后者合并了接缝两侧的轻块, 内部轻块的宽度是端部的两倍.\n\n记平衡配置的相邻比值为 [$c_n(R)$](#sym-candidate). 以 $y=\\sqrt{\\lambda}\\,\\kappa t_n$ 为共同相位, [首个相位区间](#claim-B-BandCount) $(0,\\pi)$ 恰含 $2n$ 个简单根. 借助嵌套的 Jacobi 矩阵, 可得[候选值严格递减](#claim-B3-CANDIDATE-LIMIT), 且\n\n$$\nc_n(R)\\downarrow\n\\left(\\frac{\\pi-\\varphi}{\\varphi}\\right)^2,\n\\qquad \\varphi=\\arccos\\frac{\\kappa-1}{\\kappa+1}.\n$$\n\n这个极限大于 $1$, 与上一节并不冲突: 此处密度随 $n$ 改变. [平衡配置是否使比值最大](#claim-B3)仍须在所有可测密度中比较."
+    },
+    "6. 单阱不能控制所有相邻比值": {
+      "inputs": {
+        "claim-Well": 2,
+        "ref-well": 2
+      },
+      "text": "[Hedhly 的单阱上界](#ref-well)若用于第三与第二特征值, 给出 $\\lambda_3/\\lambda_2\\le9/4$. [下述光滑对称单阱](#claim-Well)在任意小的正扰动下都违反这一断言.\n\n在单位区间上令\n\n$$\nh(x)=\\cos(2\\pi x)-\\tfrac18\\cos(4\\pi x),\n\\qquad \\rho_\\varepsilon(x)=1+\\varepsilon h(x).\n$$\n\n当 $0<\\varepsilon<4/9$ 时密度严格为正. 由于 $h'=-2\\pi\\sin(2\\pi x)(1-\\tfrac12\\cos(2\\pi x))$, 它在中点左侧严格递减, 右侧严格递增. 这里先在正密度类中计算; 若要放入给定的 $\\mathcal K_R$, 只需将足够小的扰动除以它的最小值, 比值不变.\n\n对简单特征值的方程求导, 与未扰动模态 $\\sin(j\\pi x)$ 相乘并分部积分. 由于 $h$ 的平均值为零,\n\n$$\n\\left.\\frac{d}{d\\varepsilon}\\log\\lambda_j\\right|_0\n=-2\\int_0^1 h(x)\\sin^2(j\\pi x)\\,dx\n=\\int_0^1 h(x)\\cos(2j\\pi x)\\,dx.\n$$\n\n取 $j=2,3$ 时结果分别是 $-1/16,0$. 因而 $\\log r_2=\\log(9/4)+\\varepsilon/16+o(\\varepsilon)$. 对充分小的正 $\\varepsilon$ 有 $r_2>9/4$. 这个反例针对全指标断言, 不否定只比较前两个模态的命题."
+    },
+    "7. 谱隙极值与密度跳点": {
+      "inputs": {
+        "claim-B4": 2,
+        "claim-B4-rigid": 2,
+        "claim-B4-stationary": 2,
+        "claim-B4-switch": 2,
+        "sym-modes": 1,
+        "sym-switch": 1
+      },
+      "text": "**定理 6. [第一谱隙的极值](#claim-B4).** 对每个 $R>1$, 在 $\\mathcal K_R$ 中, $D_1$ 的唯一极大密度在中央区间取 $R$, 两侧取 $1$; 唯一极小密度在中央区间取 $1$, 两侧取 $R$. 两者均关于中点对称, 区间宽度分别由各自的驻点方程决定. 唯一性按几乎处处相等理解. 特别地,\n\n$$\n\\min_{\\mathcal K_R}D_1<\\frac{3\\pi^2}{R}\n<3\\pi^2<\\max_{\\mathcal K_R}D_1.\n$$\n\n因此仅比较两根常密度弦, 在两个方向上都会错过极值.\n\n**极值的必要条件.** 对实特征函数取[质量归一化](#sym-modes) $\\int_0^1\\rho u_j^2=1$, 并取 $u_j'(0)>0$. 对任一 $\\sigma\\in\\mathcal K_R$, 可沿 $\\rho+t(\\sigma-\\rho)$ 作右变分. 定义[切换函数](#sym-switch)\n\n$$\nf_n=\\lambda_nu_n^2-\\lambda_{n+1}u_{n+1}^2.\n$$\n\n在极大元处, [单侧变分不等式](#claim-B4-stationary)是 $\\int_0^1(\\sigma-\\rho)f_n\\le0$. 在 $f_n>0$ 的部分把 $\\sigma$ 取成 $R$, 在负的部分取成 $1$, 便知原密度在那里已经分别等于 $R$ 和 $1$. 极小元的选择相反.\n\n**为什么恰有 $2n$ 次切换?** 在 $u_n$ 的每个结点区间中, 比值 $u_{n+1}/u_n$ 严格递减, 这是相邻模态 Wronskian 的符号所决定的. 切换点对应于这个比值穿过 $\\pm\\sqrt{\\lambda_n/\\lambda_{n+1}}$. 内部结点区间从正无穷走到负无穷, 两端的区间却还要控制端点斜率.\n\n在常密度块内, 两个模态的能量差\n\n$$\nK=(u_n')^2-(u_{n+1}')^2+\\rho f_n\n$$\n\n为常数. 在跳点处 $f_n=0$, 因而各块的常数相同. 积分并代入归一化条件得到 $K=-2D_n<0$. 两端都有 $|u_{n+1}'|>|u_n'|$, 端点的导数比在左端大于 $1$, 在右端小于 $-1$, 其中右端符号由两相邻模态的零点奇偶性决定. 因此每个结点区间恰有两次穿越. 这就是[高阶谱隙的精确跳点数](#claim-B4-switch)所需的额外信息.\n\n首隙只剩两个跳点, 还需[排除不对称的极小配置](#claim-B4-rigid)并证明对称线上的唯一性. 对 $n\\ge2$, 跳点计数将极值问题化为有限维问题, 并没有证明所有极值密度都对称."
+    },
+    "8. 驻点能否继续延拓": {
+      "inputs": {
+        "claim-B11": 2,
+        "claim-B4-G2": 2,
+        "claim-B4-ND": 2,
+        "claim-B4-SUP-LIMIT": 2,
+        "claim-B4-switch": 2,
+        "claim-B7": 2,
+        "sym-residual": 1,
+        "topic-gInterfaces": 2
+      },
+      "text": "固定 $n\\ge2$, 写 $0=x_0<x_1<\\cdots<x_{2n}<x_{2n+1}=1$. 在相邻区间交替取 $1,R$, 允许从任一值开始. 设 [$F_i(R,x)$](#sym-residual) 为 $f_n(x_i)/\\lambda_{n+1}$. 极值密度必须满足 $F(R,x)=0$.\n\n**定理 7. [有限反差下的分离性](#claim-B4-G2).** 对任意有限的 $R_*>1$, 存在 $\\eta(n,R_*)>0$, 使得在 $1\\le R\\le R_*$ 上, 每一个精确内点解都满足\n\n$$\n\\min_{0\\le i\\le 2n}(x_{i+1}-x_i)\\ge\\eta(n,R_*).\n$$\n\n这排除了分支在有限反差内因某一段长度趋零而终止的情形. 若要使用隐函数定理, 还须证明[关于跳点的雅可比矩阵可逆](#claim-B4-ND). 一列残差很小的近似配置, 本身既不能保证存在精确解, 也不能排除分支相交.\n\n求导时尤其要区分两种扰动. 在固定空间 $H_0^1(0,1)$ 上, 记 $b_x(h,g)=\\int_0^1\\rho_xhg$. 若第 $i$ 个跳点的右值减左值为 $s_i$, 则移动这个跳点等于增减一小段积分, 故有[质量型导数](#claim-B7)\n\n$$\n\\partial_{x_i}b_x(h,g)=-s_i h(x_i)g(x_i).\n$$\n\n这是点值作用. [有界密度扰动的谱尾估计](#claim-B11)要求扰动方向属于 $L^\\infty$, 不能直接用于此式. [界面变分](#topic-gInterfaces)还要区分残差的导数和谱隙的 Hessian.\n\n若只问大反差下的极限, 则对固定的 $n$ 已知[谱隙上确界](#claim-B4-SUP-LIMIT)趋于 $(n+1)^2\\pi^2$. 这一极限同样不能确定给定反差下跳点的位置."
+    },
+    "9. 如何排除一个表列最小值": {
+      "inputs": {
+        "claim-Gap12": 2,
+        "claim-Lean.D12table": 2,
+        "ref-weyl": 2,
+        "topic-hGap": 2
+      },
+      "text": "**命题 8. [第十二谱隙的严格比较](#claim-Gap12).** 当 $R=4$ 时, 存在一条关于中点对称、只取 $1,4$ 的弦, 满足\n\n$$\nD_{12}<0.255933600<0.25593826.\n$$\n\n因此旧表所列的 $0.25593826$ 不是最小值. 要否定一个最小值, 只需给出一条更好的弦, 无需求出全部驻点.\n\n**证明.** 取[跳点表](#topic-hGap)中的十二个有理数为左半弦的跳点, 从密度 $4$ 开始交替, 右半由镜像得到. 从 $(u(0),u'(0))=(0,1)$ 积分到中点. 若中点函数值为零, 作奇延拓; 若中点导数为零, 作偶延拓. 两种延拓都满足右端条件.\n\n| 中点所需条件 | 夹住根的两个谱参数 | 延拓后内零点数 |\n| --- | --- | --- |\n| $u(1/2)=0$ | $802.273868471$, $802.273868472$ | $11$ |\n| $u'(1/2)=0$ | $802.529802070$, $802.529802071$ | $12$ |\n\n每行用三次区间计算: 左右端点各一次, 验证相应中点量变号; 再把整个区间代入一次, 确定夹在其中的根处各跳点的符号. 每段相位长度小于 $\\pi$, 非零解在一段内不可能有两个零点. 第一行在左半开区间有五个零点, 镜像后另加中点, 共十一个; 第二行有六个, 镜像后共十二个. 由[振荡定理的编号约定](#ref-weyl), 两个根恰为 $\\lambda_{12}$ 和 $\\lambda_{13}$. 用第二行右端减第一行左端即得严格上界.\n\n这里 [Lean 核验的六次计算](#claim-Lean.D12table)给出整数区间递推的符号和有理数比较. 从这些整数到实解的包围, 还须估计 Taylor 余项并用连续性得到根; 从根到谱隙, 还须完成上述零点计数. 这两步见[解析证明](#claim-Gap12)."
+    },
+    "左定空间中的多项式逼近与弦的相邻谱极值": {
+      "focus": [
+        [
+          "A1",
+          "A11",
+          "A3-KREIN-FINITE",
+          "A10",
+          "B2",
+          "B1",
+          "Well",
+          "B4",
+          "B4-switch",
+          "Gap12"
+        ],
+        [
+          "A11-open",
+          "A3",
+          "B3",
+          "B4-ND"
+        ]
+      ],
+      "inputs": {
+        "claim-A1": 2,
+        "claim-A11": 2,
+        "claim-B4": 2,
+        "claim-B4-rigid": 2,
+        "claim-B4-switch": 2
+      },
+      "text": "删去无穷多个多项式以后, 其余各项还能逼近哪些函数? 对一根两端固定的弦, 怎样分配有上下界的密度, 才能使相邻两个特征值的比值或间距达到最大?\n\n这两个问题都要从边界条件出发. 在逼近问题中, 端点条件决定哪些多项式可以使用. 在弦的问题中, 两个相邻模态的零点决定密度应当在哪里切换. 本文所说的谱隙是**特征值之差**, 即角频率平方之差.\n\n**主要结论.** 在原多项式族全体可用的阶数范围内, [任意删项后的余维](#claim-A11)由两个级数与至多三个中心迹决定. 对弦而言, [第一谱隙的两个极值](#claim-B4)都只由一种密度取得. 更高阶的极值密度恰有[两倍于指标的跳点](#claim-B4-switch), 但跳点个数还不能决定它们的位置."
+    }
+  },
+  "frontier": [
+    "A11-open",
+    "A3",
+    "B3",
+    "B4-ND"
+  ],
+  "history": [
+    {
+      "date": "2026-12-17T13:28:16.732434+00:00",
+      "key": "cac4e0a69417451bb04b4c41109ced87"
+    },
+    {
+      "date": "2026-12-18T15:30:35.445888+00:00",
+      "key": "dcb6902fdd124bad9b51680e34e5ff02"
+    }
+  ],
+  "main": [
+    "A1",
+    "A11",
+    "A3-KREIN-FINITE",
+    "A10",
+    "B2",
+    "B1",
+    "Well",
+    "B4",
+    "B4-switch",
+    "Gap12"
+  ],
+  "observed": {
+    "claim-A-Parity": {
+      "revision": 2,
+      "value": {
+        "corrections": [],
+        "files": {
+          "literature/absorption-20260923/domains/proofs/01-parity-unitary.md": "3e0a5c5c56298ffc31b7f98a30848fa0ec32d3d2ec24dedcd2ffd061c82a3aaa"
+        },
+        "item": {
+          "binding": {
+            "content": "50bbdacdc21c232a70c2ba70e2b637af56de30fb153f745d76c347c272df1f4d",
+            "parents": {},
+            "version": 1
+          },
+          "files": [
+            {
+              "locator": "L15 · P1–P2, 逆延拓与端点",
+              "path": "literature/absorption-20260923/domains/proofs/01-parity-unitary.md",
+              "role": "proof",
+              "sha256": "3e0a5c5c56298ffc31b7f98a30848fa0ec32d3d2ec24dedcd2ffd061c82a3aaa"
+            }
+          ],
+          "gap": "这里只分解固定算子. 分数幂域临界阶另查迹条件.",
+          "id": "A-Parity",
+          "kind": "lemma",
+          "links": [
+            {
+              "id": "A1",
+              "type": "related"
+            },
+            {
+              "id": "A9",
+              "type": "related"
+            }
+          ],
+          "needs": [],
+          "text": "固定 $c>0$. 在 $L^2(-1,1)$ 上取 $K_cf=-f^{\\prime\\prime}+cf$, 定义域为满足 $f^\\prime(1)=f^\\prime(-1)=(f(1)-f(-1))/2$ 的 $H^2(-1,1)$ 函数. 记 $f_e,f_o$ 为偶部与奇部. 映射 $Uf=\\sqrt 2(f_e|_{(0,1)},f_o|_{(0,1)})$ 是到两个 $L^2(0,1)$ 的正交直和上的酉映射. 它将 $K_c$ 连同定义域变为同一微分表达式的两个 $H^2(0,1)$ 实现的直和, 边界条件分别为 $g^\\prime(0)=g^\\prime(1)=0$ 与 $h(0)=0,\\ h^\\prime(1)=h(1)$.",
+          "title": "奇偶分解把耦合端点化为两组分离边界"
+        }
+      }
+    },
+    "claim-A-SparseExamples": {
+      "revision": 2,
+      "value": {
+        "corrections": [],
+        "files": {
+          "literature/absorption-20260923/approximation/notes/04_infinite_deletions.md": "8dd35ebe86e67eb301716869b7d312b87667ba927bd287b1ffc153e872d60fe0"
+        },
+        "item": {
+          "binding": {
+            "content": "dbde6097f07a023497599dc3cad82b3cca8b2e83d4579b4a9fef3cdc780ebd41",
+            "parents": {},
+            "version": 1
+          },
+          "files": [
+            {
+              "locator": "L98 · D3–D4, 等差与可求和两例",
+              "path": "literature/absorption-20260923/approximation/notes/04_infinite_deletions.md",
+              "role": "proof",
+              "sha256": "8dd35ebe86e67eb301716869b7d312b87667ba927bd287b1ffc153e872d60fe0"
+            }
+          ],
+          "gap": "原稿的旧开放项以二阶任意删项判据为准. 两例不刻画收敛侧的全部闭包.",
+          "id": "A-SparseExamples",
+          "kind": "lemma",
+          "links": [
+            {
+              "id": "A-H2",
+              "type": "specializes"
+            },
+            {
+              "id": "A11-open",
+              "type": "related"
+            }
+          ],
+          "needs": [],
+          "text": "取 $c>0$, 在满足 $f^\\prime(\\pm1)=(f(1)-f(-1))/2$ 的 $H^2(-1,1)$ 上用范数 $\\|-f^{\\prime\\prime}+cf\\|_2$. 设 $p_0=1,p_1=x$, 对 $m\\ge2$ 和 $\\delta=0,1$ 令 $p_{2m+\\delta}=x^{2m+\\delta}-\\frac{m}{m-1}x^{2m-2+\\delta}$. 保留 $p_0,p_1$ 和两个奇偶支中 $m\\in S$ 的全部项. 当 $S=\\{2j:j\\ge1\\}$ 时闭张成为全空间; 当 $S=\\{2^j:j\\ge1\\}$ 时则为真子空间.",
+          "title": "二阶删项中等差保留仍稠密, 二幂保留不稠密"
+        }
+      }
+    },
+    "claim-A1": {
+      "revision": 2,
+      "value": {
+        "corrections": [],
+        "files": {
+          "docs/SL_fractional_left_definite.tex": "30261aaca9a4ebd2688bd24b61509250de6795da55d9b69a5840d197de00e186"
+        },
+        "item": {
+          "binding": {
+            "content": "d9ce6b8adaa52521fc9f647bceb7f3b5eb71995a13fcb079c0e47c900182fee2",
+            "parents": {},
+            "version": 1
+          },
+          "files": [
+            {
+              "locator": "L462 · Awindow-1 · 仅限首次复审范围",
+              "path": "docs/SL_fractional_left_definite.tex",
+              "role": "proof",
+              "sha256": "30261aaca9a4ebd2688bd24b61509250de6795da55d9b69a5840d197de00e186"
+            },
+            {
+              "locator": "Awindow-1 · 逐项结论",
+              "path": "reports/reaudit-20261215/Awindow.md",
+              "role": "review",
+              "sha256": "0d954649824a745fd3174b948701c4ecf557f793bedc669ff8f4c5fcdf02a055"
+            }
+          ],
+          "id": "A1",
+          "kind": "result",
+          "links": [
+            {
+              "id": "Index",
+              "type": "source"
+            }
+          ],
+          "needs": [],
+          "text": "对每个 $c>0$, 原族在 $\\mathcal H_c^s$ 中全体属于该空间且有限复线性包稠密, 当且仅当 $0\\le s<7/2$. 当 $s\\ge7/2$ 时完整原族不再是该空间的子集.\n\n固定 $c>0$, 在 $(-1,1)$ 上取 $K_cf=-f''+cf$, 定义域为满足 $f'(\\pm1)=(f(1)-f(-1))/2$ 的 $H^2$ 函数. 写 $\\mathcal H_c^s=D(K_c^{s/2})$, $\\mathcal D=\\{0,1,4,5,\\ldots\\}$. 令 $p_0=1,p_1=x$, 当 $m\\ge2,\\epsilon=0,1$ 时 $p_{2m+\\epsilon}=x^{2m+\\epsilon}-\\frac m{m-1}x^{2m-2+\\epsilon}$.",
+          "title": "原多项式族恰在非负阶低于 7/2 时稠密"
+        }
+      }
+    },
+    "claim-A10": {
+      "revision": 2,
+      "value": {
+        "corrections": [],
+        "files": {
+          "docs/SL_integer_left_definite_riesz_systems.md": "786ae7ec05f2b6bc4b781b94315a34cc2e2683da8d04acbb5af0ab37dab4f568"
+        },
+        "item": {
+          "binding": {
+            "content": "dfd1c7da3fb34c9dc1123017e4c41ac2b45dd85faa10df431721d4426b2b1b6c",
+            "parents": {},
+            "version": 1
+          },
+          "files": [
+            {
+              "locator": "L197 · Awindow-5 · 仅限首次复审范围",
+              "path": "docs/SL_integer_left_definite_riesz_systems.md",
+              "role": "proof",
+              "sha256": "786ae7ec05f2b6bc4b781b94315a34cc2e2683da8d04acbb5af0ab37dab4f568"
+            },
+            {
+              "locator": "Awindow-5 · 逐项结论",
+              "path": "reports/reaudit-20261215/Awindow.md",
+              "role": "review",
+              "sha256": "0d954649824a745fd3174b948701c4ecf557f793bedc669ff8f4c5fcdf02a055"
+            }
+          ],
+          "id": "A10",
+          "kind": "result",
+          "needs": [],
+          "next": "非整数阶需要另证.",
+          "text": "对每个 $c>0$ 和整数 $r\\ge1$, $\\mathcal H_c^r$ 存在由低阶 Hermite 多项式和积分 Legendre 列组成的 Riesz 基. 每个 $N\\ge2r-1$ 时其次序不超过次数 $N$ 的部分张成 $\\Pi_N\\cap\\mathcal H_c^r$, 维数为 $N+1-2\\lfloor r/2\\rfloor$.",
+          "title": "整数阶存在按多项式次数分层的 Riesz 替代基"
+        }
+      }
+    },
+    "claim-A11": {
+      "revision": 2,
+      "value": {
+        "corrections": [],
+        "files": {
+          "docs/SL_full_window_deletions_and_finite_constraints.md": "75c3664fcd6b0091fc1097eaa49fd1ad1577390859fbe7bcb4690494fe8fa99b"
+        },
+        "item": {
+          "binding": {
+            "content": "497e4b37c894f1784ca52f60dadc99a37c64e7b59ac5f4e2646c427b45528fa1",
+            "parents": {
+              "A1": "d9ce6b8adaa52521fc9f647bceb7f3b5eb71995a13fcb079c0e47c900182fee2"
+            },
+            "version": 1
+          },
+          "files": [
+            {
+              "locator": "L53 · Awindow-3 · 仅限首次复审范围",
+              "path": "docs/SL_full_window_deletions_and_finite_constraints.md",
+              "role": "proof",
+              "sha256": "75c3664fcd6b0091fc1097eaa49fd1ad1577390859fbe7bcb4690494fe8fa99b"
+            },
+            {
+              "locator": "Awindow-3 · 逐项结论",
+              "path": "reports/reaudit-20261215/Awindow.md",
+              "role": "review",
+              "sha256": "0d954649824a745fd3174b948701c4ecf557f793bedc669ff8f4c5fcdf02a055"
+            }
+          ],
+          "id": "A11",
+          "kind": "result",
+          "needs": [
+            "A1"
+          ],
+          "next": "收敛侧的完整闭包描述仍开放, 见 A11-open.",
+          "text": "设 $0\\le s<7/2$. 若 $N\\subset\\mathcal D$ 保留的 $2m$ 和 $2m+1$ ($m\\ge2$) 两支的 $\\sum 1/m$ 均发散, 则保留族的闭线性包是所有缺失连续迹的核交, 余维为缺失连续迹数. 若任一支收敛, 则余维无穷. 对应于指标 $0,1,4$ 的连续中心迹依次为 $f(0), f'(0), f''(0)$, 分别只在 $s>1/2,3/2,5/2$ 时计入.\n\n固定 $c>0$, 在 $(-1,1)$ 上取 $K_cf=-f''+cf$, 定义域为满足 $f'(\\pm1)=(f(1)-f(-1))/2$ 的 $H^2$ 函数. 写 $\\mathcal H_c^s=D(K_c^{s/2})$, $\\mathcal D=\\{0,1,4,5,\\ldots\\}$. 令 $p_0=1,p_1=x$, 当 $m\\ge2,\\epsilon=0,1$ 时 $p_{2m+\\epsilon}=x^{2m+\\epsilon}-\\frac m{m-1}x^{2m-2+\\epsilon}$.",
+          "title": "奇偶两支的倒数和决定任意删项后的余维"
+        }
+      }
+    },
+    "claim-A11-open": {
+      "revision": 2,
+      "value": {
+        "corrections": [],
+        "files": {
+          "problems/README.md": "cbcbd2760619c5ec3cce1095135037cad7c74bcb1111b872e49dfed477dc5357"
+        },
+        "item": {
+          "binding": {
+            "content": "647f2dfc2243b08a8191949ebd4d4da343130b1bb1c86cc7f5a803286118aad9",
+            "parents": {
+              "A11": "497e4b37c894f1784ca52f60dadc99a37c64e7b59ac5f4e2646c427b45528fa1"
+            },
+            "version": 1
+          },
+          "files": [
+            {
+              "locator": "A11 · 当前问题表",
+              "path": "problems/README.md",
+              "role": "note",
+              "sha256": "cbcbd2760619c5ec3cce1095135037cad7c74bcb1111b872e49dfed477dc5357"
+            }
+          ],
+          "gap": "无限余维不足以识别闭包.",
+          "id": "A11-open",
+          "kind": "open",
+          "needs": [
+            "A11"
+          ],
+          "text": "设 $0\\le s<7/2$. 若 $N\\subset\\mathcal D$ 在偶支 $2m$ 或奇支 $2m+1$ 上的保留指标满足 $\\sum 1/m<\\infty$, 如何刻画 $\\overline{\\mathrm{span}}\\{p_n:n\\in N\\}$ 本身?\n\n固定 $c>0$, 在 $(-1,1)$ 上取 $K_cf=-f''+cf$, 定义域为满足 $f'(\\pm1)=(f(1)-f(-1))/2$ 的 $H^2$ 函数. 写 $\\mathcal H_c^s=D(K_c^{s/2})$, $\\mathcal D=\\{0,1,4,5,\\ldots\\}$. 令 $p_0=1,p_1=x$, 当 $m\\ge2,\\epsilon=0,1$ 时 $p_{2m+\\epsilon}=x^{2m+\\epsilon}-\\frac m{m-1}x^{2m-2+\\epsilon}$.",
+          "title": "一支倒数和收敛时保留族的闭包是什么"
+        }
+      }
+    },
+    "claim-A12": {
+      "revision": 2,
+      "value": {
+        "corrections": [],
+        "files": {
+          "docs/SL_cofinite_all_orders.tex": "11dd413cfa17a2ceaa9b2d1544cf1a2d4950f4fcf4a0533a1057cd1b7ca868b9"
+        },
+        "item": {
+          "binding": {
+            "content": "5795e64c2ea7f6a8ac0345bf4efa18d198af7063147d364a8db022b235a70be3",
+            "parents": {
+              "A1": "d9ce6b8adaa52521fc9f647bceb7f3b5eb71995a13fcb079c0e47c900182fee2"
+            },
+            "version": 1
+          },
+          "files": [
+            {
+              "locator": "L89 · Awindow-2 · 仅限首次复审范围",
+              "path": "docs/SL_cofinite_all_orders.tex",
+              "role": "proof",
+              "sha256": "11dd413cfa17a2ceaa9b2d1544cf1a2d4950f4fcf4a0533a1057cd1b7ca868b9"
+            },
+            {
+              "locator": "Awindow-2 · 逐项结论",
+              "path": "reports/reaudit-20261215/Awindow.md",
+              "role": "review",
+              "sha256": "0d954649824a745fd3174b948701c4ecf557f793bedc669ff8f4c5fcdf02a055"
+            }
+          ],
+          "id": "A12",
+          "kind": "result",
+          "needs": [
+            "A1"
+          ],
+          "text": "设 $0\\le s<7/2$. 对每个余有限 $N\\subset\\mathcal D$, 保留族的闭线性包是缺失连续中心迹的核交, 余维为缺失连续迹的个数. 对应于指标 $0,1,4$ 的连续中心迹依次为 $f(0), f'(0), f''(0)$, 分别只在 $s>1/2,3/2,5/2$ 时计入.\n\n固定 $c>0$, 在 $(-1,1)$ 上取 $K_cf=-f''+cf$, 定义域为满足 $f'(\\pm1)=(f(1)-f(-1))/2$ 的 $H^2$ 函数. 写 $\\mathcal H_c^s=D(K_c^{s/2})$, $\\mathcal D=\\{0,1,4,5,\\ldots\\}$. 令 $p_0=1,p_1=x$, 当 $m\\ge2,\\epsilon=0,1$ 时 $p_{2m+\\epsilon}=x^{2m+\\epsilon}-\\frac m{m-1}x^{2m-2+\\epsilon}$.",
+          "title": "余有限删项的余维等于缺失的连续中心迹数"
+        }
+      }
+    },
+    "claim-A3": {
+      "revision": 2,
+      "value": {
+        "corrections": [],
+        "files": {
+          "docs/SL_denseness_criteria.tex": "8dba318c2722ed77b18995f388065795c5a4c8cc070bb63b7200317d5108eac7",
+          "results/revisions/Left.md": "0a7e71afc26585eaff7df07425394f85be8ffd41027fd2c65f99b57416c13c28",
+          "tools/constrained-denseness-runs.md": "f39aae7d85030e73b8c88edb898640bc06d01f99b5253f7f7f7965fd7e707643"
+        },
+        "item": {
+          "binding": {
+            "content": "e9e1da3b0f18d17d35cf80e00eed8af40d404f8460cd98fdda6dd11addf0246f",
+            "parents": {},
+            "version": 1
+          },
+          "files": [
+            {
+              "locator": "Abase-5 · L253 起, 按后继稿限定的替换范围读取",
+              "path": "results/revisions/Left.md",
+              "role": "proof",
+              "sha256": "0a7e71afc26585eaff7df07425394f85be8ffd41027fd2c65f99b57416c13c28"
+            },
+            {
+              "locator": "FixLeft2-4 · 后继复核",
+              "path": "reports/closure-20261215/records/FixLeft2/report.json",
+              "role": "review",
+              "sha256": "8913771608860c0566c52807bc9f8765165d00c367a7c823972c2b5b113b29df"
+            },
+            {
+              "locator": "Abase-5 · 原稿退修原因",
+              "path": "reports/reaudit-20261215/Abase.md",
+              "role": "review",
+              "sha256": "6173b0b3db4b950605374caff40865527676d174c1906816c907da08f0396a72"
+            },
+            {
+              "locator": "Abase-5 · 退修稿, 只取后继文本明确保留的段落",
+              "path": "docs/SL_denseness_criteria.tex",
+              "role": "source",
+              "sha256": "8dba318c2722ed77b18995f388065795c5a4c8cc070bb63b7200317d5108eac7"
+            },
+            {
+              "locator": "旧工具的适用条件",
+              "path": "tools/constrained-denseness-runs.md",
+              "role": "note",
+              "sha256": "f39aae7d85030e73b8c88edb898640bc06d01f99b5253f7f7f7965fd7e707643"
+            }
+          ],
+          "gap": "固定模型的逐项筛选不能解决一般非坐标约束.",
+          "id": "A3",
+          "kind": "open",
+          "needs": [],
+          "next": "先核对 A3-KREIN-FINITE 所用的域与筛选方式.",
+          "text": "给定 Hilbert 空间 $H$ 的稠密生成族 $(p_n)$ 和闭子空间 $V$, 何时 $\\overline{\\mathrm{span}}\\{p_n:p_n\\in V\\}=V$? 若允许先作有限线性组合再取与 $V$ 的交, 或改为逐项正交投影到 $V$, 条件有何不同?",
+          "title": "非坐标约束下哪些筛选方式仍保持稠密性"
+        }
+      }
+    },
+    "claim-A3-KREIN-FINITE": {
+      "revision": 2,
+      "value": {
+        "corrections": [],
+        "files": {
+          "docs/SL_full_window_deletions_and_finite_constraints.md": "75c3664fcd6b0091fc1097eaa49fd1ad1577390859fbe7bcb4690494fe8fa99b"
+        },
+        "item": {
+          "binding": {
+            "content": "706471509b52feb29d2d28ad17b7043d95a551b8329e3ea06c2c8aaee64256b1",
+            "parents": {
+              "A11": "497e4b37c894f1784ca52f60dadc99a37c64e7b59ac5f4e2646c427b45528fa1",
+              "A12": "5795e64c2ea7f6a8ac0345bf4efa18d198af7063147d364a8db022b235a70be3"
+            },
+            "version": 1
+          },
+          "files": [
+            {
+              "locator": "L215 · Awindow-3 · 仅限首次复审范围",
+              "path": "docs/SL_full_window_deletions_and_finite_constraints.md",
+              "role": "proof",
+              "sha256": "75c3664fcd6b0091fc1097eaa49fd1ad1577390859fbe7bcb4690494fe8fa99b"
+            },
+            {
+              "locator": "Awindow-3 · 逐项结论",
+              "path": "reports/reaudit-20261215/Awindow.md",
+              "role": "review",
+              "sha256": "0d954649824a745fd3174b948701c4ecf557f793bedc669ff8f4c5fcdf02a055"
+            }
+          ],
+          "id": "A3-KREIN-FINITE",
+          "kind": "result",
+          "links": [
+            {
+              "id": "A3",
+              "type": "specializes"
+            }
+          ],
+          "needs": [
+            "A11",
+            "A12"
+          ],
+          "text": "设 $0\\le s<7/2$. 若 $V$ 是有限个连续复线性泛函的核交, 则 $\\overline{\\mathrm{span}}\\{p_n:p_n\\in V\\}=V$ 当且仅当 $V$ 是某些连续中心迹的核交, 允许空交. 对应于指标 $0,1,4$ 的连续中心迹依次为 $f(0), f'(0), f''(0)$, 分别只在 $s>1/2,3/2,5/2$ 时计入.\n\n固定 $c>0$, 在 $(-1,1)$ 上取 $K_cf=-f''+cf$, 定义域为满足 $f'(\\pm1)=(f(1)-f(-1))/2$ 的 $H^2$ 函数. 写 $\\mathcal H_c^s=D(K_c^{s/2})$, $\\mathcal D=\\{0,1,4,5,\\ldots\\}$. 令 $p_0=1,p_1=x$, 当 $m\\ge2,\\epsilon=0,1$ 时 $p_{2m+\\epsilon}=x^{2m+\\epsilon}-\\frac m{m-1}x^{2m-2+\\epsilon}$.",
+          "title": "有限连续约束下逐项筛选仅对中心迹核交稠密"
+        }
+      }
+    },
+    "claim-A4": {
+      "revision": 2,
+      "value": {
+        "corrections": [],
+        "files": {
+          "docs/SL_projection_moment_repairs.tex": "be31a3d595342bbc752db7e5b61a39790daf32b7707dd8f5142484a0a0b1b389"
+        },
+        "item": {
+          "binding": {
+            "content": "9dff667118e7a668e510ef8454af4820fd01c0ee604e4e8da3b5d53d76a180b1",
+            "parents": {},
+            "version": 1
+          },
+          "files": [
+            {
+              "locator": "L153 · Amoment-1 · 仅限首次复审范围",
+              "path": "docs/SL_projection_moment_repairs.tex",
+              "role": "proof",
+              "sha256": "be31a3d595342bbc752db7e5b61a39790daf32b7707dd8f5142484a0a0b1b389"
+            },
+            {
+              "locator": "Amoment-1 · 逐项结论",
+              "path": "reports/reaudit-20261215/Amoment.md",
+              "role": "review",
+              "sha256": "b9a36581dacd7909a09d7f1c480d3daae0ac5ebe59b00bbcfee99d507e683e8f"
+            }
+          ],
+          "gap": "对角模型的修补尚未覆盖任意 Hilbert 空间.",
+          "id": "A4",
+          "kind": "question",
+          "links": [
+            {
+              "id": "A3",
+              "type": "related"
+            }
+          ],
+          "needs": [],
+          "text": "在 Hilbert 空间 $H$ 中令 $M=\\overline{\\mathrm{span}}\\{p_n\\}$, $P_V$ 为到闭子空间 $V$ 的正交投影. 则 $\\overline{\\mathrm{span}}\\{P_Vp_n\\}=V$ 当且仅当 $V\\cap M^\\perp=\\{0\\}$.",
+          "title": "投影族的稠密性等价于原正交补与目标空间交零"
+        }
+      }
+    },
+    "claim-A7": {
+      "revision": 2,
+      "value": {
+        "corrections": [],
+        "files": {
+          "docs/SL_hs_orthogonal_systems_proof.tex": "1c796db0bb52b7f4b11bf404ddb50b038bf5a06452bf71ae610db64a37e18024",
+          "results/revisions/Left.md": "0a7e71afc26585eaff7df07425394f85be8ffd41027fd2c65f99b57416c13c28",
+          "tools/krein-power-domain-polynomial-obstruction.md": "09916637f07ca33bea8c4411842d95e05946bbd3749bc6817474a0f4c9d3aa55"
+        },
+        "item": {
+          "binding": {
+            "content": "6d3d353bfdcba88ea7ab3f01df0ceba7a8ae45bfcc300e2794a6223aa1ac7f17",
+            "parents": {},
+            "version": 1
+          },
+          "files": [
+            {
+              "locator": "Abase-3 · L181 起, 按后继稿限定的替换范围读取",
+              "path": "results/revisions/Left.md",
+              "role": "proof",
+              "sha256": "0a7e71afc26585eaff7df07425394f85be8ffd41027fd2c65f99b57416c13c28"
+            },
+            {
+              "locator": "FixLeft2-3 · 后继复核",
+              "path": "reports/closure-20261215/records/FixLeft2/report.json",
+              "role": "review",
+              "sha256": "8913771608860c0566c52807bc9f8765165d00c367a7c823972c2b5b113b29df"
+            },
+            {
+              "locator": "Abase-3 · 原稿退修原因",
+              "path": "reports/reaudit-20261215/Abase.md",
+              "role": "review",
+              "sha256": "6173b0b3db4b950605374caff40865527676d174c1906816c907da08f0396a72"
+            },
+            {
+              "locator": "Abase-3 · 退修稿, 只取后继文本明确保留的段落",
+              "path": "docs/SL_hs_orthogonal_systems_proof.tex",
+              "role": "source",
+              "sha256": "1c796db0bb52b7f4b11bf404ddb50b038bf5a06452bf71ae610db64a37e18024"
+            },
+            {
+              "locator": "历史工具, 使用前复核",
+              "path": "tools/krein-power-domain-polynomial-obstruction.md",
+              "role": "note",
+              "sha256": "09916637f07ca33bea8c4411842d95e05946bbd3749bc6817474a0f4c9d3aa55"
+            }
+          ],
+          "id": "A7",
+          "kind": "method",
+          "links": [
+            {
+              "id": "A10",
+              "type": "related"
+            }
+          ],
+          "needs": [],
+          "text": "对 $c>0$, $L=c-D^2$ 在每个有限次多项式空间上可逆. 但 $L^{-1}$ 的像不全属于满足 $f'(\\pm1)=(f(1)-f(-1))/2$ 的算子域, 因而不能无条件用代数逆代替左定算子逆.",
+          "title": "代数多项式逆像未必属于算子幂域"
+        }
+      }
+    },
+    "claim-B-BandCount": {
+      "revision": 2,
+      "value": {
+        "corrections": [],
+        "files": {
+          "runs/plugin-benchmark-20260824-calibration/codex-qed-replication/arms/c-qed/candidate_proof.md": "6c204af0d690c4aded05810b22e076ae8a22f451d4520c29314d764e47c44896"
+        },
+        "item": {
+          "binding": {
+            "content": "1260a78a642d7495a8fb2b1e1fc78314cbcb47e1e725c7d271a74e32259a3f9e",
+            "parents": {},
+            "version": 1
+          },
+          "files": [
+            {
+              "locator": "L10 · 第 1–3 节, 传递矩阵、振荡计数与单根性",
+              "path": "runs/plugin-benchmark-20260824-calibration/codex-qed-replication/arms/c-qed/candidate_proof.md",
+              "role": "proof",
+              "sha256": "6c204af0d690c4aded05810b22e076ae8a22f451d4520c29314d764e47c44896"
+            }
+          ],
+          "gap": "各层具有同一相位, 对应反差为 s² 的平衡候选. 计数不判定极值密度.",
+          "id": "B-BandCount",
+          "kind": "lemma",
+          "links": [
+            {
+              "id": "B3",
+              "type": "related"
+            },
+            {
+              "id": "B3-CANDIDATE-LIMIT",
+              "type": "related"
+            }
+          ],
+          "needs": [],
+          "text": "设 $n\\ge1$ 为整数, $s>1$. 对 $a>0$ 定义 $T_a(y)=\\begin{pmatrix}\\cos y&a^{-1}\\sin y\\\\-a\\sin y&\\cos y\\end{pmatrix}$. 则 $$G_{n,s}(y)=\\left[T_1(y)(T_s(y)T_1(y))^n\\right]_{12}$$ 在开区间 $(0,\\pi)$ 恰有 $2n$ 个零点, 且均为简单零点.",
+          "title": "平衡交替弦的首个相位区间恰有 2n 个简单零点"
+        }
+      }
+    },
+    "claim-B1": {
+      "revision": 2,
+      "value": {
+        "corrections": [],
+        "files": {
+          "docs/SL_ratio_proof.tex": "5269b9f4d4433f65ef57a8143311d1ea41c23c46f4a2006b4f25a535f253af21",
+          "docs/SL_ratio_summary.tex": "51e578c96345c1cad6b5aa70c46671ec0aa5852008d0608882bd881589032a1d",
+          "results/ERRATA.md": "f41f6dd9eb25f08962dd7f36d3ff40a0ff1e9eba30234013ce55874aa74c32ac",
+          "results/revisions/Ratios.md": "08a30e5ffc02481471e967d22a5a75f9fe01a7fa1b0f1f7a265b4bf517d5c576"
+        },
+        "item": {
+          "binding": {
+            "content": "9ae4cd20f391701048de70d58f33575acbfbfc54d6d1a25e6d793bc4308d5754",
+            "parents": {
+              "B1-cell": "850cae8e9bb6f5c7e2dcb975955ee28138279fcabb1b25d178dfd891061e53ed"
+            },
+            "version": 1
+          },
+          "files": [
+            {
+              "locator": "Bratio-1 · L5 起, 按后继稿限定的替换范围读取; OverviewB-1 · L24 起, 按后继稿限定的替换范围读取",
+              "path": "results/revisions/Ratios.md",
+              "role": "proof",
+              "sha256": "08a30e5ffc02481471e967d22a5a75f9fe01a7fa1b0f1f7a265b4bf517d5c576"
+            },
+            {
+              "locator": "FixRatios-1 · 后继复核; FixRatios-2 · 后继复核",
+              "path": "reports/closure-20261215/records/FixRatios/report.json",
+              "role": "review",
+              "sha256": "695bf266fd34324c6ba8e58a3c2f1c15819946e318ac5e5f4047a6bca641b3f4"
+            },
+            {
+              "locator": "Bratio-1 · 原稿退修原因",
+              "path": "reports/reaudit-20261215/Bratio.md",
+              "role": "review",
+              "sha256": "6ce2131af7e59d44ea4b06b9a5a58834532bf2ca034a26579128c2cbc6a757b3"
+            },
+            {
+              "locator": "Bratio-1 · 退修稿, 只取后继文本明确保留的段落",
+              "path": "docs/SL_ratio_proof.tex",
+              "role": "source",
+              "sha256": "5269b9f4d4433f65ef57a8143311d1ea41c23c46f4a2006b4f25a535f253af21"
+            },
+            {
+              "locator": "OverviewB-1 · 原稿退修原因",
+              "path": "reports/reaudit-20261215/OverviewB.md",
+              "role": "review",
+              "sha256": "31a5db39a932682671520a0dcafa410dc51a3257f2ea86fc3077ab858d6572b6"
+            },
+            {
+              "locator": "OverviewB-1 · 退修稿, 只取后继文本明确保留的段落",
+              "path": "docs/SL_ratio_summary.tex",
+              "role": "source",
+              "sha256": "51e578c96345c1cad6b5aa70c46671ec0aa5852008d0608882bd881589032a1d"
+            },
+            {
+              "locator": "拼接与缩放的勘误",
+              "path": "results/ERRATA.md",
+              "role": "note",
+              "sha256": "f41f6dd9eb25f08962dd7f36d3ff40a0ff1e9eba30234013ce55874aa74c32ac"
+            },
+            {
+              "locator": "BVE.repairs",
+              "path": "research/artifacts/Corrections-20261215/lean/Repairs.lean",
+              "role": "lean",
+              "sha256": "c0259d6f08f80d44d7c7806830e3e42bef9f63a8e2b62393fce300b86b05433f"
+            },
+            {
+              "locator": "Replacements · LEAN_STRICT",
+              "path": "research/artifacts/Corrections-20261215/proved/LEAN.json",
+              "role": "build",
+              "sha256": "1ab70409f39c051ff500d52b0b3e11b36a63e83fa05afc07eecec8f09416bd05"
+            },
+            {
+              "locator": "类型盲读",
+              "path": "research/artifacts/Corrections-20261215/research/library/reviews/runs/6558c0fb803ef252aafab1450a727155d5eb81418ebc7941ecebb953cdd9f694-01a278c6-9e56-7240-99fd-4113dccdd69a/report.json",
+              "role": "readback",
+              "sha256": "1fcf66eb408166c0877e3adde6c5e931240af9288f4cbdff4a6552d2c24f36b2"
+            },
+            {
+              "locator": "最终比对",
+              "path": "research/artifacts/Corrections-20261215/research/library/reviews/runs/037cae92122a3033039f4a1c96aad2c4e5ecbcec42d33e44253824fb47e41aad-01a278c9-ce02-7072-9002-634ed2dac710/report.json",
+              "role": "review",
+              "sha256": "ed45df268f00b0993485db0645fa5670de690548cf84052f7610c1166fd2e366"
+            },
+            {
+              "locator": "合并导入与公理查询",
+              "path": "formal/Audit.lean",
+              "role": "lean",
+              "sha256": "adec2cdc852f56efc9d281d9526a86a0f35369e5b823f73e9ef7a672d059a637"
+            }
+          ],
+          "formal": {
+            "assumptions": {},
+            "coverage": "partial",
+            "declaration": "BVE.repairs",
+            "root": "Replacements",
+            "scope": "仅在两条谱缩放等式成立时消去重复因子, 不含联合最优性证明."
+          },
+          "id": "B1",
+          "kind": "result",
+          "links": [
+            {
+              "id": "B2",
+              "type": "related"
+            },
+            {
+              "id": "Lean.Replacements",
+              "type": "part"
+            }
+          ],
+          "needs": [
+            "B1-cell"
+          ],
+          "next": "固定指标的最优性见 B3. 形状限制另查 Well.",
+          "text": "对两端 Dirichlet 问题固定反差 $R$, 在密度与指标上共同优化, 上确界为首对常数 $\\nu(R)$. 重复胞元比较的是倍指标, 不能把联合上界当成每个指标的最优值. 这里 $\\lambda_j$ 是 $-u''=\\lambda\\rho u$ 在 $(0,1)$ 上的两端 Dirichlet 特征值, $1\\le\\rho\\le R$ 几乎处处, 按升序从 $1$ 编号, 第 $n$ 隙指 $\\lambda_{n+1}-\\lambda_n$.",
+          "title": "联合优化密度与指标时相邻比值上确界由首对给出"
+        }
+      }
+    },
+    "claim-B1-cell": {
+      "revision": 2,
+      "value": {
+        "corrections": [],
+        "files": {
+          "docs/SL_mw_lemma_reproof.tex": "f000311c18d86e104c4e35effca225603140b139dbbb4c307eb685edfef5dfd3",
+          "results/revisions/Ratios.md": "08a30e5ffc02481471e967d22a5a75f9fe01a7fa1b0f1f7a265b4bf517d5c576"
+        },
+        "item": {
+          "binding": {
+            "content": "850cae8e9bb6f5c7e2dcb975955ee28138279fcabb1b25d178dfd891061e53ed",
+            "parents": {},
+            "version": 1
+          },
+          "files": [
+            {
+              "locator": "Bratio-2 · 仅限首次复审范围",
+              "path": "docs/SL_mw_lemma_reproof.tex",
+              "role": "proof",
+              "sha256": "f000311c18d86e104c4e35effca225603140b139dbbb4c307eb685edfef5dfd3"
+            },
+            {
+              "locator": "Bratio-2 · 逐项结论",
+              "path": "reports/reaudit-20261215/Bratio.md",
+              "role": "review",
+              "sha256": "6ce2131af7e59d44ea4b06b9a5a58834532bf2ca034a26579128c2cbc6a757b3"
+            },
+            {
+              "locator": "Bratio-1 · L5, 胞元恒等式",
+              "path": "results/revisions/Ratios.md",
+              "role": "proof",
+              "sha256": "08a30e5ffc02481471e967d22a5a75f9fe01a7fa1b0f1f7a265b4bf517d5c576"
+            },
+            {
+              "locator": "FixRatios-1",
+              "path": "reports/closure-20261215/records/FixRatios/report.json",
+              "role": "review",
+              "sha256": "695bf266fd34324c6ba8e58a3c2f1c15819946e318ac5e5f4047a6bca641b3f4"
+            }
+          ],
+          "id": "B1-cell",
+          "kind": "lemma",
+          "needs": [],
+          "text": "将同一胞元按比例拼接 $n$ 次, 由斜率匹配和内零点数确定编号. 修订式为 $\\lambda_{kn}(\\phi_n)=n^2\\lambda_k(\\phi_0)$, 不是按 $k^2$ 缩放同一密度的第 $n$ 项. 这里 $\\lambda_j$ 是 $-u''=\\lambda\\rho u$ 在 $(0,1)$ 上的两端 Dirichlet 特征值, $1\\le\\rho\\le R$ 几乎处处, 按升序从 $1$ 编号, 第 $n$ 隙指 $\\lambda_{n+1}-\\lambda_n$.",
+          "title": "重复胞元的倍指标特征值按重复数平方缩放"
+        }
+      }
+    },
+    "claim-B11": {
+      "revision": 2,
+      "value": {
+        "corrections": [],
+        "files": {
+          "docs/SL_bounded_direction_spectral_tail.md": "d5b0309d89650ec7322a45133d4c6794e7199a773b2bcebae7ffc99ee0d3868f"
+        },
+        "item": {
+          "binding": {
+            "content": "c7b27c91be0ccb544955b4db5e8f15d510145b1ae0aed37f51853de06223e3a3",
+            "parents": {},
+            "version": 1
+          },
+          "files": [
+            {
+              "locator": "L73 · Bratio-4 · 仅限首次复审范围",
+              "path": "docs/SL_bounded_direction_spectral_tail.md",
+              "role": "proof",
+              "sha256": "d5b0309d89650ec7322a45133d4c6794e7199a773b2bcebae7ffc99ee0d3868f"
+            },
+            {
+              "locator": "Bratio-4 · 逐项结论",
+              "path": "reports/reaudit-20261215/Bratio.md",
+              "role": "review",
+              "sha256": "6ce2131af7e59d44ea4b06b9a5a58834532bf2ca034a26579128c2cbc6a757b3"
+            }
+          ],
+          "id": "B11",
+          "kind": "result",
+          "links": [
+            {
+              "id": "B7",
+              "type": "related"
+            }
+          ],
+          "needs": [],
+          "text": "设 $0<m\\le\\rho\\le M$ 几乎处处, $h\\in L^\\infty(0,L)$ 为实方向, $u_j$ 是两端 Dirichlet 问题的质量归一实模态. 令 $c_{kl}=\\int h u_ku_l$. 对 $N\\ge k$, 有 $0\\le\\sum_{l>N}|c_{kl}|^2/(\\lambda_l-\\lambda_k)\\le(\\int h^2u_k^2/\\rho-\\sum_{l\\le N}|c_{kl}|^2)/(\\lambda_{N+1}-\\lambda_k)$.",
+          "title": "有界密度扰动的谱尾由未截取的模态能量控制"
+        }
+      }
+    },
+    "claim-B2": {
+      "revision": 2,
+      "value": {
+        "corrections": [],
+        "files": {
+          "research/artifacts/B2-20261215/stage/sources/confirmation.md": "b6c9fdbd00a053b5061533332cbf255ba61fb797520255b37ee6611f7174faf8",
+          "research/artifacts/B2-20261215/stage/sources/search.txt": "7b0c117f37e577824cac9e49e10dce0edd1e359263e90a1e22e90d8b492692ce",
+          "research/artifacts/B2-20261215/theorem.json": "f9a7fe5b552d22c6d485801b4e38e63259e81dec82e5cbd7834e7e6e029d6111",
+          "results/B2/README.md": "76f7e315d3c21db68f7209a185502d94be91411df4fd8b6c2f0e90ee49e8c48d"
+        },
+        "item": {
+          "binding": {
+            "content": "3bde2175166a74ba88b932aee6a4f3263a520658ae5cecc9c7932c2be6be355c",
+            "parents": {},
+            "version": 1
+          },
+          "files": [
+            {
+              "locator": "B2raw-1 · L1 起, 按后继稿限定的替换范围读取",
+              "path": "results/B2/README.md",
+              "role": "proof",
+              "sha256": "76f7e315d3c21db68f7209a185502d94be91411df4fd8b6c2f0e90ee49e8c48d"
+            },
+            {
+              "locator": "Repaired-2 · 后继复核",
+              "path": "reports/reaudit-20261215/Repaired.md",
+              "role": "review",
+              "sha256": "ae98c84cb1e0b665120916099bcd27513ff9d4aad19f99a8a00ec3aba271c010"
+            },
+            {
+              "locator": "B2raw-1 · 原稿退修原因",
+              "path": "reports/reaudit-20261215/B2raw.md",
+              "role": "review",
+              "sha256": "d94ed1b35517a542e45e06bdd9b3e95231d782c41e98cfbca32a91a9f7653377"
+            },
+            {
+              "locator": "BVE.b2",
+              "path": "research/artifacts/B2-20261215/lean/Main.lean",
+              "role": "lean",
+              "sha256": "64852e01c30e31784c9443e7d3f564da114c4e9d7b1d5044d96e428a5cba4f5e"
+            },
+            {
+              "locator": "regular_growth",
+              "path": "research/artifacts/B2-20261215/citation.json",
+              "role": "axioms",
+              "sha256": "6326f75e5588cad0869ba3f3ff7a353f09d82ceb228853d9e688c913c1677ffe"
+            },
+            {
+              "locator": "有外引的相对核验",
+              "path": "research/artifacts/B2-20261215/proved/LEAN.json",
+              "role": "build",
+              "sha256": "2247a7da6c1557655ea9cf3301f811252da7f24f0e7b88428348f88a135f1ca5"
+            },
+            {
+              "locator": "B2 · 冻结合同",
+              "path": "research/artifacts/B2-20261215/theorem.json",
+              "role": "note",
+              "sha256": "f9a7fe5b552d22c6d485801b4e38e63259e81dec82e5cbd7834e7e6e029d6111"
+            },
+            {
+              "locator": "类型盲读",
+              "path": "research/artifacts/B2-20261215/research/library/reviews/runs/e13933c2c4c6355ae5701b262f042ff34d282decbc1e1f910a1463b596502839-01a278a4-38a6-71c1-b55f-238710b4eaa0/report.json",
+              "role": "readback",
+              "sha256": "b100402c38cd8da747ea524622806197c993847988495674ac00dcb0c29630c2"
+            },
+            {
+              "locator": "最终比对",
+              "path": "research/artifacts/B2-20261215/research/library/reviews/runs/90908f9734a1325467bbfe632bfd3851771a9627e3ffdae312b17c4a30f97ba2-01a278b1-832d-7e23-97a5-f0cba1be15dc/report.json",
+              "role": "review",
+              "sha256": "14c3b52eb3ad0686af8a10bdc0f002160f254bb1412919a1c8e76dd3d58f804b"
+            },
+            {
+              "locator": "外引对照",
+              "path": "research/artifacts/B2-20261215/stage/sources/confirmation.md",
+              "role": "source",
+              "sha256": "b6c9fdbd00a053b5061533332cbf255ba61fb797520255b37ee6611f7174faf8"
+            },
+            {
+              "locator": "库检索",
+              "path": "research/artifacts/B2-20261215/stage/sources/search.txt",
+              "role": "source",
+              "sha256": "7b0c117f37e577824cac9e49e10dce0edd1e359263e90a1e22e90d8b492692ce"
+            },
+            {
+              "locator": "历史退回 1, 非最终审查",
+              "path": "research/artifacts/B2-20261215/research/library/reviews/runs/089dac3eebb1a1c870c5cac26727ae124418deeabc4af7b556fc8cd7b83b4982-01a278a6-281f-7e73-873b-b5838afc967a/report.json",
+              "role": "review",
+              "sha256": "3805572add5b1596ef617f6438c23603859e05b9f2255218eefb2a3e53c10f65"
+            },
+            {
+              "locator": "历史退回 2, 非最终审查",
+              "path": "research/artifacts/B2-20261215/research/library/reviews/runs/85998fc26ba1368ee4bbaf87f081e426f645fe73a323e7d498a0e5ce26810634-01a278ac-e837-77c2-b890-ba5067cd5c38/report.json",
+              "role": "review",
+              "sha256": "9febc80e28a53ce82cb0629094a4226a829847ef378086a466e0d226830a91b2"
+            }
+          ],
+          "formal": {
+            "assumptions": {
+              "BVE.regular_growth": "正则加权问题的正单谱穷尽枚举与二次渐近增长."
+            },
+            "coverage": "full",
+            "declaration": "BVE.b2",
+            "root": "B2",
+            "scope": "固定密度的比值极限、联合下确界及不取到."
+          },
+          "id": "B2",
+          "kind": "result",
+          "needs": [],
+          "next": "查固定密度的误差首项时读 B2-Step. 对应形式声明见 Lean.B2.",
+          "text": "固定 $L>0$ 与 $0<a\\le b$. 对每个满足 $a\\le\\rho\\le b$ 几乎处处成立的可测密度, 设 $\\lambda_n(\\rho)$ 为 $(0,L)$ 上 $-u''=\\lambda\\rho u$ 的两端 Dirichlet 特征值, 从 $1$ 起升序排列. 则对所有 $n\\ge1$, $r_n=\\lambda_{n+1}/\\lambda_n>1$, 且 $\\lim_{n\\to\\infty}r_n=1$. 因而 $\\inf_{\\rho,n}r_n=1$, 无最小值.",
+          "title": "相邻特征值比的下确界为 1 且不取到"
+        }
+      }
+    },
+    "claim-B2-Step": {
+      "revision": 2,
+      "value": {
+        "corrections": [],
+        "files": {
+          "results/B2/steps.md": "b476bfa32388c2175dc3ee55cbce1aa59c2212a663e7f5519e0d2b1c0625f194"
+        },
+        "item": {
+          "binding": {
+            "content": "c185e1e8ad2e9f4fc06c7c17a9c1e7bf2b999ed38ef7af5f954fdbc72fd909b2",
+            "parents": {},
+            "version": 1
+          },
+          "files": [
+            {
+              "locator": "提升相角及两层反例",
+              "path": "results/B2/steps.md",
+              "role": "proof",
+              "sha256": "b476bfa32388c2175dc3ee55cbce1aa59c2212a663e7f5519e0d2b1c0625f194"
+            },
+            {
+              "locator": "Repaired-3",
+              "path": "reports/reaudit-20261215/Repaired.md",
+              "role": "review",
+              "sha256": "ae98c84cb1e0b665120916099bcd27513ff9d4aad19f99a8a00ec3aba271c010"
+            }
+          ],
+          "id": "B2-Step",
+          "kind": "counterexample",
+          "links": [
+            {
+              "id": "B2",
+              "type": "related"
+            }
+          ],
+          "needs": [],
+          "text": "在 $(0,1)$ 上解两端 Dirichlet 问题 $-u''=\\lambda\\rho u$, 左右两半密度分别为 $1,4$. 记 $r_n=\\lambda_{n+1}/\\lambda_n$, $\\alpha=\\arccos(1/\\sqrt3)$. 当 $n=3k$ 且 $k\\to\\infty$ 时, $n(r_n-1)\\to6\\alpha/\\pi\\ne2$.",
+          "title": "两层密度可改变相邻特征值比的首项"
+        }
+      }
+    },
+    "claim-B3": {
+      "revision": 2,
+      "value": {
+        "corrections": [],
+        "files": {
+          "docs/SL_fixed_n_supremum.tex": "c0b6b108369481284585cccc781693f15e03e1ef101f0a32662f620f65679a5c"
+        },
+        "item": {
+          "binding": {
+            "content": "d72b12a202900462137c058291c1d007ba7810fa6457366f1d4857b1fe6ab220",
+            "parents": {},
+            "version": 1
+          },
+          "files": [
+            {
+              "locator": "Bratio-3 · 仅限首次复审范围",
+              "path": "docs/SL_fixed_n_supremum.tex",
+              "role": "proof",
+              "sha256": "c0b6b108369481284585cccc781693f15e03e1ef101f0a32662f620f65679a5c"
+            },
+            {
+              "locator": "Bratio-3 · 逐项结论",
+              "path": "reports/reaudit-20261215/Bratio.md",
+              "role": "review",
+              "sha256": "6ce2131af7e59d44ea4b06b9a5a58834532bf2ca034a26579128c2cbc6a757b3"
+            }
+          ],
+          "gap": "O1/O2 未决. 小残差不能认证驻点或最优性.",
+          "id": "B3",
+          "kind": "open",
+          "needs": [],
+          "next": "区分 B3-CANDIDATE-LIMIT 与上确界序列.",
+          "text": "固定 $R>1$ 和 $n\\ge2$. 在 $(0,1)$ 上所有可测密度 $1\\le\\rho\\le R$ 的两端 Dirichlet 问题 $-u''=\\lambda\\rho u$ 中, 平衡交替配置的比值 $c_n(R)$ 是否等于 $\\sup_\\rho\\lambda_{n+1}(\\rho)/\\lambda_n(\\rho)$?",
+          "title": "固定指标时平衡配置是否使相邻特征值比最大"
+        }
+      }
+    },
+    "claim-B3-CANDIDATE-LIMIT": {
+      "revision": 2,
+      "value": {
+        "corrections": [],
+        "files": {
+          "docs/SL_fixed_n_supremum.tex": "c0b6b108369481284585cccc781693f15e03e1ef101f0a32662f620f65679a5c"
+        },
+        "item": {
+          "binding": {
+            "content": "3466f29e3f0f67e040c5077ffd8036c58f48bad9532a42f6646034b9772aefcf",
+            "parents": {},
+            "version": 1
+          },
+          "files": [
+            {
+              "locator": "L235 · Bratio-3 · 仅限首次复审范围",
+              "path": "docs/SL_fixed_n_supremum.tex",
+              "role": "proof",
+              "sha256": "c0b6b108369481284585cccc781693f15e03e1ef101f0a32662f620f65679a5c"
+            },
+            {
+              "locator": "Bratio-3 · 逐项结论",
+              "path": "reports/reaudit-20261215/Bratio.md",
+              "role": "review",
+              "sha256": "6ce2131af7e59d44ea4b06b9a5a58834532bf2ca034a26579128c2cbc6a757b3"
+            }
+          ],
+          "id": "B3-CANDIDATE-LIMIT",
+          "kind": "result",
+          "links": [
+            {
+              "id": "B3",
+              "type": "question"
+            }
+          ],
+          "needs": [],
+          "text": "固定 $R>1$, 令 $\\varphi=\\arccos((\\sqrt R-1)/(\\sqrt R+1))$. 规定的平衡候选比值严格递减到 $((\\pi-\\varphi)/\\varphi)^2$. 这不是对真正上确界序列的断言.",
+          "title": "平衡候选的相邻特征值比严格递减到显式极限"
+        }
+      }
+    },
+    "claim-B4": {
+      "revision": 2,
+      "value": {
+        "corrections": [],
+        "files": {
+          "docs/SL_gap_n1_O3a_phase_rigidity_proof.tex": "a557625fe277b37a9d8ae5a5cdc432b717fec01bbc53ada3ca80f36078da11ad",
+          "docs/SL_gap_n1_global_goodroot_proof.tex": "0ace4d5b734380032a2e1740c9fc8921058b17739f56278c77c4059959fb1dad",
+          "docs/SL_gap_n1_proof.tex": "1988bc098eb096b1ee20115e60d1b013526edaaf6aac8fb49c2404cb43341eb6",
+          "docs/SL_gap_n1_research_summary.tex": "3703fa5040626599f643f9c6841fba42d02dc725692da2b59f760f3e4d9dd16e",
+          "results/revisions/First.md": "329419ad061909d1b0649fda61748148aa625b581aaf8760f96c99607863586d"
+        },
+        "item": {
+          "binding": {
+            "content": "6acddc9998c6c6e938fa30d361453b4533e35e34f71cb8766daccc74fffe89a4",
+            "parents": {
+              "B4-rigid": "881442350d7a9f7c5f71fcf44c14a66f48db785ec4f54f9e4f5970396d039739"
+            },
+            "version": 1
+          },
+          "files": [
+            {
+              "locator": "Bn1-1 · L5 起, 按后继稿限定的替换范围读取; Bn1-2 · L225 起, 按后继稿限定的替换范围读取; Bphase-1 · L298 起, 按后继稿限定的替换范围读取; OverviewN-1 · L348 起, 按后继稿限定的替换范围读取",
+              "path": "results/revisions/First.md",
+              "role": "proof",
+              "sha256": "329419ad061909d1b0649fda61748148aa625b581aaf8760f96c99607863586d"
+            },
+            {
+              "locator": "FixFirst2-1 · 后继复核; FixFirst2-2 · 后继复核; FixFirst2-4 · 后继复核; FixFirst2-5 · 后继复核",
+              "path": "reports/closure-20261215/records/FixFirst2/report.json",
+              "role": "review",
+              "sha256": "87ed5265315f7d9a4ba6c7a08b43be1d3dfc0e5a2cfdc011d7bf13290e4df736"
+            },
+            {
+              "locator": "Bn1-1 · 原稿退修原因; Bn1-2 · 原稿退修原因",
+              "path": "reports/reaudit-20261215/Bn1.md",
+              "role": "review",
+              "sha256": "63912b5d5da119465986aa18628064d7cef84ec423b63c1d09d13927cf099e51"
+            },
+            {
+              "locator": "Bn1-1 · 退修稿, 只取后继文本明确保留的段落",
+              "path": "docs/SL_gap_n1_proof.tex",
+              "role": "source",
+              "sha256": "1988bc098eb096b1ee20115e60d1b013526edaaf6aac8fb49c2404cb43341eb6"
+            },
+            {
+              "locator": "Bn1-2 · 退修稿, 只取后继文本明确保留的段落",
+              "path": "docs/SL_gap_n1_global_goodroot_proof.tex",
+              "role": "source",
+              "sha256": "0ace4d5b734380032a2e1740c9fc8921058b17739f56278c77c4059959fb1dad"
+            },
+            {
+              "locator": "Bphase-1 · 原稿退修原因",
+              "path": "reports/reaudit-20261215/Bphase.md",
+              "role": "review",
+              "sha256": "6d8266df355324f25dd25dd528ffeabab1a8c1f7117d27186b3ce113fcf0c610"
+            },
+            {
+              "locator": "Bphase-1 · 退修稿, 只取后继文本明确保留的段落",
+              "path": "docs/SL_gap_n1_O3a_phase_rigidity_proof.tex",
+              "role": "source",
+              "sha256": "a557625fe277b37a9d8ae5a5cdc432b717fec01bbc53ada3ca80f36078da11ad"
+            },
+            {
+              "locator": "OverviewN-1 · 原稿退修原因",
+              "path": "reports/reaudit-20261215/OverviewN.md",
+              "role": "review",
+              "sha256": "0153804cfed524a07777438e5fd591eae29fab86fc980bfd07e86db607921fea"
+            },
+            {
+              "locator": "OverviewN-1 · 退修稿, 只取后继文本明确保留的段落",
+              "path": "docs/SL_gap_n1_research_summary.tex",
+              "role": "source",
+              "sha256": "3703fa5040626599f643f9c6841fba42d02dc725692da2b59f760f3e4d9dd16e"
+            },
+            {
+              "locator": "BVE.repairs",
+              "path": "research/artifacts/Corrections-20261215/lean/Repairs.lean",
+              "role": "lean",
+              "sha256": "c0259d6f08f80d44d7c7806830e3e42bef9f63a8e2b62393fce300b86b05433f"
+            },
+            {
+              "locator": "Replacements · LEAN_STRICT",
+              "path": "research/artifacts/Corrections-20261215/proved/LEAN.json",
+              "role": "build",
+              "sha256": "1ab70409f39c051ff500d52b0b3e11b36a63e83fa05afc07eecec8f09416bd05"
+            },
+            {
+              "locator": "类型盲读",
+              "path": "research/artifacts/Corrections-20261215/research/library/reviews/runs/6558c0fb803ef252aafab1450a727155d5eb81418ebc7941ecebb953cdd9f694-01a278c6-9e56-7240-99fd-4113dccdd69a/report.json",
+              "role": "readback",
+              "sha256": "1fcf66eb408166c0877e3adde6c5e931240af9288f4cbdff4a6552d2c24f36b2"
+            },
+            {
+              "locator": "最终比对",
+              "path": "research/artifacts/Corrections-20261215/research/library/reviews/runs/037cae92122a3033039f4a1c96aad2c4e5ecbcec42d33e44253824fb47e41aad-01a278c9-ce02-7072-9002-634ed2dac710/report.json",
+              "role": "review",
+              "sha256": "ed45df268f00b0993485db0645fa5670de690548cf84052f7610c1166fd2e366"
+            },
+            {
+              "locator": "合并导入与公理查询",
+              "path": "formal/Audit.lean",
+              "role": "lean",
+              "sha256": "adec2cdc852f56efc9d281d9526a86a0f35369e5b823f73e9ef7a672d059a637"
+            }
+          ],
+          "formal": {
+            "assumptions": {},
+            "coverage": "partial",
+            "declaration": "BVE.repairs",
+            "root": "Replacements",
+            "scope": "仅核验小反差三角不等式, 不覆盖首隙全局极值与唯一性."
+          },
+          "id": "B4",
+          "kind": "result",
+          "links": [
+            {
+              "id": "Lean.Replacements",
+              "type": "part"
+            }
+          ],
+          "needs": [
+            "B4-rigid"
+          ],
+          "text": "**定理 1.** 固定 $1<R<\\infty$. 在 $\\mathcal K=\\{\\rho\\in L^\\infty(0,1):1\\le\\rho\\le R\\ {\\rm a.e.}\\}$ 上考察\n$$\n-u''=\\lambda\\rho u,\\qquad u(0)=u(1)=0,\\qquad D=\\lambda_2-\\lambda_1.\n$$\n设 $\\Omega=\\{0\\le a\\le b\\le1\\}$. 垒在 $(a,b)$ 取 $R$, 其余取 $1$; 阱反之. 各自的间距记作 $D^{\\rm bar},D^{\\rm well}$. 两族在 $\\Omega^\\circ$ 各恰有一个临界点, 分别为 $(u^*,1-u^*)$ 和 $(v^*,1-v^*)$. 而且\n$$\n\\begin{aligned}\n S(R)&=\\max_{\\mathcal K}D=D^{\\rm bar}(u^*,1-u^*)>3\\pi^2,\\\\\n I(R)&=\\min_{\\mathcal K}D=D^{\\rm well}(v^*,1-v^*)<3\\pi^2/R .\n\\end{aligned}\n$$\n相应密度分别是唯一的全局极大元和全局极小元, 唯一性按 a.e. 理解.",
+          "title": "首隙的唯一极大元是对称垒，极小元是对称阱"
+        }
+      }
+    },
+    "claim-B4-G2": {
+      "revision": 2,
+      "value": {
+        "corrections": [],
+        "files": {
+          "docs/SL_G2_compactness_proof.md": "3e81f40a67467269e2f75eca653d90cf3d69791c8701da800071ddd3d21186e9",
+          "results/revisions/Multi.md": "478229fa47935c9ef25dfa026b66f6994d4522faac4b112192c7d1f575e61eb1"
+        },
+        "item": {
+          "binding": {
+            "content": "d7a61cfdde481e8d0af24aa4fc2674388487b96168ad85e9c7f66b40beff0006",
+            "parents": {},
+            "version": 1
+          },
+          "files": [
+            {
+              "locator": "L19 · Blocal-3 · 仅限首次复审范围",
+              "path": "docs/SL_G2_compactness_proof.md",
+              "role": "proof",
+              "sha256": "3e81f40a67467269e2f75eca653d90cf3d69791c8701da800071ddd3d21186e9"
+            },
+            {
+              "locator": "Blocal-3 · 逐项结论",
+              "path": "reports/reaudit-20261215/Blocal.md",
+              "role": "review",
+              "sha256": "ab43613a85df2d5281aef0e3667ed82a94f404570f5a14843afa1603c5bc8151"
+            },
+            {
+              "locator": "Blocal-2 · G2 的适用条件",
+              "path": "results/revisions/Multi.md",
+              "role": "proof",
+              "sha256": "478229fa47935c9ef25dfa026b66f6994d4522faac4b112192c7d1f575e61eb1"
+            }
+          ],
+          "id": "B4-G2",
+          "kind": "lemma",
+          "needs": [],
+          "text": "固定整数 n≥2，设 U={0<x₁<⋯<x₂ₙ<1}，令 x₀=0、x₂ₙ₊₁=1。图案 sigma 为 SUP 或 INF：SUP 的 2n+1 块高度依次为 1,R,1,…,R,1；INF 对调 1,R。按几乎处处相等识别密度，取\n\n$$\n-u_k''=\\lambda_k\\rho u_k,\\quad u_k(0)=u_k(1)=0,\\quad\n\\int_0^1\\rho u_k^2=1,\\quad u_k'(0)>0.\n$$\n\n谱按从小到大的一基指标排列。记 a=λₙ、b=λₙ₊₁、D=b−a>0，u=uₙ、v=uₙ₊₁，f=au²−bv²，Fᵢ=f(xᵢ)/b。\n\n对每个有限 Rmax>1，存在 η=η(n,Rmax)>0，使任意图案、任意 1≤R≤Rmax 和任意 x∈U 满足 F(R,x)=0 时，均有\n\n$$\n\\min_{0\\le i\\le2n}(x_{i+1}-x_i)\\ge\\eta.\n$$",
+          "title": "反差有界时精确驻点的相邻接口不会合并"
+        }
+      }
+    },
+    "claim-B4-ND": {
+      "revision": 2,
+      "value": {
+        "corrections": [],
+        "files": {
+          "docs/SL_gap_nge2_min_direction_progress.tex": "2e2ded0d46ab51dfa94d1605c72fec106ad25cab31e078e660c82b1f1933cf0c",
+          "docs/SL_gap_nge2_symmetry_recon.tex": "986262ff5379e2855f6e6cb9c907d6955da1a625ee31d5907f72314fd8e984bc",
+          "results/revisions/Multi.md": "478229fa47935c9ef25dfa026b66f6994d4522faac4b112192c7d1f575e61eb1"
+        },
+        "item": {
+          "binding": {
+            "content": "0914a11ca7639de73159d54d3e452b8a1f8a038abfd0ae317054f87f914fea68",
+            "parents": {
+              "B4-G2": "d7a61cfdde481e8d0af24aa4fc2674388487b96168ad85e9c7f66b40beff0006",
+              "B4-switch": "8dd11339bdfce09302ce400380cbc2d86d134cd366173e220b0d48aa7f08ba70",
+              "B7": "aa9bf0ccebeaf2702f823729e3b3f341f2d9f59a35199c0d7f0dd7e51de42c0f"
+            },
+            "version": 1
+          },
+          "files": [
+            {
+              "locator": "Bmany-3 · L37 起, 按后继稿限定的替换范围读取; Blocal-2 · L522 起, 按后继稿限定的替换范围读取",
+              "path": "results/revisions/Multi.md",
+              "role": "proof",
+              "sha256": "478229fa47935c9ef25dfa026b66f6994d4522faac4b112192c7d1f575e61eb1"
+            },
+            {
+              "locator": "FixMulti-2 · 后继复核; FixMulti-4 · 后继复核",
+              "path": "reports/closure-20261215/records/FixMulti/report.json",
+              "role": "review",
+              "sha256": "c8d004805d0531f5ecb69c7ee782b4ba72e31ed545d1b4dc92bbc8c16037b36c"
+            },
+            {
+              "locator": "Bmany-3 · 原稿退修原因",
+              "path": "reports/reaudit-20261215/Bmany.md",
+              "role": "review",
+              "sha256": "2a0889a8d2dcaa1dca50bc9d8561f5b5352f185f5d596b63dd23788d250912de"
+            },
+            {
+              "locator": "Bmany-3 · 退修稿, 只取后继文本明确保留的段落",
+              "path": "docs/SL_gap_nge2_min_direction_progress.tex",
+              "role": "source",
+              "sha256": "2e2ded0d46ab51dfa94d1605c72fec106ad25cab31e078e660c82b1f1933cf0c"
+            },
+            {
+              "locator": "Blocal-2 · 原稿退修原因",
+              "path": "reports/reaudit-20261215/Blocal.md",
+              "role": "review",
+              "sha256": "ab43613a85df2d5281aef0e3667ed82a94f404570f5a14843afa1603c5bc8151"
+            },
+            {
+              "locator": "Blocal-2 · 退修稿, 只取后继文本明确保留的段落",
+              "path": "docs/SL_gap_nge2_symmetry_recon.tex",
+              "role": "source",
+              "sha256": "986262ff5379e2855f6e6cb9c907d6955da1a625ee31d5907f72314fd8e984bc"
+            }
+          ],
+          "gap": "所有内部精确零点的非退化与延拓仍缺证明, ND/G1 未闭合.",
+          "id": "B4-ND",
+          "kind": "open",
+          "links": [
+            {
+              "id": "B4",
+              "type": "related"
+            }
+          ],
+          "needs": [
+            "B4-switch",
+            "B4-G2",
+            "B7"
+          ],
+          "next": "检查紧反射带外的可能退化, 区分局部可逆性与全局唯一性.",
+          "text": "固定 $n\\ge2$, 取 $2n$ 个严格有序的内接口, 密度在 $1$ 与 $R$ 之间交替. 在接口残差全部为零时, 其关于接口位置的雅可比矩阵是否对所有 $R>1$ 都可逆, 从而能把局部分支延拓到全参数区间?",
+          "title": "高阶谱隙的内部驻点能否非退化地延拓"
+        }
+      }
+    },
+    "claim-B4-SUP-LIMIT": {
+      "revision": 2,
+      "value": {
+        "corrections": [],
+        "files": {
+          "docs/SL_gap_nge2_symmetry_local_proof.tex": "7ac96d66493039476f67be315d484cb221cde8364484dd80ae3cb7b2fafdb182",
+          "results/revisions/Multi.md": "478229fa47935c9ef25dfa026b66f6994d4522faac4b112192c7d1f575e61eb1"
+        },
+        "item": {
+          "binding": {
+            "content": "51123ed0163f549250f7d63a182e90b4b46e0f0e6b5d3cf960f8f0052e9a44d4",
+            "parents": {},
+            "version": 1
+          },
+          "files": [
+            {
+              "locator": "仅 L592 起的 SUP 极限定理, 同稿变分段落另读修订",
+              "path": "docs/SL_gap_nge2_symmetry_local_proof.tex",
+              "role": "proof",
+              "sha256": "7ac96d66493039476f67be315d484cb221cde8364484dd80ae3cb7b2fafdb182"
+            },
+            {
+              "locator": "Blocal-1 修订边界",
+              "path": "results/revisions/Multi.md",
+              "role": "note",
+              "sha256": "478229fa47935c9ef25dfa026b66f6994d4522faac4b112192c7d1f575e61eb1"
+            },
+            {
+              "locator": "Blocal-1 初审范围",
+              "path": "reports/reaudit-20261215/Blocal.md",
+              "role": "review",
+              "sha256": "ab43613a85df2d5281aef0e3667ed82a94f404570f5a14843afa1603c5bc8151"
+            },
+            {
+              "locator": "FixMulti-3",
+              "path": "reports/closure-20261215/records/FixMulti/report.json",
+              "role": "review",
+              "sha256": "c8d004805d0531f5ecb69c7ee782b4ba72e31ed545d1b4dc92bbc8c16037b36c"
+            }
+          ],
+          "id": "B4-SUP-LIMIT",
+          "kind": "result",
+          "links": [
+            {
+              "id": "B4",
+              "type": "related"
+            }
+          ],
+          "needs": [],
+          "text": "单位区间取 $1\\le\\rho\\le R$. 对固定 $n\\ge1$, 可测盒与不预设块数的分段常值类中, 谱隙上确界均随 $R\\to\\infty$ 趋于 $(n+1)^2\\pi^2$. 不据此确定有限反差极值点. 这里 $\\lambda_j$ 是 $-u''=\\lambda\\rho u$ 在 $(0,1)$ 上的两端 Dirichlet 特征值, $1\\le\\rho\\le R$ 几乎处处, 按升序从 $1$ 编号, 第 $n$ 隙指 $\\lambda_{n+1}-\\lambda_n$.",
+          "title": "大反差下第 n 个谱隙的上确界趋于 (n+1)²π²"
+        }
+      }
+    },
+    "claim-B4-rigid": {
+      "revision": 2,
+      "value": {
+        "corrections": [],
+        "files": {
+          "docs/SL_gap_n1_symline_allR_proof.tex": "84dc9b7fc7e66f32453cb68c6404058cab7768a74b81be973d7009d0e6edc2ae",
+          "docs/SL_gap_n1_symline_proof.tex": "a63379cfd8ec3aa988c6ac728f36123b753129ec3927fd447a8c9e4f5ba6b314",
+          "docs/SL_gap_n1_symline_summary.tex": "3308ed0842d4b40753a913e28871dcf570a72e809c26fcccd4d56907826885db",
+          "docs/SL_gap_n1_well_rigidity_R32.tex": "fc5aae949e3312151eb44ee358772d9f8a0867bd58b089ca8eb6fa156b7a4d85",
+          "docs/SL_gap_n1_well_rigidity_allR_proof.tex": "82455d2d421a3ed691ed7b329b7d569a26895833141a1c827ed2f320e453ace4",
+          "docs/SL_gap_n1_well_rigidity_allR_summary.tex": "1a41e8dd982247f7cd3eb484a5dff52ecfdf319f4a78208a26fa10e8abed1606",
+          "results/revisions/Rigid.md": "303e99aa78e2762b01ba5ddf6e431f4e3546506bd0605f7d65996e676fa674c4"
+        },
+        "item": {
+          "binding": {
+            "content": "881442350d7a9f7c5f71fcf44c14a66f48db785ec4f54f9e4f5970396d039739",
+            "parents": {},
+            "version": 1
+          },
+          "files": [
+            {
+              "locator": "Brigid-1 · L5 起, 按后继稿限定的替换范围读取; Brigid-2 · L111 起, 按后继稿限定的替换范围读取; Brigid-3 · L209 起, 按后继稿限定的替换范围读取; Brigid-4 · L285 起, 按后继稿限定的替换范围读取; OverviewN-2 · L360 起, 按后继稿限定的替换范围读取; OverviewN-3 · L405 起, 按后继稿限定的替换范围读取",
+              "path": "results/revisions/Rigid.md",
+              "role": "proof",
+              "sha256": "303e99aa78e2762b01ba5ddf6e431f4e3546506bd0605f7d65996e676fa674c4"
+            },
+            {
+              "locator": "FixRigid-1 · 后继复核; FixRigid-2 · 后继复核; FixRigid-3 · 后继复核; FixRigid-4 · 后继复核; FixRigid-5 · 后继复核; FixRigid-6 · 后继复核",
+              "path": "reports/closure-20261215/records/FixRigid/report.json",
+              "role": "review",
+              "sha256": "2d6012f9548adc4aaaeb2f355062b2ea131378de19f11e832248eac7ac99577a"
+            },
+            {
+              "locator": "Brigid-1 · 原稿退修原因; Brigid-2 · 原稿退修原因; Brigid-3 · 原稿退修原因; Brigid-4 · 原稿退修原因",
+              "path": "reports/reaudit-20261215/Brigid.md",
+              "role": "review",
+              "sha256": "65c1fa325cfec276fa289b7452a3344851b1bdef8c5fc7cc419a2705a56773f8"
+            },
+            {
+              "locator": "Brigid-1 · 退修稿, 只取后继文本明确保留的段落",
+              "path": "docs/SL_gap_n1_symline_proof.tex",
+              "role": "source",
+              "sha256": "a63379cfd8ec3aa988c6ac728f36123b753129ec3927fd447a8c9e4f5ba6b314"
+            },
+            {
+              "locator": "Brigid-2 · 退修稿, 只取后继文本明确保留的段落",
+              "path": "docs/SL_gap_n1_symline_allR_proof.tex",
+              "role": "source",
+              "sha256": "84dc9b7fc7e66f32453cb68c6404058cab7768a74b81be973d7009d0e6edc2ae"
+            },
+            {
+              "locator": "Brigid-3 · 退修稿, 只取后继文本明确保留的段落",
+              "path": "docs/SL_gap_n1_well_rigidity_allR_proof.tex",
+              "role": "source",
+              "sha256": "82455d2d421a3ed691ed7b329b7d569a26895833141a1c827ed2f320e453ace4"
+            },
+            {
+              "locator": "Brigid-4 · 退修稿, 只取后继文本明确保留的段落",
+              "path": "docs/SL_gap_n1_well_rigidity_R32.tex",
+              "role": "source",
+              "sha256": "fc5aae949e3312151eb44ee358772d9f8a0867bd58b089ca8eb6fa156b7a4d85"
+            },
+            {
+              "locator": "OverviewN-2 · 原稿退修原因; OverviewN-3 · 原稿退修原因",
+              "path": "reports/reaudit-20261215/OverviewN.md",
+              "role": "review",
+              "sha256": "0153804cfed524a07777438e5fd591eae29fab86fc980bfd07e86db607921fea"
+            },
+            {
+              "locator": "OverviewN-2 · 退修稿, 只取后继文本明确保留的段落",
+              "path": "docs/SL_gap_n1_symline_summary.tex",
+              "role": "source",
+              "sha256": "3308ed0842d4b40753a913e28871dcf570a72e809c26fcccd4d56907826885db"
+            },
+            {
+              "locator": "OverviewN-3 · 退修稿, 只取后继文本明确保留的段落",
+              "path": "docs/SL_gap_n1_well_rigidity_allR_summary.tex",
+              "role": "source",
+              "sha256": "1a41e8dd982247f7cd3eb484a5dff52ecfdf319f4a78208a26fa10e8abed1606"
+            }
+          ],
+          "id": "B4-rigid",
+          "kind": "lemma",
+          "needs": [],
+          "text": "对每个 $R>1$, 在单位区间的两端 Dirichlet 首隙最小化问题中, 具有两个内部开关并满足极小化符号条件的单阱界面好根 $(a,b)$ 必满足 $a+b=1$.",
+          "title": "首隙极小化的单阱好根必关于中点对称"
+        }
+      }
+    },
+    "claim-B4-stationary": {
+      "revision": 2,
+      "value": {
+        "corrections": [],
+        "files": {
+          "docs/SL_gap_extremals.tex": "8e7a85ddb99cdc7cc395e0e855eebff9b8edec59e7e61c089cbabb7b97f5f070",
+          "results/revisions/First.md": "329419ad061909d1b0649fda61748148aa625b581aaf8760f96c99607863586d"
+        },
+        "item": {
+          "binding": {
+            "content": "9bc5db20cc458e31fa0c47bf0214ade3300889ee4bba4b91a36e68f9e1df81b3",
+            "parents": {},
+            "version": 1
+          },
+          "files": [
+            {
+              "locator": "Bn1-4 · L236 起, 按后继稿限定的替换范围读取",
+              "path": "results/revisions/First.md",
+              "role": "proof",
+              "sha256": "329419ad061909d1b0649fda61748148aa625b581aaf8760f96c99607863586d"
+            },
+            {
+              "locator": "FixFirst2-3 · 后继复核",
+              "path": "reports/closure-20261215/records/FixFirst2/report.json",
+              "role": "review",
+              "sha256": "87ed5265315f7d9a4ba6c7a08b43be1d3dfc0e5a2cfdc011d7bf13290e4df736"
+            },
+            {
+              "locator": "Bn1-4 · 原稿退修原因",
+              "path": "reports/reaudit-20261215/Bn1.md",
+              "role": "review",
+              "sha256": "63912b5d5da119465986aa18628064d7cef84ec423b63c1d09d13927cf099e51"
+            },
+            {
+              "locator": "Bn1-4 · 退修稿, 只取后继文本明确保留的段落",
+              "path": "docs/SL_gap_extremals.tex",
+              "role": "source",
+              "sha256": "8e7a85ddb99cdc7cc395e0e855eebff9b8edec59e7e61c089cbabb7b97f5f070"
+            }
+          ],
+          "id": "B4-stationary",
+          "kind": "method",
+          "needs": [],
+          "text": "设 $1\\le\\rho\\le R$ 为第 $n$ 个谱隙的局部极大元, $u_j$ 满足 $\\int\\rho u_j^2=1$. 则每个可行密度 $\\sigma$ 都满足 $\\int_0^1(\\sigma-\\rho)(\\lambda_n u_n^2-\\lambda_{n+1}u_{n+1}^2)\\le0$. 极小元情形不等号反向. 这里 $\\lambda_j$ 是 $-u''=\\lambda\\rho u$ 在 $(0,1)$ 上的两端 Dirichlet 特征值, $1\\le\\rho\\le R$ 几乎处处, 按升序从 $1$ 编号, 第 $n$ 隙指 $\\lambda_{n+1}-\\lambda_n$.",
+          "title": "盒约束下的谱隙极值子满足单侧变分不等式"
+        }
+      }
+    },
+    "claim-B4-switch": {
+      "revision": 2,
+      "value": {
+        "corrections": [],
+        "files": {
+          "docs/SL_gap_nge2_exact_2n_switches_proof.tex": "80f9f4094a71a442ac6f04cfdb7889c2b740eb4a0d24149958cfa325ffd8b897",
+          "docs/SL_gap_nge2_finite_reduction_proof.tex": "ec20fb4a288308d321f75c72184f17a997257afb412e6ba1fd0ab99c4d3b9f4b",
+          "results/revisions/Multi.md": "478229fa47935c9ef25dfa026b66f6994d4522faac4b112192c7d1f575e61eb1"
+        },
+        "item": {
+          "binding": {
+            "content": "8dd11339bdfce09302ce400380cbc2d86d134cd366173e220b0d48aa7f08ba70",
+            "parents": {},
+            "version": 1
+          },
+          "files": [
+            {
+              "locator": "Bmany-1 · 仅限首次复审范围",
+              "path": "docs/SL_gap_nge2_exact_2n_switches_proof.tex",
+              "role": "proof",
+              "sha256": "80f9f4094a71a442ac6f04cfdb7889c2b740eb4a0d24149958cfa325ffd8b897"
+            },
+            {
+              "locator": "Bmany-1 · 逐项结论; Bmany-2 · 原稿退修原因",
+              "path": "reports/reaudit-20261215/Bmany.md",
+              "role": "review",
+              "sha256": "2a0889a8d2dcaa1dca50bc9d8561f5b5352f185f5d596b63dd23788d250912de"
+            },
+            {
+              "locator": "Bmany-2 · L5 起, 按后继稿限定的替换范围读取",
+              "path": "results/revisions/Multi.md",
+              "role": "proof",
+              "sha256": "478229fa47935c9ef25dfa026b66f6994d4522faac4b112192c7d1f575e61eb1"
+            },
+            {
+              "locator": "FixMulti-1 · 后继复核",
+              "path": "reports/closure-20261215/records/FixMulti/report.json",
+              "role": "review",
+              "sha256": "c8d004805d0531f5ecb69c7ee782b4ba72e31ed545d1b4dc92bbc8c16037b36c"
+            },
+            {
+              "locator": "Bmany-2 · 退修稿, 只取后继文本明确保留的段落",
+              "path": "docs/SL_gap_nge2_finite_reduction_proof.tex",
+              "role": "source",
+              "sha256": "ec20fb4a288308d321f75c72184f17a997257afb412e6ba1fd0ab99c4d3b9f4b"
+            }
+          ],
+          "id": "B4-switch",
+          "kind": "lemma",
+          "needs": [],
+          "text": "在非平凡可测盒中, 固定 $n\\ge2$. 极值子恰有 $2n$ 个有效开关. 固定指标的有限维归约使用修订后的完备性与弱星连续性论证. 这里 $\\lambda_j$ 是 $-u''=\\lambda\\rho u$ 在 $(0,1)$ 上的两端 Dirichlet 特征值, $1\\le\\rho\\le R$ 几乎处处, 按升序从 $1$ 编号, 第 $n$ 隙指 $\\lambda_{n+1}-\\lambda_n$.",
+          "title": "第 n 个谱隙的极值密度恰有 2n 个有效开关"
+        }
+      }
+    },
+    "claim-B7": {
+      "revision": 2,
+      "value": {
+        "corrections": [],
+        "files": {
+          "docs/SL_gap_nge2_symmetry_local_proof.tex": "7ac96d66493039476f67be315d484cb221cde8364484dd80ae3cb7b2fafdb182",
+          "results/revisions/Multi.md": "478229fa47935c9ef25dfa026b66f6994d4522faac4b112192c7d1f575e61eb1",
+          "tools/finite-interface-second-derivative.md": "5180c6a155f5d429be8eb28b81962d6944d7614e76af995b8c99324edd875e1b"
+        },
+        "item": {
+          "binding": {
+            "content": "aa9bf0ccebeaf2702f823729e3b3f341f2d9f59a35199c0d7f0dd7e51de42c0f",
+            "parents": {},
+            "version": 1
+          },
+          "files": [
+            {
+              "locator": "Blocal-1 · L395 起, 按后继稿限定的替换范围读取",
+              "path": "results/revisions/Multi.md",
+              "role": "proof",
+              "sha256": "478229fa47935c9ef25dfa026b66f6994d4522faac4b112192c7d1f575e61eb1"
+            },
+            {
+              "locator": "FixMulti-3 · 后继复核",
+              "path": "reports/closure-20261215/records/FixMulti/report.json",
+              "role": "review",
+              "sha256": "c8d004805d0531f5ecb69c7ee782b4ba72e31ed545d1b4dc92bbc8c16037b36c"
+            },
+            {
+              "locator": "Blocal-1 · 原稿退修原因",
+              "path": "reports/reaudit-20261215/Blocal.md",
+              "role": "review",
+              "sha256": "ab43613a85df2d5281aef0e3667ed82a94f404570f5a14843afa1603c5bc8151"
+            },
+            {
+              "locator": "Blocal-1 · 退修稿, 只取后继文本明确保留的段落",
+              "path": "docs/SL_gap_nge2_symmetry_local_proof.tex",
+              "role": "source",
+              "sha256": "7ac96d66493039476f67be315d484cb221cde8364484dd80ae3cb7b2fafdb182"
+            },
+            {
+              "locator": "旧工具, 以修订条件为准",
+              "path": "tools/finite-interface-second-derivative.md",
+              "role": "note",
+              "sha256": "5180c6a155f5d429be8eb28b81962d6944d7614e76af995b8c99324edd875e1b"
+            }
+          ],
+          "id": "B7",
+          "kind": "method",
+          "needs": [],
+          "text": "在 $H_0^1(0,1)$ 上设 $b_x(h,g)=\\int\\rho_xhg$, 其中 $\\rho_x$ 为固定段值、互异内接口的分段常密度. 设 $s_i$ 为第 $i$ 个跳点右值减左值. 则 $x\\mapsto b_x$ 在有界双线性型范数下连续可微, $\\partial_i b_x(h,g)=-s_ih(x_i)g(x_i)$.",
+          "title": "移动密度跳点的质量型导数等于带符号点值积"
+        }
+      }
+    },
+    "claim-Gap12": {
+      "revision": 2,
+      "value": {
+        "corrections": [],
+        "files": {
+          "results/revisions/Gap12.md": "9ee1a4cee27ae839eb61316a6975bd97b129cee6cb6e49f4696fdec227e7f3f3"
+        },
+        "item": {
+          "binding": {
+            "content": "50a9bd831d6215c7cfdc6fb2e83e739f023e611fcb18afd4485c427b0f8d0afb",
+            "parents": {
+              "Lean.D12table": "909e9a95d8748a0b242967e20e6f15c95eb6b2e2a19aa525e5d3cf97b4c5d67a"
+            },
+            "version": 1
+          },
+          "files": [
+            {
+              "locator": "L9 · 六次区间计算与编号",
+              "path": "results/revisions/Gap12.md",
+              "role": "proof",
+              "sha256": "9ee1a4cee27ae839eb61316a6975bd97b129cee6cb6e49f4696fdec227e7f3f3"
+            },
+            {
+              "locator": "解析桥独立复算",
+              "path": "reports/closure-20261215/records/Gap12/report.json",
+              "role": "review",
+              "sha256": "f4d3e2ff3520ea53e30a226cd2a52c133f586856215cbe0661b9255624cd7f9e"
+            },
+            {
+              "locator": "BVE.Gap.certificate",
+              "path": "research/artifacts/Corrections-20261215/lean/Gap.lean",
+              "role": "lean",
+              "sha256": "c296b1bf53b891100670d9f3186cd0bbdf22b0292bc2ef189833093d1721baf1"
+            },
+            {
+              "locator": "D12table · LEAN_STRICT",
+              "path": "research/artifacts/Corrections-20261215/proved/LEAN.json",
+              "role": "build",
+              "sha256": "1ab70409f39c051ff500d52b0b3e11b36a63e83fa05afc07eecec8f09416bd05"
+            },
+            {
+              "locator": "类型盲读",
+              "path": "research/artifacts/Corrections-20261215/research/library/reviews/runs/6558c0fb803ef252aafab1450a727155d5eb81418ebc7941ecebb953cdd9f694-01a278c6-9e56-7240-99fd-4113dccdd69a/report.json",
+              "role": "readback",
+              "sha256": "1fcf66eb408166c0877e3adde6c5e931240af9288f4cbdff4a6552d2c24f36b2"
+            },
+            {
+              "locator": "最终比对",
+              "path": "research/artifacts/Corrections-20261215/research/library/reviews/runs/037cae92122a3033039f4a1c96aad2c4e5ecbcec42d33e44253824fb47e41aad-01a278c9-ce02-7072-9002-634ed2dac710/report.json",
+              "role": "review",
+              "sha256": "ed45df268f00b0993485db0645fa5670de690548cf84052f7610c1166fd2e366"
+            },
+            {
+              "locator": "合并导入与公理查询",
+              "path": "formal/Audit.lean",
+              "role": "lean",
+              "sha256": "adec2cdc852f56efc9d281d9526a86a0f35369e5b823f73e9ef7a672d059a637"
+            }
+          ],
+          "formal": {
+            "assumptions": {},
+            "coverage": "partial",
+            "declaration": "BVE.Gap.certificate",
+            "root": "D12table",
+            "scope": "仅六组整数区间和有理比较. 实传输的区间包含、射击根与谱编号仍靠解析证明."
+          },
+          "id": "Gap12",
+          "kind": "counterexample",
+          "links": [
+            {
+              "id": "B4-stationary",
+              "type": "related"
+            }
+          ],
+          "needs": [
+            "Lean.D12table"
+          ],
+          "next": "待解决的是精确最小值及实数桥的形式化.",
+          "purpose": "给出一条比旧表更优的弦，就能排除那个最小值。先用六组区间计算确定中点的变号，再数内部零点以辨认第十二和第十三个特征值。这个例子没有确定真正的最小值。",
+          "text": "在 $[0,1]$ 上存在只取 $1,4$ 两值且关于中点对称的分段常密度 $\\rho$, 使两端 Dirichlet 问题 $-u''=\\lambda\\rho u$ 的第十二谱隙 $\\lambda_{13}-\\lambda_{12}<0.255933600$. 因而旧表值 $0.25593826$ 不是最小值.",
+          "title": "一条两值密度的弦排除了旧表中的第十二谱隙最小值"
+        }
+      }
+    },
+    "claim-Lean.D12table": {
+      "revision": 2,
+      "value": {
+        "corrections": [],
+        "files": {
+          "formal/README.md": "ece8da1b9ce69133e62ff5216ec39ce60261cae07f446f563fc3b2da6e44d7fc",
+          "research/artifacts/Corrections-20261215/table.json": "38ed46d19a7bda2d8fe2fff8299bac32dc67f72df36e589468d12c5557cc1e1f",
+          "results/revisions/Gap12.md": "9ee1a4cee27ae839eb61316a6975bd97b129cee6cb6e49f4696fdec227e7f3f3"
+        },
+        "item": {
+          "binding": {
+            "content": "909e9a95d8748a0b242967e20e6f15c95eb6b2e2a19aa525e5d3cf97b4c5d67a",
+            "parents": {},
+            "version": 1
+          },
+          "files": [
+            {
+              "locator": "BVE.Gap.certificate",
+              "path": "research/artifacts/Corrections-20261215/lean/Gap.lean",
+              "role": "lean",
+              "sha256": "c296b1bf53b891100670d9f3186cd0bbdf22b0292bc2ef189833093d1721baf1"
+            },
+            {
+              "locator": "D12table · LEAN_STRICT",
+              "path": "research/artifacts/Corrections-20261215/proved/LEAN.json",
+              "role": "build",
+              "sha256": "1ab70409f39c051ff500d52b0b3e11b36a63e83fa05afc07eecec8f09416bd05"
+            },
+            {
+              "locator": "D12table · 冻结合同",
+              "path": "research/artifacts/Corrections-20261215/table.json",
+              "role": "note",
+              "sha256": "38ed46d19a7bda2d8fe2fff8299bac32dc67f72df36e589468d12c5557cc1e1f"
+            },
+            {
+              "locator": "类型盲读",
+              "path": "research/artifacts/Corrections-20261215/research/library/reviews/runs/6558c0fb803ef252aafab1450a727155d5eb81418ebc7941ecebb953cdd9f694-01a278c6-9e56-7240-99fd-4113dccdd69a/report.json",
+              "role": "readback",
+              "sha256": "1fcf66eb408166c0877e3adde6c5e931240af9288f4cbdff4a6552d2c24f36b2"
+            },
+            {
+              "locator": "最终比对",
+              "path": "research/artifacts/Corrections-20261215/research/library/reviews/runs/037cae92122a3033039f4a1c96aad2c4e5ecbcec42d33e44253824fb47e41aad-01a278c9-ce02-7072-9002-634ed2dac710/report.json",
+              "role": "review",
+              "sha256": "ed45df268f00b0993485db0645fa5670de690548cf84052f7610c1166fd2e366"
+            },
+            {
+              "locator": "核验范围、复现与依赖",
+              "path": "formal/README.md",
+              "role": "note",
+              "sha256": "ece8da1b9ce69133e62ff5216ec39ce60261cae07f446f563fc3b2da6e44d7fc"
+            },
+            {
+              "locator": "合并导入与公理查询",
+              "path": "formal/Audit.lean",
+              "role": "lean",
+              "sha256": "adec2cdc852f56efc9d281d9526a86a0f35369e5b823f73e9ef7a672d059a637"
+            },
+            {
+              "locator": "L24 · 仅六次封闭区间计算的整数表及有理比较, 不含实根编号",
+              "path": "results/revisions/Gap12.md",
+              "role": "proof",
+              "sha256": "9ee1a4cee27ae839eb61316a6975bd97b129cee6cb6e49f4696fdec227e7f3f3"
+            }
+          ],
+          "formal": {
+            "assumptions": {},
+            "coverage": "full",
+            "declaration": "BVE.Gap.certificate",
+            "root": "D12table",
+            "scope": "仅指六组整数外包及有理数比较."
+          },
+          "id": "Lean.D12table",
+          "kind": "lemma",
+          "needs": [],
+          "purpose": "要推翻旧表中的最小值 $0.25593826$，只需给出一条第十二谱隙更小的弦。这里选用的弦关于中点对称，密度 $\\rho$ 交替取 $4$ 和 $1$。\n\n令 $-u''=\\lambda\\rho u$，$u(0)=0,\\ u'(0)=1$，记 $v=u'$。第一列的两个端点除以 $10^9$ 才是谱参数 $\\lambda$ 的范围。每组三行依次算左端、右端和整个区间。“？”表示区间估计不能定号，不表示零。\n\n前一组的中点 $u$ 变号，后一组的中点 $v$ 变号。由十二个密度跳点上 $u$ 的符号和振荡定理，可辨认出这两段区间分别夹住第十二和第十三个特征值。用第二组的上端点 $(n+1)/10^9$ 减去第一组的下端点 $d/10^9$，得到\n$$\n\\lambda_{13}-\\lambda_{12}<\\frac{n+1-d}{10^9}=0.255933600.\n$$\n\n表中的“整数外包”是把实数计算结果夹在两个整数除以 $Q=10^{24}$ 所得的上下界之间。Lean 检查整数运算；误差控制和特征值编号见证明。",
+          "text": "令 $Q=10^{24}$, $d=802273868471$, $n=802529802070$. 在下表所列六个输入区间上, 用尺度 $Q$ 的整数区间递推得到表中全部指定符号. 另有 $3^{14}Q<20\\cdot28!$ 及 $n+1-d=255933600<255938260$.\n\n| 分子区间 | 12 个接口的 $u$ | 中点 $u$ | 中点 $v$ |\n| --- | --- | --- | --- |\n| $[d,d]$ | ++--++--++-- | − | + |\n| $[d+1,d+1]$ | ++--++--++-- | + | + |\n| $[d,d+1]$ | ++--++--++-- | ? | + |\n| $[n,n]$ | +--++--++--+ | + | + |\n| $[n+1,n+1]$ | +--++--++--+ | + | − |\n| $[n,n+1]$ | +--++--++--+ | + | ? |",
+          "title": "六次区间计算检验弦中点的函数值与导数变号"
+        }
+      }
+    },
+    "claim-Well": {
+      "revision": 2,
+      "value": {
+        "corrections": [],
+        "files": {
+          "research/artifacts/Well-20261215/root.json": "8119bbf27820b152c0d6599d1c1b048773f8136b38735845e8bb54df2fbceb00",
+          "research/artifacts/Well-20261215/stage/sources/confirmation.md": "a88de2048b09ef53243f5b81a421e2e26cddacc3d31f7cca3f8ea633bb32f8de",
+          "research/artifacts/Well-20261215/stage/sources/search.txt": "701467270c8a42ee3e36b7bc179c7d2463ffdbd3b0dfc4c88f69905a6296ceef",
+          "results/B2/single-well.md": "15d41957f04303ad8d610a43681cde08edcb73cc7a6a6207d132736a8d70dd4d"
+        },
+        "item": {
+          "binding": {
+            "content": "0619dbbc5fce424383911ab53035d7a7d89546a000eb409a27fa55df83bbecc3",
+            "parents": {},
+            "version": 1
+          },
+          "files": [
+            {
+              "locator": "L5 · 光滑密度与一阶变分",
+              "path": "results/B2/single-well.md",
+              "role": "proof",
+              "sha256": "15d41957f04303ad8d610a43681cde08edcb73cc7a6a6207d132736a8d70dd4d"
+            },
+            {
+              "locator": "Well-1",
+              "path": "reports/reaudit-20261215/Well.md",
+              "role": "review",
+              "sha256": "33953c985eb790f27ee80b3101bd425cac9c88aaf7b941e7c848a98efbc8ce34"
+            },
+            {
+              "locator": "BVE.Well.counterexample",
+              "path": "research/artifacts/Well-20261215/lean/Well.lean",
+              "role": "lean",
+              "sha256": "61d66dc6c97196b29da2ed4bd98eacb88fdb620b0b463bacbb96f6f0cb32f1bc"
+            },
+            {
+              "locator": "regular_first_variation",
+              "path": "research/artifacts/Well-20261215/citation.json",
+              "role": "axioms",
+              "sha256": "ffe447fc3177d372dcdc8386d5dc5deac7c37d4d58b59dbc2d83e825c2d3bb27"
+            },
+            {
+              "locator": "相对核验",
+              "path": "research/artifacts/Well-20261215/proved/LEAN.json",
+              "role": "build",
+              "sha256": "9a570cd56002920e532089f48e0d9d376b8e3949bec045a944479a437222c1d0"
+            },
+            {
+              "locator": "Well · 冻结合同",
+              "path": "research/artifacts/Well-20261215/root.json",
+              "role": "note",
+              "sha256": "8119bbf27820b152c0d6599d1c1b048773f8136b38735845e8bb54df2fbceb00"
+            },
+            {
+              "locator": "类型盲读",
+              "path": "research/artifacts/Well-20261215/research/library/reviews/runs/e107b48671a7f58241277a76adc879c2f3d5e003690e4c0b9ece5e2319b071c4-01a278c7-a4b5-73b0-b5bb-e9bdbdcdad68/report.json",
+              "role": "readback",
+              "sha256": "1873233a1a2d6eab0d2431a38d22cc91ee622c315629e654ea680e3d1dfe0f54"
+            },
+            {
+              "locator": "最终比对",
+              "path": "research/artifacts/Well-20261215/research/library/reviews/runs/ee8b3a783152d684a4049c22d95d0d54a89c5eb32b1f7a166c3f6175366f57e6-01a278d1-a8db-7300-9ecc-f6130186ad8a/report.json",
+              "role": "review",
+              "sha256": "4e01994edfdbe6caaa1309af933f1e8b0e92a3f07b2d63d31ba07fc2aee048f3"
+            },
+            {
+              "locator": "外引对照",
+              "path": "research/artifacts/Well-20261215/stage/sources/confirmation.md",
+              "role": "source",
+              "sha256": "a88de2048b09ef53243f5b81a421e2e26cddacc3d31f7cca3f8ea633bb32f8de"
+            },
+            {
+              "locator": "库检索",
+              "path": "research/artifacts/Well-20261215/stage/sources/search.txt",
+              "role": "source",
+              "sha256": "701467270c8a42ee3e36b7bc179c7d2463ffdbd3b0dfc4c88f69905a6296ceef"
+            },
+            {
+              "locator": "历史退回 1, 非最终审查",
+              "path": "research/artifacts/Well-20261215/research/library/reviews/runs/c0e2e4d7d23fec2cad97951de302695d27c0907d0a25b624a1772634bfe04299-01a278ca-3fe8-7fa3-9226-3152b3758ede/report.json",
+              "role": "review",
+              "sha256": "52d947de13ec10d774a753d237c05c01724d9b096983594587eb31abfe1781e2"
+            }
+          ],
+          "formal": {
+            "assumptions": {
+              "BVE.Well.regular_first_variation": "常密度谱与正则问题的一阶特征值变分公式."
+            },
+            "coverage": "full",
+            "declaration": "BVE.Well.counterexample",
+            "root": "Well",
+            "scope": "小正扰动给出对称单阱和第二对比值反例."
+          },
+          "id": "Well",
+          "kind": "counterexample",
+          "links": [
+            {
+              "id": "B1",
+              "type": "related"
+            }
+          ],
+          "needs": [],
+          "text": "令 $\\rho_s(x)=1+s(\\cos(2\\pi x)-\\frac18\\cos(4\\pi x))$. 对充分小的 $s>0$, 这是 $(0,1)$ 上关于中点对称的光滑严格单阱, $1/2<\\rho_s<3/2$. 对两端 Dirichlet 问题 $-u''=\\lambda\\rho_su$, 从 $1$ 编号的特征值满足 $\\lambda_3/\\lambda_2>9/4$.",
+          "title": "光滑对称单阱也能使 λ₃/λ₂ 大于 9/4"
+        }
+      }
+    },
+    "ref-mahar": {
+      "revision": 2,
+      "value": {
+        "corrections": [],
+        "files": {
+          "papers/mw1976.pdf": "360843524a6156bcdac94ffbcb398f66936a8ed2cd66448afd089b05996e37a1"
+        },
+        "item": {
+          "claims": [
+            "B1",
+            "B1-cell"
+          ],
+          "impact": "原文在有跳点数限制的分段连续类中研究首对比值的极值形状. 对完整可测类的推广与固定指标的最优性是不同的问题.",
+          "locator": "pp. 517–519, §1, Theorems 1–2",
+          "path": "papers/mw1976.pdf",
+          "status": "read",
+          "title": "T. J. Mahar, B. E. Willner. An Extremal Eigenvalue Problem",
+          "url": "https://doi.org/10.1002/cpa.3160290505",
+          "version": "Communications on Pure and Applied Mathematics 29 (1976), 517–529"
+        }
+      }
+    },
+    "ref-muntz": {
+      "revision": 1,
+      "value": {
+        "corrections": [],
+        "files": {},
+        "item": {
+          "claims": [
+            "A11-open"
+          ],
+          "impact": "Mellin 变换将纯幂与半平面的再生核联系起来. 原族的两项差及幂域范数需要另行处理.",
+          "locator": "预印本 pp. 3–4, Theorems 2.1, 2.3",
+          "status": "read",
+          "title": "E. Fricain, P. Lefèvre. L²-Müntz Spaces as Model Spaces",
+          "url": "https://arxiv.org/pdf/1706.03347v2#page=3",
+          "version": "arXiv:1706.03347v2 (2017) · Complex Analysis and Operator Theory 13 (2019), 127–139"
+        }
+      }
+    },
+    "ref-scale": {
+      "revision": 2,
+      "value": {
+        "corrections": [],
+        "files": {
+          "papers/ld_review.pdf": "454516433db2d5bcab7cc331ded464d322367c6204d1938f2671473bc38cbe40"
+        },
+        "item": {
+          "claims": [
+            "A1",
+            "A7"
+          ],
+          "impact": "采用正自伴算子的分数幂域作为左定空间. 本文的端点条件及 $7/2$ 阈值须由具体算子另证.",
+          "locator": "pp. 3–4, Theorem 1.1",
+          "path": "papers/ld_review.pdf",
+          "status": "read",
+          "title": "C. Fischbacher, F. Gesztesy, P. Hagelstein, L. L. Littlejohn. Abstract Left-Definite Theory: A Model Operator Approach, Examples, Fractional Sobolev Spaces, and Interpolation Theory",
+          "url": "https://arxiv.org/pdf/2408.01514v1#page=3",
+          "version": "arXiv:2408.01514v1 (2024)"
+        }
+      }
+    },
+    "ref-well": {
+      "revision": 2,
+      "value": {
+        "corrections": [],
+        "files": {
+          "papers/hedhly_2111.01728.pdf": "28e9e813c68abb323f195a3d364afcbf8745a3e3bc8b330525538dee0fbc6b69"
+        },
+        "item": {
+          "claims": [
+            "Well"
+          ],
+          "impact": "反例的对照原文. 取 $n=3,m=2$ 时该式声称上界为 $9/4$, 与本文的光滑对称单阱相矛盾. 不以该式为证明前提.",
+          "locator": "p. 2, 单阱定义; p. 4, Theorem 1, (2.4)",
+          "path": "papers/hedhly_2111.01728.pdf",
+          "status": "read",
+          "title": "J. Hedhly. Eigenvalue Ratios for Vibrating String Equations with Single-Well Densities",
+          "url": "https://arxiv.org/pdf/2111.01728v1#page=4",
+          "version": "arXiv:2111.01728v1 (2021)"
+        }
+      }
+    },
+    "ref-weyl": {
+      "revision": 2,
+      "value": {
+        "corrections": [],
+        "files": {
+          "research/artifacts/B2-20261215/stage/sources/confirmation.md": "b6c9fdbd00a053b5061533332cbf255ba61fb797520255b37ee6611f7174faf8"
+        },
+        "item": {
+          "claims": [
+            "B2",
+            "Gap12"
+          ],
+          "depends": [
+            "B2"
+          ],
+          "impact": "取 $p=1,q=0,w=\\rho$ 得固定弦的谱渐近. 第 15 页另述第 $n$ 个模态的内零点数. 第十二隙证明另据 Zettl 的振荡定理编号; 此处只对照约定.",
+          "locator": "p. 4, Remark 2.7; pp. 14–16, (21)–(22), Theorem 4.3(ii)",
+          "path": "research/artifacts/B2-20261215/stage/sources/confirmation.md",
+          "status": "used",
+          "title": "P. Tilli, D. Zucco. Optimal Partitioning of an Interval and Applications to Sturm–Liouville Eigenvalues",
+          "url": "https://arxiv.org/pdf/1905.02432v1#page=16",
+          "version": "arXiv:1905.02432v1 (2019)"
+        }
+      }
+    },
+    "sym-box": {
+      "revision": 1,
+      "value": {
+        "corrections": [],
+        "files": {},
+        "item": {
+          "meaning": "$L=1$, 可测密度几乎处处满足 $1\\le\\rho\\le R$, 按几乎处处相等识别. 一般界 $[a,b]$ 归一化后 $R=b/a$; 密度除以 $a$ 后, 比值不变, 谱隙乘以 $a$.",
+          "name": "$\\mathcal K_R$"
+        }
+      }
+    },
+    "sym-candidate": {
+      "revision": 1,
+      "value": {
+        "corrections": [],
+        "files": {},
+        "item": {
+          "meaning": "$\\nu(R)$ 是首对比值最大值. $c_n(R)$ 是规定的 $2n+1$ 块等光学长度交替弦的比值. $\\kappa=\\sqrt R$ 是反差的平方根, 不表示幂域阶数.",
+          "name": "$\\nu(R),\\ c_n(R)$"
+        }
+      }
+    },
+    "sym-closure": {
+      "revision": 1,
+      "value": {
+        "corrections": [],
+        "files": {},
+        "item": {
+          "meaning": "$N$ 为保留指标集. $V_N$ 是保留列在 $\\mathcal H_c^s$ 中的闭复线性包. $S_\\delta$ 记录 $m\\ge2$ 中满足 $2m+\\delta\\in N$ 者. $\\delta=0$ 为偶支, $\\delta=1$ 为奇支.",
+          "name": "$V_N,\\ S_\\delta$"
+        }
+      }
+    },
+    "sym-family": {
+      "revision": 1,
+      "value": {
+        "corrections": [],
+        "files": {},
+        "item": {
+          "meaning": "$p_0=1,\\ p_1=x$. 对 $m\\ge2$, $p_{2m}=x^{2m}-\\tfrac m{m-1}x^{2m-2}$, $p_{2m+1}=xp_{2m}$. 原族没有第 $2,3$ 项.",
+          "name": "$p_j$"
+        }
+      }
+    },
+    "sym-modes": {
+      "revision": 1,
+      "value": {
+        "corrections": [],
+        "files": {},
+        "item": {
+          "meaning": "取实特征函数, $\\int_0^1\\rho u_j^2=1$, $u_j'(0)>0$. 射击时另用 $u'(0)=1$ 来固定初值, 不要求同时满足质量归一化.",
+          "name": "$u_j$"
+        }
+      }
+    },
+    "sym-operator": {
+      "revision": 1,
+      "value": {
+        "corrections": [],
+        "files": {},
+        "item": {
+          "meaning": "$c>0$. 在 $L^2(-1,1)$ 中作用为 $-f''+cf$. 定义域为满足 $f'(\\pm1)=(f(1)-f(-1))/2$ 的 $H^2$ 函数.",
+          "name": "$K_c$"
+        }
+      }
+    },
+    "sym-optical": {
+      "revision": 1,
+      "value": {
+        "corrections": [],
+        "files": {},
+        "item": {
+          "meaning": "$T=\\int_0^L\\sqrt{\\rho(x)}\\,dx$. 长 $h$ 的常密度块贡献 $h\\sqrt\\rho$, 在谱参数 $\\lambda$ 处的相位长为 $h\\sqrt{\\lambda\\rho}$.",
+          "name": "$T$"
+        }
+      }
+    },
+    "sym-pair": {
+      "revision": 1,
+      "value": {
+        "corrections": [],
+        "files": {},
+        "item": {
+          "meaning": "$r_n=\\lambda_{n+1}/\\lambda_n$, $D_n=\\lambda_{n+1}-\\lambda_n$. 本文 $n$ 为较小特征值的编号, 不是密度的分段数.",
+          "name": "$r_n,\\ D_n$"
+        }
+      }
+    },
+    "sym-residual": {
+      "revision": 1,
+      "value": {
+        "corrections": [],
+        "files": {},
+        "item": {
+          "meaning": "$x_1<\\cdots<x_{2n}$ 是内跳点, $x_0=0,\\ x_{2n+1}=1$. $F_i=f_n(x_i)/\\lambda_{n+1}$, 其中模态和谱都随跳点和反差而变. $F=0$ 表示满足驻点方程.",
+          "name": "$x_i,\\ F_i$"
+        }
+      }
+    },
+    "sym-space": {
+      "revision": 1,
+      "value": {
+        "corrections": [],
+        "files": {},
+        "item": {
+          "meaning": "$D(K_c^{s/2})$, $s\\ge0$. 范数 $\\|f\\|_{s,c}=\\|K_c^{s/2}f\\|_2$. 阶数 $s$ 对应算子幂次 $s/2$.",
+          "name": "$\\mathcal H_c^s$"
+        }
+      }
+    },
+    "sym-spectrum": {
+      "revision": 1,
+      "value": {
+        "corrections": [],
+        "files": {},
+        "item": {
+          "meaning": "区间 $(0,L)$ 上 $-u''=\\lambda\\rho u$ 的两端 Dirichlet 特征值, 从 $j=1$ 递增编号. 第 $j$ 个模态有 $j-1$ 个内零点. 特征值是角频率的平方.",
+          "name": "$\\lambda_j$"
+        }
+      }
+    },
+    "sym-switch": {
+      "revision": 1,
+      "value": {
+        "corrections": [],
+        "files": {},
+        "item": {
+          "meaning": "$f_n=\\lambda_nu_n^2-\\lambda_{n+1}u_{n+1}^2$. 在极大密度处, 正号选 $R$, 负号选 $1$; 极小密度则相反.",
+          "name": "$f_n$"
+        }
+      }
+    },
+    "sym-traces": {
+      "revision": 1,
+      "value": {
+        "corrections": [],
+        "files": {},
+        "item": {
+          "meaning": "中心迹是内点 $0$ 的导数值, $j=0$ 表示函数值. 在原族适用范围内, 仅当 $s>j+1/2$ 时计入. 不等于端点边界条件.",
+          "name": "$f^{(j)}(0)$"
+        }
+      }
+    },
+    "topic-aDomain": {
+      "revision": 2,
+      "value": {
+        "corrections": [],
+        "files": {
+          "docs/SL_fractional_left_definite.tex": "30261aaca9a4ebd2688bd24b61509250de6795da55d9b69a5840d197de00e186"
+        },
+        "item": {
+          "claims": [
+            "A-Parity",
+            "A1",
+            "A7"
+          ],
+          "path": "docs/SL_fractional_left_definite.tex",
+          "title": "从端点条件到原多项式族的临界阶"
+        }
+      }
+    },
+    "topic-bDeletion": {
+      "revision": 2,
+      "value": {
+        "corrections": [],
+        "files": {
+          "docs/SL_full_window_deletions_and_finite_constraints.md": "75c3664fcd6b0091fc1097eaa49fd1ad1577390859fbe7bcb4690494fe8fa99b"
+        },
+        "item": {
+          "claims": [
+            "A11",
+            "A11-open",
+            "A3-KREIN-FINITE"
+          ],
+          "obstacle": "把每个多项式拆成两个单项式会扩大线性包, 因而能证余维无穷, 却不能反推原闭包.",
+          "path": "docs/SL_full_window_deletions_and_finite_constraints.md",
+          "revisit": "在保持同一列的系数比例和幂域范数的条件下刻画零化泛函.",
+          "title": "无限删项的闭包与有限个连续约束"
+        }
+      }
+    },
+    "topic-cBasis": {
+      "revision": 2,
+      "value": {
+        "corrections": [],
+        "files": {
+          "docs/SL_integer_left_definite_riesz_systems.md": "786ae7ec05f2b6bc4b781b94315a34cc2e2683da8d04acbb5af0ab37dab4f568"
+        },
+        "item": {
+          "claims": [
+            "A10"
+          ],
+          "path": "docs/SL_integer_left_definite_riesz_systems.md",
+          "title": "端点插值与积分 Legendre 基"
+        }
+      }
+    },
+    "topic-eRatios": {
+      "revision": 2,
+      "value": {
+        "corrections": [],
+        "files": {
+          "results/revisions/Ratios.md": "08a30e5ffc02481471e967d22a5a75f9fe01a7fa1b0f1f7a265b4bf517d5c576"
+        },
+        "item": {
+          "claims": [
+            "B1",
+            "B1-cell",
+            "B3"
+          ],
+          "obstacle": "重复胞元实现的是 $\\lambda_{2n}/\\lambda_n$ 的极值. 对 $n>1$, 它不提供相邻比值的等号情形.",
+          "path": "results/revisions/Ratios.md",
+          "revisit": "直接比较相邻两个模态, 并证明对任意容许密度都成立的上界.",
+          "title": "首对极值、倍指标比较与相邻比值"
+        }
+      }
+    },
+    "topic-gInterfaces": {
+      "revision": 2,
+      "value": {
+        "corrections": [],
+        "files": {
+          "results/revisions/Multi.md": "478229fa47935c9ef25dfa026b66f6994d4522faac4b112192c7d1f575e61eb1"
+        },
+        "item": {
+          "claims": [
+            "B7",
+            "B4-G2",
+            "B4-ND"
+          ],
+          "obstacle": "块宽下界排除了跳点合并, 却不能排除内部精确解处的雅可比矩阵奇异.",
+          "path": "results/revisions/Multi.md",
+          "revisit": "在精确零点上控制雅可比矩阵的核, 或构造经过严格包围的奇异解.",
+          "title": "移动跳点的变分与局部分支"
+        }
+      }
+    },
+    "topic-hGap": {
+      "revision": 2,
+      "value": {
+        "corrections": [],
+        "files": {
+          "results/revisions/Gap12.md": "9ee1a4cee27ae839eb61316a6975bd97b129cee6cb6e49f4696fdec227e7f3f3"
+        },
+        "item": {
+          "claims": [
+            "Gap12",
+            "Lean.D12table"
+          ],
+          "path": "results/revisions/Gap12.md",
+          "title": "由中点变号与结点计数夹住第十二谱隙"
+        }
+      }
+    }
+  },
+  "revision": 2,
+  "schema": "mathdesk/research-v1",
+  "sources": {
+    "mahar": {
+      "claims": [
+        "B1",
+        "B1-cell"
+      ],
+      "impact": "原文在有跳点数限制的分段连续类中研究首对比值的极值形状. 对完整可测类的推广与固定指标的最优性是不同的问题.",
+      "locator": "pp. 517–519, §1, Theorems 1–2",
+      "path": "papers/mw1976.pdf",
+      "status": "read",
+      "title": "T. J. Mahar, B. E. Willner. An Extremal Eigenvalue Problem",
+      "url": "https://doi.org/10.1002/cpa.3160290505",
+      "version": "Communications on Pure and Applied Mathematics 29 (1976), 517–529"
+    },
+    "muntz": {
+      "claims": [
+        "A11-open"
+      ],
+      "impact": "Mellin 变换将纯幂与半平面的再生核联系起来. 原族的两项差及幂域范数需要另行处理.",
+      "locator": "预印本 pp. 3–4, Theorems 2.1, 2.3",
+      "status": "read",
+      "title": "E. Fricain, P. Lefèvre. L²-Müntz Spaces as Model Spaces",
+      "url": "https://arxiv.org/pdf/1706.03347v2#page=3",
+      "version": "arXiv:1706.03347v2 (2017) · Complex Analysis and Operator Theory 13 (2019), 127–139"
+    },
+    "scale": {
+      "claims": [
+        "A1",
+        "A7"
+      ],
+      "impact": "采用正自伴算子的分数幂域作为左定空间. 本文的端点条件及 $7/2$ 阈值须由具体算子另证.",
+      "locator": "pp. 3–4, Theorem 1.1",
+      "path": "papers/ld_review.pdf",
+      "status": "read",
+      "title": "C. Fischbacher, F. Gesztesy, P. Hagelstein, L. L. Littlejohn. Abstract Left-Definite Theory: A Model Operator Approach, Examples, Fractional Sobolev Spaces, and Interpolation Theory",
+      "url": "https://arxiv.org/pdf/2408.01514v1#page=3",
+      "version": "arXiv:2408.01514v1 (2024)"
+    },
+    "well": {
+      "claims": [
+        "Well"
+      ],
+      "impact": "反例的对照原文. 取 $n=3,m=2$ 时该式声称上界为 $9/4$, 与本文的光滑对称单阱相矛盾. 不以该式为证明前提.",
+      "locator": "p. 2, 单阱定义; p. 4, Theorem 1, (2.4)",
+      "path": "papers/hedhly_2111.01728.pdf",
+      "status": "read",
+      "title": "J. Hedhly. Eigenvalue Ratios for Vibrating String Equations with Single-Well Densities",
+      "url": "https://arxiv.org/pdf/2111.01728v1#page=4",
+      "version": "arXiv:2111.01728v1 (2021)"
+    },
+    "weyl": {
+      "claims": [
+        "B2",
+        "Gap12"
+      ],
+      "depends": [
+        "B2"
+      ],
+      "impact": "取 $p=1,q=0,w=\\rho$ 得固定弦的谱渐近. 第 15 页另述第 $n$ 个模态的内零点数. 第十二隙证明另据 Zettl 的振荡定理编号; 此处只对照约定.",
+      "locator": "p. 4, Remark 2.7; pp. 14–16, (21)–(22), Theorem 4.3(ii)",
+      "path": "research/artifacts/B2-20261215/stage/sources/confirmation.md",
+      "status": "used",
+      "title": "P. Tilli, D. Zucco. Optimal Partitioning of an Interval and Applications to Sturm–Liouville Eigenvalues",
+      "url": "https://arxiv.org/pdf/1905.02432v1#page=16",
+      "version": "arXiv:1905.02432v1 (2019)"
+    }
+  },
+  "symbols": {
+    "box": {
+      "meaning": "$L=1$, 可测密度几乎处处满足 $1\\le\\rho\\le R$, 按几乎处处相等识别. 一般界 $[a,b]$ 归一化后 $R=b/a$; 密度除以 $a$ 后, 比值不变, 谱隙乘以 $a$.",
+      "name": "$\\mathcal K_R$"
+    },
+    "candidate": {
+      "meaning": "$\\nu(R)$ 是首对比值最大值. $c_n(R)$ 是规定的 $2n+1$ 块等光学长度交替弦的比值. $\\kappa=\\sqrt R$ 是反差的平方根, 不表示幂域阶数.",
+      "name": "$\\nu(R),\\ c_n(R)$"
+    },
+    "closure": {
+      "meaning": "$N$ 为保留指标集. $V_N$ 是保留列在 $\\mathcal H_c^s$ 中的闭复线性包. $S_\\delta$ 记录 $m\\ge2$ 中满足 $2m+\\delta\\in N$ 者. $\\delta=0$ 为偶支, $\\delta=1$ 为奇支.",
+      "name": "$V_N,\\ S_\\delta$"
+    },
+    "family": {
+      "meaning": "$p_0=1,\\ p_1=x$. 对 $m\\ge2$, $p_{2m}=x^{2m}-\\tfrac m{m-1}x^{2m-2}$, $p_{2m+1}=xp_{2m}$. 原族没有第 $2,3$ 项.",
+      "name": "$p_j$"
+    },
+    "modes": {
+      "meaning": "取实特征函数, $\\int_0^1\\rho u_j^2=1$, $u_j'(0)>0$. 射击时另用 $u'(0)=1$ 来固定初值, 不要求同时满足质量归一化.",
+      "name": "$u_j$"
+    },
+    "operator": {
+      "meaning": "$c>0$. 在 $L^2(-1,1)$ 中作用为 $-f''+cf$. 定义域为满足 $f'(\\pm1)=(f(1)-f(-1))/2$ 的 $H^2$ 函数.",
+      "name": "$K_c$"
+    },
+    "optical": {
+      "meaning": "$T=\\int_0^L\\sqrt{\\rho(x)}\\,dx$. 长 $h$ 的常密度块贡献 $h\\sqrt\\rho$, 在谱参数 $\\lambda$ 处的相位长为 $h\\sqrt{\\lambda\\rho}$.",
+      "name": "$T$"
+    },
+    "pair": {
+      "meaning": "$r_n=\\lambda_{n+1}/\\lambda_n$, $D_n=\\lambda_{n+1}-\\lambda_n$. 本文 $n$ 为较小特征值的编号, 不是密度的分段数.",
+      "name": "$r_n,\\ D_n$"
+    },
+    "residual": {
+      "meaning": "$x_1<\\cdots<x_{2n}$ 是内跳点, $x_0=0,\\ x_{2n+1}=1$. $F_i=f_n(x_i)/\\lambda_{n+1}$, 其中模态和谱都随跳点和反差而变. $F=0$ 表示满足驻点方程.",
+      "name": "$x_i,\\ F_i$"
+    },
+    "space": {
+      "meaning": "$D(K_c^{s/2})$, $s\\ge0$. 范数 $\\|f\\|_{s,c}=\\|K_c^{s/2}f\\|_2$. 阶数 $s$ 对应算子幂次 $s/2$.",
+      "name": "$\\mathcal H_c^s$"
+    },
+    "spectrum": {
+      "meaning": "区间 $(0,L)$ 上 $-u''=\\lambda\\rho u$ 的两端 Dirichlet 特征值, 从 $j=1$ 递增编号. 第 $j$ 个模态有 $j-1$ 个内零点. 特征值是角频率的平方.",
+      "name": "$\\lambda_j$"
+    },
+    "switch": {
+      "meaning": "$f_n=\\lambda_nu_n^2-\\lambda_{n+1}u_{n+1}^2$. 在极大密度处, 正号选 $R$, 负号选 $1$; 极小密度则相反.",
+      "name": "$f_n$"
+    },
+    "traces": {
+      "meaning": "中心迹是内点 $0$ 的导数值, $j=0$ 表示函数值. 在原族适用范围内, 仅当 $s>j+1/2$ 时计入. 不等于端点边界条件.",
+      "name": "$f^{(j)}(0)$"
+    }
+  },
+  "synced": "2026-12-18T15:30:35.445888+00:00",
+  "topics": {
+    "aDomain": {
+      "claims": [
+        "A-Parity",
+        "A1",
+        "A7"
+      ],
+      "path": "docs/SL_fractional_left_definite.tex",
+      "title": "从端点条件到原多项式族的临界阶"
+    },
+    "bDeletion": {
+      "claims": [
+        "A11",
+        "A11-open",
+        "A3-KREIN-FINITE"
+      ],
+      "obstacle": "把每个多项式拆成两个单项式会扩大线性包, 因而能证余维无穷, 却不能反推原闭包.",
+      "path": "docs/SL_full_window_deletions_and_finite_constraints.md",
+      "revisit": "在保持同一列的系数比例和幂域范数的条件下刻画零化泛函.",
+      "title": "无限删项的闭包与有限个连续约束"
+    },
+    "cBasis": {
+      "claims": [
+        "A10"
+      ],
+      "path": "docs/SL_integer_left_definite_riesz_systems.md",
+      "title": "端点插值与积分 Legendre 基"
+    },
+    "dSteps": {
+      "claims": [
+        "B2",
+        "B2-Step"
+      ],
+      "obstacle": "两层弦的相位偏移使 $n(r_n-1)$ 在一条子列上趋于 $6\\arccos(1/\\sqrt3)/\\pi$, 而非常密度的 $2$.",
+      "path": "results/B2/steps.md",
+      "revisit": "增加能控制相邻相位差的正则性假设, 或按子列给出含跳点的修正项.",
+      "title": "跳点如何影响高频计数与相邻比值"
+    },
+    "eRatios": {
+      "claims": [
+        "B1",
+        "B1-cell",
+        "B3"
+      ],
+      "obstacle": "重复胞元实现的是 $\\lambda_{2n}/\\lambda_n$ 的极值. 对 $n>1$, 它不提供相邻比值的等号情形.",
+      "path": "results/revisions/Ratios.md",
+      "revisit": "直接比较相邻两个模态, 并证明对任意容许密度都成立的上界.",
+      "title": "首对极值、倍指标比较与相邻比值"
+    },
+    "fFirst": {
+      "claims": [
+        "B4",
+        "B4-stationary",
+        "B4-rigid"
+      ],
+      "path": "results/revisions/First.md",
+      "title": "第一谱隙的极大密度与极小密度"
+    },
+    "gInterfaces": {
+      "claims": [
+        "B7",
+        "B4-G2",
+        "B4-ND"
+      ],
+      "obstacle": "块宽下界排除了跳点合并, 却不能排除内部精确解处的雅可比矩阵奇异.",
+      "path": "results/revisions/Multi.md",
+      "revisit": "在精确零点上控制雅可比矩阵的核, 或构造经过严格包围的奇异解.",
+      "title": "移动跳点的变分与局部分支"
+    },
+    "hGap": {
+      "claims": [
+        "Gap12",
+        "Lean.D12table"
+      ],
+      "path": "results/revisions/Gap12.md",
+      "title": "由中点变号与结点计数夹住第十二谱隙"
+    },
+    "zTexts": {
+      "claims": [
+        "Index",
+        "Scope"
+      ],
+      "path": "docs/manuscript-guide.md",
+      "title": "按数学问题查阅 42 份原稿与修订稿"
+    }
+  }
+}

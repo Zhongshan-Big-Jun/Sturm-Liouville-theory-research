@@ -21,3 +21,4 @@ rigorous audit.
 
 - 2026-08-31: Scope initialized. The bounded literature preflight returned `PARTIALLY_OPEN`; no same-quantifier KP-DET theorem was located.
 - 2026-09-01: Sequences 14-17 accepted exact global sign coherence and the common-beta chamber after two independent `PASS` audits, proving KP-DET for every complete `0<c<=1/2` tuple. W14/W15 remain immutable `UNREVIEWED` candidates after an audit `NO_RETURN`. Sequence-20 checkpoint is `READY`; scoped validation has 0 hard problems.
+- 2026-09-02: Sequences 21-25 accepted P16-P21 after a W14/W15 retry audit, a Route 10 quadrature audit, one dependency repair, and a narrow re-audit. The complete branch is closed for `0<c<=2/3`; `(Q9)` remains OPEN for `c>2/3`. Sequence-26 reconciles a zero-return Q9 wave and is `READY` with 48 bound artifacts.

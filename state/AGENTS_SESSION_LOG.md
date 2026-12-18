@@ -4097,3 +4097,41 @@ gateway v13实际ensure ALREADY_READY/changes[]及snapshot exit0, runtime API ma
 - 根目录用 Lean 4.31.0 与锁定包的相同提交, 以 `lake --packages=<本机 deps.json> build` 构建四个目标 (2691 jobs), 同一包配置执行 `env lean formal/Audit.lean` 核验合并导入和公理闭包. 不代替空缓存测试. 安装版 lean-verify 2.3.0 实际核验 Well root2/citation2 与 Corrections repairs1/table1, 通过 lean_submission 的 readback, review 和 seal. Well 初次合同命名空间问题已改, 比对退回后用连续方向绝对值的最大值确定共同双侧邻域, 复审通过. 仅有 regular_growth 和 regular_first_variation 两条外引. 见[四根范围](../formal/README.md).
 - 旧 318 份 Lean 源与三份配置从备份读回, 对工作树与压缩包逐份配对. 旧 .lake/build 按路径、名称、哈希及用途排除可能受引用的工件. 1150 个可再生文件共 548850004 字节, 完整备份并逐文件核对后删除; [清单](../formal/cache-retirement.json). 旧包缓存与其余 507 个可能受绑定的文件留原处.
 - 本机 F:/tools/bve-rebuild-20261215/ 保存 before.zip, history.bundle, retired-build.zip, cache-retirement.json, audit, transcripts, root-build.log, root-axioms.log. 快照在 docs/history/rebuild-20261215/ 与 docs/history/release-20261215/. 不覆盖原路径恢复. 不发布本机原文摘录、转录和大体积运行快照, 不进行 Blueprint 接收. 本次授权先 origin 再 fork, 以远端 main 读回与本机 publication.json 为准.
+
+## 2026-12-16 MathDesk 原仓适配
+
+从问题目录、42 稿替换表和实际 Lean 回执建立本仓首份命题索引及交接. 旧审查和原稿只按实际覆盖范围读取.
+
+## 2026-12-16 MathDesk 命题交付与复核范围
+
+用户要求短标题配完整陈述、证明、上下文和复核范围. 两项重复核验作为别名. A8 三阶按 Awindow-2 定位, A5、B1 和 B4 的局部核验不等于整篇形式化.
+
+## 2026-12-17 MathDesk 材料分流与命题关联
+
+新增八项已有推导的陈述与证明定位. [材料分流报告](../reports/materials-20261217/README.md)区分论证前提、延伸阅读和历史. 先前的本机清点不是公开文件目录.
+
+## 2026-12-17 随研究关联材料
+
+材料随研究登记, 未解决时先关联问题. 只有实际使用的证明依赖才放入 needs, 不因阅读关系更新而重签原稿.
+
+## 2026-12-17 数学总览与写作
+
+[项目总览](overview.md)从目标和数学背景进入, 区分固定密度的渐近问题和固定指标下改变密度的极值问题.
+
+## 2026-12-17 第十二谱隙的计算用途
+
+用户要求解释六组整数区间计算的数学作用. 分开标注有理比较、实解包围以及振荡编号. 具体界和使用限制见[后继论证](../results/revisions/Gap12.md).
+
+## 2026-12-17 BVE 研究综述与长期维护
+
+整理九节[综述](../docs/survey-github.md), 增加记号、引文和[分稿导读](../docs/manuscript-guide.md). 复用既有审查范围, 只在相应输入发生实质变化时重查涉及的段落.
+
+## 2026-12-18 BVE 公开交付与仓库首页
+
+用户要求先梳理一万多项未跟踪文件, 按新规范发布应共享的成果, 对其余文件增加忽略规则, 重写首页, 本轮授权同步 GitHub. 不干预另一个正在运行的研究进程. 本轮只做 BVE 发布, 不重启任何数学任务. 起点为 origin 和 fork 上的 main 3854f680. 同步限本批公开内容, 先 origin 再 fork, 仅正常快进.
+
+按 git -c core.longpaths=true ls-files -o --exclude-standard -z 逐路径清点 13,806 项. 详见[发布范围](../reports/publication-20261218/README.md). 保留 56 个原路径及新增的公开导读和索引, 13,750 个私有、重复或可再生的文件就地忽略. 253 份旧 Lean 源码与既有归档按路径和字节比对相同. 旧实验与旧 Lean 配置、未公开会话原文及其私有路径不随本轮整批提交. 数学笔记保留在本机原位, 另编[去掉机器链接的阅读版](../docs/method-notes.md). 公共日志按先前公开基线续写.
+
+中英文首页以问题、两项代表性结果、直接证据与协作为入口. 保留 Desk 阅读版, GitHub 版将 58 处内部引用转换为证明、专题和附录入口. 9 条缓存路径以四份文献导读替换. 新增 B2 谱速率修订阅读入口, 保留首次退回及修订后的范围; 第 21 至 26 阶段 KP-DET 断点只补历史依据. 综述核对原节无待办后, 用已安装 workflow 2.17.0 同步 10 段的可移植绑定. 不改变命题 ID、前提或证明绑定.
+
+对暂存树用 git checkout-index 做独立检出, 并抽取完整的交付原件集合复查另一种换行设置. 安装版 MathDesk 实读 51 项和 1 条交接, 221 处版本引用匹配, 综述无待重读节, 447 份阅读条目均有对应文件. 按 44 个交付类条目的现有回执, 两项严格、两项依赖外引、四项部分、其余 36 项无整项核验. 另核对了修订清单与历史断点的原件绑定. 未运行旧仓内 Python、未更改 Blueprint、未重跑 Lean 或新增数学验收. 主仓和 fork 的发布结果以实际分支读回为准.
