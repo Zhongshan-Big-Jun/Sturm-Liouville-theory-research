@@ -1,5 +1,7 @@
 # lean-proof
 
+> **从哪里开始.** 本目录仅保留部分路径. 请在独立目录恢复归档、五个补充模块与配套 Lake 配置. [恢复旧工程](../formal/legacy-portable/README.md) · [10 月 12–19 日的声明与范围](../formal/legacy-portable/notes.md) · [现行核验](../formal/README.md)
+
 <!-- lean-joint-current:start -->
 ## 2026-10-09 真实模型与证明开发联合增量
 

@@ -268,3 +268,7 @@ Write questions, intuition and decisions outside the generated markers.
 - Proposed test: 先核对 V3 的常密度极限, 再针对一条合法内部线性接口路径检查 V4 的有限项和集中余项.
 
 <!-- research-understanding:v2:end -->
+
+## 端点、谱计数与算子域的后续笔记
+
+[10 月至 11 月的 23 节数学笔记](method-notes.md)接续这里的讨论. 其中区间上一阶的最小范数延拓不自动给出零阶的有界性; 最后几节另构造在两端点空间上都有界的反射延拓, 再把普通插值与边界修正分开. 历史声明的适用范围见[旧稿说明](../formal/legacy-portable/notes.md).

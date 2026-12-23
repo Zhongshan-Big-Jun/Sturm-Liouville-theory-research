@@ -1,5 +1,7 @@
 # Lean lemma index (auto-generated)
 
+> **原声明与文件名.** 加权弦的光滑参考和合并阶梯入口列在声明表中. 对照 Legendre 递推时还需补齐五个归档外的源文件. [恢复旧工程](../formal/legacy-portable/README.md) · [10 月 12–19 日的声明与范围](../formal/legacy-portable/notes.md) · [现行核验](../formal/README.md)
+
 <!-- lean-joint-current:start -->
 ## 2026-10-09 Current model declarations
 

@@ -19,7 +19,7 @@
 1. 先读根及适用子目录 AGENTS.md/AGENTS.override.md, [物理布局](blueprint-project.json), [仓库说明](docs/repository-guide.md) 和 [归档规则](docs/archive-policy.md). 检查实际分支, HEAD 与工作树, 保留既有未提交/未跟踪内容.
 2. 根据本次用户请求界定动作. 分析请求不授权编辑; 已完成阶段的派发/发布要求按当时范围读取. 本次明确指令优先于冲突的历史授权, 不自动重启旧任务或扩大提交范围.
 3. 引用数学结果时读取实际陈述及依赖; 目录/状态标签/最新日期不能替代证明. 本地修改完成后按请求做相称验证, 如实报告失败和未执行项.
-4. 每组连贯改动后在本文件留简短有日期的请求/决定/结果摘要, 详细具体对话与操作追加到 [state/AGENTS_SESSION_LOG.md](state/AGENTS_SESSION_LOG.md). 保持原历史前缀字节, 不为记录更新再递归记日志.
+4. 每组连贯改动后在本文件留简短有日期的请求/决定/结果摘要, 详细具体对话与操作追加到本机 state/AGENTS_SESSION_LOG.md. 保持原历史前缀字节, 公开时只续写[去私密信息的研究记录](state/updates-202612.md), 不为记录更新再递归记日志.
 5. [RESUME](state/RESUME.md) 顶部只呈现当前接续, [current.json](state/current.json) 维持兼容摘要; ID, run, 预算与接收状态必须有实际来源. 无派发的维护任务不伪造 Q-/R- 身份.
 
 ## 数学与证据纪律
@@ -104,3 +104,13 @@
 用户要求清点未跟踪材料, 只发布有依据的研究材料, 其余加入忽略规则, 重写 README 后同步 GitHub, 不干预 Step. [分流与发布范围](reports/publication-20261218/README.md)覆盖 13,806 项, 56 个原路径纳入公开清单. 两种换行设置下检查命题、前提、复核和综述, 未改变数学结论或增加 Lean 验收. [会话与续接](state/AGENTS_SESSION_LOG.md#2026-12-18-bve-公开交付与仓库首页).
 
 以后中英文 README 各用一屏介绍问题、代表结果、复核边界及参与方式. 综述正文在 docs/living-survey.md, 记号与引文在 state/research.json. 导出 [GitHub 阅读版](docs/survey-github.md)时把 Desk 内部命题与专题链接换成证明或问题入口, 记号与引文链接指向文末相应条目, 按原索引更新附录, 不分头改写两份正文. 用已安装 workflow 的 research 同步核对过的章节. 原件与旧审核不重绑. 对照本机和远端时区分提交与未发布工作树, 不整库暂存.
+
+## 2026-12-21 BVE 研究地图与反例对照
+
+用户希望工作流在日常研究时维护路线、条件和反例, 先在 BVE 看多问题项目的阅读效果. 本次保留历史绑定图, 从 [现用清单](state/claims.json) 导出五个可切换的问题: [固定指标比值](problems/routes/ratios.md), [高阶谱隙与驻点延拓](problems/routes/gaps.md), [收敛侧闭包](problems/routes/deletions.md), [闭子空间的逼近](problems/routes/constraints.md), [第十二谱隙](problems/routes/gap12.md). 原 51 个可见条目的陈述、直接前提和核验范围不变. 另有 32 个阅读条目, 其中 11 条为拟议路线. 只记录下一步想检验的归约, 不当作已证明的充分性定理.
+
+使用 math-research-workflow 2.28.1 或随包的 MathDesk 0.8.10. 只在有可保留的变化时维护原条目: 未证方案写在 open 的 proposed_route, 条件命题用 route. 写清目标 goal, 同时需要的 conditions, 一项 test 或实例 example. 反例只用 links 中的 refutes 指向被它否定的精确陈述. needs 仍只记直接证明前提. 交接时可用 record 附 map, 补录用 link. 实际命令如 `MathDesk.exe --cli brief --project . --claim Gap12`. 修改后只核对受影响的综述节. 单阱、跳跃首项和旧表下界三项为对照, 暂无针对新指向的严格独审. 旧证据不能为新关系背书. [接续和实测](state/updates-202612.md#2026-12-21-研究地图与反例对照).
+
+## 2026-12-23 历史记录与可移植工作稿
+
+用户要求把原有本地工作也同步到公开主仓和 fork, 旧记录与 Lean 稿先去除私密信息并整理为可移植版本. [旧题录](reports/legacy-20261223/README.md)按原日期整理选择、失败与后继, [旧稿恢复](formal/legacy-portable/README.md)补齐五份 Legendre 源及顶层模块的 Lake 入口. 从空项目输出编译六个入口所需的 53 个模块, 草稿仍有占位. 原归档、当前四项 Lean 核验和退役状态不变. 后续只从独立目录复现旧稿, 不将原始会话、机器路径、缓存或身份转录加入提交. [范围与核查](state/updates-202612.md#2026-12-23-历史记录与可移植工作稿).

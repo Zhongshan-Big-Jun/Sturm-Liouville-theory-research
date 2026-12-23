@@ -1,5 +1,7 @@
 # Formalization progress (scaffold register)
 
+> **从合取范围到实际构建.** 自然幂、图范数、闭图和正移位逆分别按原假设读取. 源码试编不是新一轮形式化接收. [恢复旧工程](../formal/legacy-portable/README.md) · [10 月 12–19 日的声明与范围](../formal/legacy-portable/notes.md) · [现行核验](../formal/README.md)
+
 <!-- lean-joint-current:start -->
 ## 2026-10-09 Formal and draft entries
 

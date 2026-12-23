@@ -1,6 +1,6 @@
 import SL.A6Root1RationalNoGo_Scaffold
 import SL.B3FixedN_Scaffold
-import SL.B3GeneralAlternatingChebyshev_Scaffold
+import SL.Drafts.B3GeneralAlternatingChebyshev_Scaffold
 import SL.DensBC_O1_Scaffold
 import SL.DensBCO1p3BandShift
 import SL.DensBCO1p3WeightedShift_Scaffold
@@ -14,5 +14,7 @@ import SL.O1pLD_L2_Scaffold
 /-!
 Historical research drafts with open proof obligations. This entry is outside
 the exact formal target list and is never evidence of completed formalization.
-The default SL library still builds the entire SL tree, including these drafts.
+The SL maintenance library builds all active legacy modules and the explicit
+B3 successor. The default target is SLVerified; this draft entry is checked
+separately by lake build SL SLDrafts SLVerified.
 -/

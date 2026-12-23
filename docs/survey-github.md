@@ -1,12 +1,16 @@
+<!-- math-research:survey-v1 -->
+
 # 左定空间中的多项式逼近与弦的相邻谱极值
 
-[项目首页](../README.md) · [问题地图](../problems/README.md) · [记号](#记号) · [参考文献](#参考文献)
+[项目首页](../README.md) · [问题地图](../problems/README.md) · [研究地图](../research_map.md) · [记号](#记号) · [参考文献](#参考文献)
 
 删去无穷多个多项式以后, 其余各项还能逼近哪些函数? 对一根两端固定的弦, 怎样分配有上下界的密度, 才能使相邻两个特征值的比值或间距达到最大?
 
 这两个问题都要从边界条件出发. 在逼近问题中, 端点条件决定哪些多项式可以使用. 在弦的问题中, 两个相邻模态的零点决定密度应当在哪里切换. 本文所说的谱隙是**特征值之差**, 即角频率平方之差.
 
 **主要结论.** 在原多项式族全体可用的阶数范围内, [任意删项后的余维](SL_full_window_deletions_and_finite_constraints.md)由两个级数与至多三个中心迹决定. 对弦而言, [第一谱隙的两个极值](../results/revisions/First.md)都只由一种密度取得. 更高阶的极值密度恰有[两倍于指标的跳点](SL_gap_nge2_exact_2n_switches_proof.tex), 但跳点个数还不能决定它们的位置.
+
+各稿采用的版本见[手稿导读](manuscript-guide.md), 已形式化的范围见[核验清单](../formal/README.md). 当前问题以[问题地图](../problems/README.md)为准, 历史研究图只供追溯.
 
 ## 1. 多项式可以用到几阶
 
@@ -89,13 +93,13 @@ $$
 
 例如在二阶空间中保留 $1,x$, 两支都取 $m=2j$ 时仍稠密, 都取 $m=2^j$ 时则余维无穷, 这里 $j\ge1$. [这两种删法](../literature/absorption-20260923/approximation/notes/04_infinite_deletions.md)的区别在于保留指标的倒数和, 而非删去项的个数.
 
-[尚待刻画的是收敛侧的闭包本身](../problems/README.md). [Fricain 与 Lefèvre](#source-muntz)把纯幂的 $L^2$ 闭包对应到 Hardy 空间中的模型空间. 上面的拆项扩大了原线性包, 丢掉了同一列中两个系数之间的比例, 因而不能直接从纯幂闭包读出原问题的答案.
+[尚待刻画的是收敛侧的闭包本身](../problems/README.md). [Fricain 与 Lefèvre](#source-muntz)把纯幂的 $L^2$ 闭包对应到 Hardy 空间中的模型空间. 上面的拆项扩大了原线性包, 丢掉了同一列中两个系数之间的比例, 因而不能直接从纯幂闭包读出原问题的答案. 一种思路是[保留配对系数, 直接描述零化泛函](../problems/routes/deletions.md); 也可从[有限次投影的误差](../problems/routes/deletions.md)研究闭包.
 
 ## 3. 筛选与投影有何不同
 
 设 $0\le s<7/2$, $V$ 是 $\mathcal H_c^s$ 中有限个连续线性泛函的核交. 只留下本来就属于 $V$ 的 $p_j$, 与先把每个 $p_j$ 正交投影到 $V$ 中, 是两种不同的逼近方法.
 
-**定理 3. [逐项筛选的充要条件](SL_full_window_deletions_and_finite_constraints.md).** 在 $0\le s<7/2$ 内, 留下的多项式在 $V$ 中稠密, 当且仅当 $V$ 是上一节所列连续中心迹中若干个的核交, 允许空交.
+**定理 3. [逐项筛选的充要条件](SL_full_window_deletions_and_finite_constraints.md).** 在 $0\le s<7/2$ 内, 留下的多项式在 $V$ 中稠密, 当且仅当 $V$ 是上一节所列连续中心迹中若干个的核交, 允许空交. 若放宽到一般闭子空间, 还要[分开比较筛选、重组和投影](../problems/routes/constraints.md).
 
 **证明.** 事实上, 若筛选成功, 所得闭包有有限余维, 两支倒数和就必定都发散. 删项定理随即给出必要性. 反之, 每个生效的中心迹恰好剔除对应的一列, [余有限删项](SL_full_window_deletions_and_finite_constraints.md)即给出充分性.
 
@@ -155,7 +159,7 @@ r_{3k}=\left(1+\frac{\alpha}{k\pi}\right)^2,\qquad
 3k(r_{3k}-1)\longrightarrow\frac{6\alpha}{\pi}\ne2.
 $$
 
-[这根两层弦](../results/B2/steps.md)说明, 即使只允许一个跳点, 也不能把常密度的首项 $2/n$ 作为 $r_n-1$ 的普遍渐近式.
+[这根两层弦](../results/B2/steps.md)说明, 即使只允许一个跳点, 也不能把常密度的首项 $2/n$ 作为 $r_n-1$ 的普遍渐近式. 失效的是[统一的首项系数](../problems/routes/ratios.md), 不是相邻比值趋于一的结论.
 
 ## 5. 相邻比值的最大值
 
@@ -183,7 +187,7 @@ c_n(R)\downarrow
 \qquad \varphi=\arccos\frac{\kappa-1}{\kappa+1}.
 $$
 
-这个极限大于 $1$, 与上一节并不冲突: 此处密度随 $n$ 改变. [平衡配置是否使比值最大](SL_fixed_n_supremum.tex)仍须在所有可测密度中比较.
+这个极限大于 $1$, 与上一节并不冲突: 此处密度随 $n$ 改变. [平衡配置是否使比值最大](SL_fixed_n_supremum.tex)仍须在所有可测密度中比较. 可以先[比较交替密度的块宽](../problems/routes/ratios.md), 也可以[直接估计末端相角的增量](../problems/routes/ratios.md). 前一种方法要先证明这种限制不会丢掉最大值.
 
 ## 6. 单阱不能控制所有相邻比值
 
@@ -206,7 +210,7 @@ $$
 =\int_0^1 h(x)\cos(2j\pi x)\,dx.
 $$
 
-取 $j=2,3$ 时结果分别是 $-1/16,0$. 因而 $\log r_2=\log(9/4)+\varepsilon/16+o(\varepsilon)$. 对充分小的正 $\varepsilon$ 有 $r_2>9/4$. 这个反例针对全指标断言, 不否定只比较前两个模态的命题.
+取 $j=2,3$ 时结果分别是 $-1/16,0$. 因而 $\log r_2=\log(9/4)+\varepsilon/16+o(\varepsilon)$. 对充分小的正 $\varepsilon$ 有 $r_2>9/4$. 这个反例针对全指标断言, 不否定只比较前两个模态的命题. [被检验的原断言](../problems/routes/ratios.md)与平衡交替配置的最优性是两个不同的问题.
 
 ## 7. 谱隙极值与密度跳点
 
@@ -249,7 +253,7 @@ $$
 \min_{0\le i\le 2n}(x_{i+1}-x_i)\ge\eta(n,R_*).
 $$
 
-这排除了分支在有限反差内因某一段长度趋零而终止的情形. 若要使用隐函数定理, 还须证明[关于跳点的雅可比矩阵可逆](../results/revisions/Multi.md). 一列残差很小的近似配置, 本身既不能保证存在精确解, 也不能排除分支相交.
+这排除了分支在有限反差内因某一段长度趋零而终止的情形. 若要使用隐函数定理, 还须证明[关于跳点的雅可比矩阵可逆](../results/revisions/Multi.md). 一列残差很小的近似配置, 本身既不能保证存在精确解, 也不能排除分支相交. 检验非退化性时, 可从[二阶变分](../problems/routes/gaps.md)或[反射分块](../problems/routes/gaps.md)入手. 后者还须处理不对称根.
 
 求导时尤其要区分两种扰动. 在固定空间 $H_0^1(0,1)$ 上, 记 $b_x(h,g)=\int_0^1\rho_xhg$. 若第 $i$ 个跳点的右值减左值为 $s_i$, 则移动这个跳点等于增减一小段积分, 故有[质量型导数](../results/revisions/Multi.md)
 
@@ -259,7 +263,7 @@ $$
 
 这是点值作用. [有界密度扰动的谱尾估计](SL_bounded_direction_spectral_tail.md)要求扰动方向属于 $L^\infty$, 不能直接用于此式. [界面变分](../results/revisions/Multi.md)还要区分残差的导数和谱隙的 Hessian.
 
-若只问大反差下的极限, 则对固定的 $n$ 已知[谱隙上确界](SL_gap_nge2_symmetry_local_proof.tex#L592)趋于 $(n+1)^2\pi^2$. 这一极限同样不能确定给定反差下跳点的位置.
+若只问大反差下的极限, 则对固定的 $n$ 已知[谱隙上确界](SL_gap_nge2_symmetry_local_proof.tex#L592)趋于 $(n+1)^2\pi^2$. 这一极限同样不能确定给定反差下跳点的位置. 要研究[高阶极值密度的唯一性](../problems/routes/gaps.md), 可以[跟踪全部精确驻点](../problems/routes/gaps.md), 或只比较极值, [先排除不对称配置](../problems/routes/gaps.md).
 
 ## 9. 如何排除一个表列最小值
 
@@ -269,7 +273,7 @@ $$
 D_{12}<0.255933600<0.25593826.
 $$
 
-因此旧表所列的 $0.25593826$ 不是最小值. 要否定一个最小值, 只需给出一条更好的弦, 无需求出全部驻点.
+因此旧表所列的 $0.25593826$ 不是最小值. 要否定一个最小值, 只需给出一条更好的弦, 无需求出全部驻点. [旧表主张](../problems/routes/gap12.md)的障碍在于[全体密度的下界](../problems/routes/gap12.md). 若要[确定真正的最小值](../problems/routes/gap12.md), 还须[比较所有可能的跳点配置](../problems/routes/gap12.md).
 
 **证明.** 取[跳点表](../results/revisions/Gap12.md)中的十二个有理数为左半弦的跳点, 从密度 $4$ 开始交替, 右半由镜像得到. 从 $(u(0),u'(0))=(0,1)$ 积分到中点. 若中点函数值为零, 作奇延拓; 若中点导数为零, 作偶延拓. 两种延拓都满足右端条件.
 
@@ -308,9 +312,9 @@ $f^{(j)}(0)$　中心迹是内点 $0$ 的导数值, $j=0$ 表示函数值. 在�
 
 $\lambda_j$　区间 $(0,L)$ 上 $-u''=\lambda\rho u$ 的两端 Dirichlet 特征值, 从 $j=1$ 递增编号. 第 $j$ 个模态有 $j-1$ 个内零点. 特征值是角频率的平方.
 
-<a name="notation-modes"></a>
+<a name="notation-pair"></a>
 
-$u_j$　取实特征函数, $\int_0^1\rho u_j^2=1$, $u_j'(0)>0$. 射击时另用 $u'(0)=1$ 来固定初值, 不要求同时满足质量归一化.
+$r_n,\ D_n$　$r_n=\lambda_{n+1}/\lambda_n$, $D_n=\lambda_{n+1}-\lambda_n$. 本文 $n$ 为较小特征值的编号, 不是密度的分段数.
 
 <a name="notation-optical"></a>
 
@@ -320,13 +324,13 @@ $T$　$T=\int_0^L\sqrt{\rho(x)}\,dx$. 长 $h$ 的常密度块贡献 $h\sqrt\rho$
 
 $\mathcal K_R$　$L=1$, 可测密度几乎处处满足 $1\le\rho\le R$, 按几乎处处相等识别. 一般界 $[a,b]$ 归一化后 $R=b/a$; 密度除以 $a$ 后, 比值不变, 谱隙乘以 $a$.
 
-<a name="notation-pair"></a>
-
-$r_n,\ D_n$　$r_n=\lambda_{n+1}/\lambda_n$, $D_n=\lambda_{n+1}-\lambda_n$. 本文 $n$ 为较小特征值的编号, 不是密度的分段数.
-
 <a name="notation-candidate"></a>
 
 $\nu(R),\ c_n(R)$　$\nu(R)$ 是首对比值最大值. $c_n(R)$ 是规定的 $2n+1$ 块等光学长度交替弦的比值. $\kappa=\sqrt R$ 是反差的平方根, 不表示幂域阶数.
+
+<a name="notation-modes"></a>
+
+$u_j$　取实特征函数, $\int_0^1\rho u_j^2=1$, $u_j'(0)>0$. 射击时另用 $u'(0)=1$ 来固定初值, 不要求同时满足质量归一化.
 
 <a name="notation-switch"></a>
 
@@ -367,7 +371,3 @@ Mellin 变换将纯幂与半平面的再生核联系起来. 原族的两项差�
 [P. Tilli, D. Zucco. Optimal Partitioning of an Interval and Applications to Sturm–Liouville Eigenvalues](https://arxiv.org/pdf/1905.02432v1#page=16). arXiv:1905.02432v1 (2019), p. 4, Remark 2.7; pp. 14–16, (21)–(22), Theorem 4.3(ii).
 
 取 $p=1,q=0,w=\rho$ 得固定弦的谱渐近. 第 15 页另述第 $n$ 个模态的内零点数. 第十二隙证明另据 Zettl 的振荡定理编号; 此处只对照约定.
-
----
-
-本页为 [MathDesk 综述](living-survey.md)与[附录数据](../state/research.json)的 GitHub 阅读版. 证明及其复核范围以[手稿导读](manuscript-guide.md)和[核验清单](../formal/README.md)为准.

@@ -1,5 +1,7 @@
 # lean-proof 形式化状态总表
 
+> **状态按原稿日期解读.** 单个合取根、独立候选与全工程的覆盖范围不同. 历史状态不替代当前四项核验. [恢复旧工程](../formal/legacy-portable/README.md) · [10 月 12–19 日的声明与范围](../formal/legacy-portable/notes.md) · [现行核验](../formal/README.md)
+
 <!-- lean-joint-current:start -->
 ## 2026-10-09 当前通过的有限形式化增量
 
@@ -191,7 +193,7 @@ MINOR_PARAPHRASE, 无关键错误; 独立第三方复核未执行, 见审计报�
   A_m-B_m>=c_0, 与形式化一致 (F-001 RESOLVED).
 - MomentRecurrence 在 Q 上形式化 (匹配 KcPolynomial 的精确有理系数); R 情形为同一
   代数的换基, 未单独形式化 (见 audit_report.md 独立性说明).
-- 之前会话 31 在 D:\lean4\Projects\MyProject 有独立的增长引理/平衡相位形式化;
+- 之前会话 31 在另一个历史工程中有独立的增长引理/平衡相位形式化;
   仓库内 lean-proof 为当前规范副本.
 
 ## 4. 路线图 (按优先级)

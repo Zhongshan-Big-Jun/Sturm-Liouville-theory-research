@@ -20,11 +20,14 @@
         "claim-A11": 2,
         "claim-A11-open": 2,
         "claim-A12": 2,
+        "claim-SparseDual": 3,
+        "claim-SparseGram": 3,
         "ref-muntz": 1,
         "sym-closure": 1,
         "sym-traces": 1
       },
-      "text": "以下设 $0\\le s<7/2$. 令 $N\\subset\\{0,1,4,5,\\ldots\\}$ 为保留的指标, [$V_N$](#sym-closure) 为相应多项式在 $\\mathcal H_c^s$ 中的闭复线性包. 把高次项分成两支:\n\n$$\nS_\\delta=\\{m\\ge2:2m+\\delta\\in N\\},\\qquad\nH_\\delta=\\sum_{m\\in S_\\delta}\\frac1m,\\qquad \\delta=0,1.\n$$\n\n**定理 2. [任意删项的闭包与余维](#claim-A11).** 若 $H_0=H_1=\\infty$, 则 $V_N$ 恰由下表中生效的条件刻画, 每一个条件贡献一维余维. 若至少一个级数收敛, 则 $V_N$ 的余维无穷.\n\n| 被删的项 | 生效的阶数 | 余下各项共同满足的条件 |\n| --- | --- | --- |\n| $p_0$ | $s>1/2$ | $f(0)=0$ |\n| $p_1$ | $s>3/2$ | $f'(0)=0$ |\n| $p_4$ | $s>5/2$ | $f''(0)=0$ |\n\n严格不等号不能换成等号. 例如删掉 $p_4$ 而保留其余各项. 因为 $p_4''(0)=-4$, 在三阶空间中丢失了一个独立的[中心迹](#sym-traces). 在 $s=5/2$ 时, 二阶导数的点值还不是连续泛函, 删去这一项仍稠密.\n\n**证明: 发散情形.** 设连续复线性泛函 $\\ell$ 在保留族上为零. 把偶支的指标改成复参数, 在 $\\Re z>0$ 定义\n\n$$\nP_z(x)=|x|^{z+6}-\\frac{z+6}{z+4}|x|^{z+4}.\n$$\n\n$P_z$ 和 $xP_z$ 满足相应边界条件. 在目标空间中它们关于 $z$ 全纯, 范数为 $O((1+|z|)^4)$. 因此 $\\ell(P_z)/(1+z)^4$ 是右半平面上的有界解析函数. 对保留的 $m\\ge4$, 它在 $z=2m-6$ 处为零. 若 $H_0=\\infty$, 这些零点违反非零有界解析函数的 Blaschke 条件, 故该函数恒为零. 奇支同理. 令 $z$ 趋于零补入 $m=3$, 遂知 $\\ell$ 消去所有次数至少为 $6$ 的列. 由对偶性, 只需应用[有限删项的闭包公式](#claim-A12).\n\n**证明: 收敛情形.** 把收敛支的每一列拆成两个单项式并去重, 所得指数集 $E$ 仍满足 $\\sum_{\\alpha\\in E}(\\alpha+1)^{-1}<\\infty$. 对有限子集 $J\\subset E$ 和 $q=1/2$, Gram 行列式给出\n\n$$\n\\operatorname{dist}_{L^2(0,1)}^2\n\\left(x^q,\\operatorname{span}\\{x^\\alpha:\\alpha\\in J\\}\\right)\n=\\frac1{2q+1}\\prod_{\\alpha\\in J}\n\\left(\\frac{q-\\alpha}{q+\\alpha+1}\\right)^2 .\n$$\n\n各因子均非零, 且它们与 $1$ 之差的绝对值之和有限. 故右侧有与 $J$ 无关的正下界, 额外添入有限个整数指数也不改变这一点. 若余维有限, 则由普通多项式的稠密性, 有限个单项式就能补满商空间, 矛盾. 将这些正交障碍按相应奇偶性延拓, 再限制到在 $L^2$ 中稠密的幂域, 仍得到无穷多个独立的连续泛函.\n\n例如在二阶空间中保留 $1,x$, 两支都取 $m=2j$ 时仍稠密, 都取 $m=2^j$ 时则余维无穷, 这里 $j\\ge1$. [这两种删法](#claim-A-SparseExamples)的区别在于保留指标的倒数和, 而非删去项的个数.\n\n[尚待刻画的是收敛侧的闭包本身](#claim-A11-open). [Fricain 与 Lefèvre](#ref-muntz)把纯幂的 $L^2$ 闭包对应到 Hardy 空间中的模型空间. 上面的拆项扩大了原线性包, 丢掉了同一列中两个系数之间的比例, 因而不能直接从纯幂闭包读出原问题的答案."
+      "map": "4075c1532557254256cb90e96ec17f66254f20ac0706a4ba07a33c3d37ce2b25",
+      "text": "以下设 $0\\le s<7/2$. 令 $N\\subset\\{0,1,4,5,\\ldots\\}$ 为保留的指标, [$V_N$](#sym-closure) 为相应多项式在 $\\mathcal H_c^s$ 中的闭复线性包. 把高次项分成两支:\n\n$$\nS_\\delta=\\{m\\ge2:2m+\\delta\\in N\\},\\qquad\nH_\\delta=\\sum_{m\\in S_\\delta}\\frac1m,\\qquad \\delta=0,1.\n$$\n\n**定理 2. [任意删项的闭包与余维](#claim-A11).** 若 $H_0=H_1=\\infty$, 则 $V_N$ 恰由下表中生效的条件刻画, 每一个条件贡献一维余维. 若至少一个级数收敛, 则 $V_N$ 的余维无穷.\n\n| 被删的项 | 生效的阶数 | 余下各项共同满足的条件 |\n| --- | --- | --- |\n| $p_0$ | $s>1/2$ | $f(0)=0$ |\n| $p_1$ | $s>3/2$ | $f'(0)=0$ |\n| $p_4$ | $s>5/2$ | $f''(0)=0$ |\n\n严格不等号不能换成等号. 例如删掉 $p_4$ 而保留其余各项. 因为 $p_4''(0)=-4$, 在三阶空间中丢失了一个独立的[中心迹](#sym-traces). 在 $s=5/2$ 时, 二阶导数的点值还不是连续泛函, 删去这一项仍稠密.\n\n**证明: 发散情形.** 设连续复线性泛函 $\\ell$ 在保留族上为零. 把偶支的指标改成复参数, 在 $\\Re z>0$ 定义\n\n$$\nP_z(x)=|x|^{z+6}-\\frac{z+6}{z+4}|x|^{z+4}.\n$$\n\n$P_z$ 和 $xP_z$ 满足相应边界条件. 在目标空间中它们关于 $z$ 全纯, 范数为 $O((1+|z|)^4)$. 因此 $\\ell(P_z)/(1+z)^4$ 是右半平面上的有界解析函数. 对保留的 $m\\ge4$, 它在 $z=2m-6$ 处为零. 若 $H_0=\\infty$, 这些零点违反非零有界解析函数的 Blaschke 条件, 故该函数恒为零. 奇支同理. 令 $z$ 趋于零补入 $m=3$, 遂知 $\\ell$ 消去所有次数至少为 $6$ 的列. 由对偶性, 只需应用[有限删项的闭包公式](#claim-A12).\n\n**证明: 收敛情形.** 把收敛支的每一列拆成两个单项式并去重, 所得指数集 $E$ 仍满足 $\\sum_{\\alpha\\in E}(\\alpha+1)^{-1}<\\infty$. 对有限子集 $J\\subset E$ 和 $q=1/2$, Gram 行列式给出\n\n$$\n\\operatorname{dist}_{L^2(0,1)}^2\n\\left(x^q,\\operatorname{span}\\{x^\\alpha:\\alpha\\in J\\}\\right)\n=\\frac1{2q+1}\\prod_{\\alpha\\in J}\n\\left(\\frac{q-\\alpha}{q+\\alpha+1}\\right)^2 .\n$$\n\n各因子均非零, 且它们与 $1$ 之差的绝对值之和有限. 故右侧有与 $J$ 无关的正下界, 额外添入有限个整数指数也不改变这一点. 若余维有限, 则由普通多项式的稠密性, 有限个单项式就能补满商空间, 矛盾. 将这些正交障碍按相应奇偶性延拓, 再限制到在 $L^2$ 中稠密的幂域, 仍得到无穷多个独立的连续泛函.\n\n例如在二阶空间中保留 $1,x$, 两支都取 $m=2j$ 时仍稠密, 都取 $m=2^j$ 时则余维无穷, 这里 $j\\ge1$. [这两种删法](#claim-A-SparseExamples)的区别在于保留指标的倒数和, 而非删去项的个数.\n\n[尚待刻画的是收敛侧的闭包本身](#claim-A11-open). [Fricain 与 Lefèvre](#ref-muntz)把纯幂的 $L^2$ 闭包对应到 Hardy 空间中的模型空间. 上面的拆项扩大了原线性包, 丢掉了同一列中两个系数之间的比例, 因而不能直接从纯幂闭包读出原问题的答案. 一种思路是[保留配对系数, 直接描述零化泛函](#claim-SparseDual); 也可从[有限次投影的误差](#claim-SparseGram)研究闭包."
     },
     "3. 筛选与投影有何不同": {
       "inputs": {
@@ -36,21 +39,25 @@
         "claim-A3": 2,
         "claim-A3-KREIN-FINITE": 2,
         "claim-A4": 2,
+        "claim-CompareSelectors": 3,
         "topic-bDeletion": 2,
         "topic-cBasis": 2
       },
-      "text": "设 $0\\le s<7/2$, $V$ 是 $\\mathcal H_c^s$ 中有限个连续线性泛函的核交. 只留下本来就属于 $V$ 的 $p_j$, 与先把每个 $p_j$ 正交投影到 $V$ 中, 是两种不同的逼近方法.\n\n**定理 3. [逐项筛选的充要条件](#claim-A3-KREIN-FINITE).** 在 $0\\le s<7/2$ 内, 留下的多项式在 $V$ 中稠密, 当且仅当 $V$ 是上一节所列连续中心迹中若干个的核交, 允许空交.\n\n**证明.** 事实上, 若筛选成功, 所得闭包有有限余维, 两支倒数和就必定都发散. 删项定理随即给出必要性. 反之, 每个生效的中心迹恰好剔除对应的一列, [余有限删项](#topic-bDeletion)即给出充分性.\n\n若允许投影, 对任意列族 $E$ 和闭子空间 $V$, 正交投影 $P_V$ 满足\n\n$$\n\\overline{\\operatorname{span}}(P_V E)=V\n\\quad\\Longleftrightarrow\\quad V\\cap E^\\perp=\\{0\\}.\n$$\n\n这是因为对 $v\\in V$ 有 $\\langle v,P_Ve\\rangle=\\langle v,e\\rangle$. [投影判据](#claim-A4)适用于任意闭子空间, 却没有回答[一般约束下如何从原族选列](#claim-A3).\n\n若还要求展开系数稳定, 可以换用[按次数分层的 Riesz 基](#claim-A10). 对任意整数 $r\\ge1$, 先用次数至多 $2r-1$ 的 Hermite 多项式匹配允许的端点数据. 余项及其前 $r-1$ 阶导数在两端全为零, 其 $r$ 阶导数对次数小于 $r$ 的多项式正交. 因此可从第 $r$ 次 Legendre 多项式起逐项积分 $r$ 次. 这一构造在所有整数阶都可用, 且对 $N\\ge2r-1$ 有\n\n$$\n\\dim(\\Pi_N\\cap\\mathcal H_c^r)=N+1-2\\lfloor r/2\\rfloor,\n$$\n\n其中 $\\Pi_N$ 是次数不超过 $N$ 的多项式空间. [这一替代基](#topic-cBasis)的稳定性来自端点数据和导数的范数等价, 不能由原族的稠密性推出."
+      "map": "9a1765782beccb9c871fbb710aa2df0c8cc7ace94129549a414e1433458fcc66",
+      "text": "设 $0\\le s<7/2$, $V$ 是 $\\mathcal H_c^s$ 中有限个连续线性泛函的核交. 只留下本来就属于 $V$ 的 $p_j$, 与先把每个 $p_j$ 正交投影到 $V$ 中, 是两种不同的逼近方法.\n\n**定理 3. [逐项筛选的充要条件](#claim-A3-KREIN-FINITE).** 在 $0\\le s<7/2$ 内, 留下的多项式在 $V$ 中稠密, 当且仅当 $V$ 是上一节所列连续中心迹中若干个的核交, 允许空交. 若放宽到一般闭子空间, 还要[分开比较筛选、重组和投影](#claim-CompareSelectors).\n\n**证明.** 事实上, 若筛选成功, 所得闭包有有限余维, 两支倒数和就必定都发散. 删项定理随即给出必要性. 反之, 每个生效的中心迹恰好剔除对应的一列, [余有限删项](#topic-bDeletion)即给出充分性.\n\n若允许投影, 对任意列族 $E$ 和闭子空间 $V$, 正交投影 $P_V$ 满足\n\n$$\n\\overline{\\operatorname{span}}(P_V E)=V\n\\quad\\Longleftrightarrow\\quad V\\cap E^\\perp=\\{0\\}.\n$$\n\n这是因为对 $v\\in V$ 有 $\\langle v,P_Ve\\rangle=\\langle v,e\\rangle$. [投影判据](#claim-A4)适用于任意闭子空间, 却没有回答[一般约束下如何从原族选列](#claim-A3).\n\n若还要求展开系数稳定, 可以换用[按次数分层的 Riesz 基](#claim-A10). 对任意整数 $r\\ge1$, 先用次数至多 $2r-1$ 的 Hermite 多项式匹配允许的端点数据. 余项及其前 $r-1$ 阶导数在两端全为零, 其 $r$ 阶导数对次数小于 $r$ 的多项式正交. 因此可从第 $r$ 次 Legendre 多项式起逐项积分 $r$ 次. 这一构造在所有整数阶都可用, 且对 $N\\ge2r-1$ 有\n\n$$\n\\dim(\\Pi_N\\cap\\mathcal H_c^r)=N+1-2\\lfloor r/2\\rfloor,\n$$\n\n其中 $\\Pi_N$ 是次数不超过 $N$ 的多项式空间. [这一替代基](#topic-cBasis)的稳定性来自端点数据和导数的范数等价, 不能由原族的稠密性推出."
     },
     "4. 一根弦的高频谱": {
       "inputs": {
         "claim-B2": 2,
-        "claim-B2-Step": 2,
+        "claim-B2-Step": 3,
+        "claim-StepLeading": 3,
         "ref-weyl": 2,
         "sym-optical": 1,
         "sym-pair": 1,
         "sym-spectrum": 1
       },
-      "text": "令 $0<a\\le\\rho(x)\\le b<\\infty$ 几乎处处成立, $\\rho$ 可测. 对两端固定的弦\n\n$$\n-u''=\\lambda\\rho u,\\qquad 0<x<L,\\qquad u(0)=u(L)=0,\n$$\n\n记从小到大排列的[特征值](#sym-spectrum)为 $0<\\lambda_1<\\lambda_2<\\cdots$. 记其[相邻比值与谱隙](#sym-pair):\n\n$$\nr_n=\\frac{\\lambda_{n+1}}{\\lambda_n},\\qquad\nD_n=\\lambda_{n+1}-\\lambda_n.\n$$\n\n**定理 4. [固定密度的极限](#claim-B2).** 对每一根这样的弦, $r_n\\to1$. 因而同时改变密度与指标时, 比值的下确界是 $1$, 且不取到.\n\n**证明.** 记[光学长度](#sym-optical) $T=\\int_0^L\\sqrt{\\rho(x)}\\,dx$. [Tilli 与 Zucco 的谱渐近公式](#ref-weyl)取主系数为 $1$, 势为 $0$, 给出 $n/\\sqrt{\\lambda_n}\\to T/\\pi$. 于是\n\n$$\nr_n=\\left(1+\\frac1n\\right)^2\n\\frac{\\lambda_{n+1}/(n+1)^2}{\\lambda_n/n^2}\\longrightarrow1.\n$$\n\n严格大于 $1$ 来自单重性. 若只求联合下确界, 常密度的比值 $(1+1/n)^2$ 已足够.\n\n**收敛速度会随跳点改变.** 对单位弦, 左半密度为 $1$, 右半为 $4$. 从 $u(0)=0,\\ u'(0)=1$ 出发, 令 $t=\\sqrt\\lambda/2$. 分别解两段常系数方程, 在中点接合 $u,u'$, 得到\n\n$$\nu(1)=\\frac{\\sin t\\,(3\\cos^2 t-1)}{\\sqrt\\lambda}.\n$$\n\n置 $\\alpha=\\arccos(1/\\sqrt3)$. 每个 $(k\\pi,(k+1)\\pi]$ 内依次有三个根 $k\\pi+\\alpha,(k+1)\\pi-\\alpha,(k+1)\\pi$. 因而对 $k\\ge1$,\n\n$$\nr_{3k}=\\left(1+\\frac{\\alpha}{k\\pi}\\right)^2,\\qquad\n3k(r_{3k}-1)\\longrightarrow\\frac{6\\alpha}{\\pi}\\ne2.\n$$\n\n[这根两层弦](#claim-B2-Step)说明, 即使只允许一个跳点, 也不能把常密度的首项 $2/n$ 作为 $r_n-1$ 的普遍渐近式."
+      "map": "4c08422d490c7a11a5fcb354e32169f7fc4185a54de6e972bf8e30079c07d459",
+      "text": "令 $0<a\\le\\rho(x)\\le b<\\infty$ 几乎处处成立, $\\rho$ 可测. 对两端固定的弦\n\n$$\n-u''=\\lambda\\rho u,\\qquad 0<x<L,\\qquad u(0)=u(L)=0,\n$$\n\n记从小到大排列的[特征值](#sym-spectrum)为 $0<\\lambda_1<\\lambda_2<\\cdots$. 记其[相邻比值与谱隙](#sym-pair):\n\n$$\nr_n=\\frac{\\lambda_{n+1}}{\\lambda_n},\\qquad\nD_n=\\lambda_{n+1}-\\lambda_n.\n$$\n\n**定理 4. [固定密度的极限](#claim-B2).** 对每一根这样的弦, $r_n\\to1$. 因而同时改变密度与指标时, 比值的下确界是 $1$, 且不取到.\n\n**证明.** 记[光学长度](#sym-optical) $T=\\int_0^L\\sqrt{\\rho(x)}\\,dx$. [Tilli 与 Zucco 的谱渐近公式](#ref-weyl)取主系数为 $1$, 势为 $0$, 给出 $n/\\sqrt{\\lambda_n}\\to T/\\pi$. 于是\n\n$$\nr_n=\\left(1+\\frac1n\\right)^2\n\\frac{\\lambda_{n+1}/(n+1)^2}{\\lambda_n/n^2}\\longrightarrow1.\n$$\n\n严格大于 $1$ 来自单重性. 若只求联合下确界, 常密度的比值 $(1+1/n)^2$ 已足够.\n\n**收敛速度会随跳点改变.** 对单位弦, 左半密度为 $1$, 右半为 $4$. 从 $u(0)=0,\\ u'(0)=1$ 出发, 令 $t=\\sqrt\\lambda/2$. 分别解两段常系数方程, 在中点接合 $u,u'$, 得到\n\n$$\nu(1)=\\frac{\\sin t\\,(3\\cos^2 t-1)}{\\sqrt\\lambda}.\n$$\n\n置 $\\alpha=\\arccos(1/\\sqrt3)$. 每个 $(k\\pi,(k+1)\\pi]$ 内依次有三个根 $k\\pi+\\alpha,(k+1)\\pi-\\alpha,(k+1)\\pi$. 因而对 $k\\ge1$,\n\n$$\nr_{3k}=\\left(1+\\frac{\\alpha}{k\\pi}\\right)^2,\\qquad\n3k(r_{3k}-1)\\longrightarrow\\frac{6\\alpha}{\\pi}\\ne2.\n$$\n\n[这根两层弦](#claim-B2-Step)说明, 即使只允许一个跳点, 也不能把常密度的首项 $2/n$ 作为 $r_n-1$ 的普遍渐近式. 失效的是[统一的首项系数](#claim-StepLeading), 不是相邻比值趋于一的结论."
     },
     "5. 相邻比值的最大值": {
       "inputs": {
@@ -59,19 +66,24 @@
         "claim-B1-cell": 2,
         "claim-B3": 2,
         "claim-B3-CANDIDATE-LIMIT": 2,
+        "claim-RatioBlocks": 3,
+        "claim-RatioPhase": 3,
         "ref-mahar": 2,
         "sym-box": 1,
         "sym-candidate": 1,
         "topic-eRatios": 2
       },
-      "text": "现固定 $L=1$, 令密度在[容许类](#sym-box) $\\mathcal K_R=\\{\\rho:1\\le\\rho\\le R\\text{ a.e.}\\}$ 中变化, $R>1$. 将密度乘以常数会使特征值按相反的比例变化, 所以 $r_n$ 只需考虑反差 $R$, 而 $D_n$ 还依赖密度的绝对尺度.\n\n**定理 5. [联合上确界](#claim-B1).** 设 $\\kappa=\\sqrt R$, $\\theta=\\arccos(\\kappa/(\\kappa+1))$. 则\n\n$$\n\\sup_{\\rho\\in\\mathcal K_R,\\ n\\ge1}r_n\n=\\max_{\\rho\\in\\mathcal K_R}r_1\n=\\left(\\frac{\\pi-\\theta}{\\theta}\\right)^2=:\\nu(R).\n$$\n\n首对极大密度从左到右取 $1,R,1$, 三段宽度之比为 $\\kappa:1:\\kappa$. [Mahar 与 Willner](#ref-mahar)考察了分段连续类中的首对极值. [可测密度的论证](#topic-eRatios)先用弱星紧性和固定编号特征值的连续性取得极值, 再由变分确定其形状.\n\n从首对到所有指标, 关键是倍指标比较 $\\lambda_{2n}/\\lambda_n\\le\\nu(R)$. 由 $n+1\\le2n$ 即得上界, 取 $n=1$ 就能达到. 反过来, 把首对最优的密度压缩成 $n$ 个相同的胞元, 只能使 $\\lambda_{2n}/\\lambda_n$ 达到这个值. 原来第 $k$ 个模态在每个胞元内有 $k-1$ 个零点, 加上 $n-1$ 个接缝, 总数为 $kn-1$. [重复胞元](#claim-B1-cell)对应的是第 $kn$ 个模态. 当 $n>1$ 时, 第 $2n$ 个模态不是第 $n+1$ 个模态.\n\n**固定指标时的候选.** 对 $n\\ge2$, 交替排列 $n+1$ 个轻块与 $n$ 个重块, 两端都是轻块. 令轻块宽 $\\kappa t_n$, 重块宽 $t_n=1/((n+1)\\kappa+n)$, 则每一块的光学长度相等. 比较这个配置与重复胞元可见, 后者合并了接缝两侧的轻块, 内部轻块的宽度是端部的两倍.\n\n记平衡配置的相邻比值为 [$c_n(R)$](#sym-candidate). 以 $y=\\sqrt{\\lambda}\\,\\kappa t_n$ 为共同相位, [首个相位区间](#claim-B-BandCount) $(0,\\pi)$ 恰含 $2n$ 个简单根. 借助嵌套的 Jacobi 矩阵, 可得[候选值严格递减](#claim-B3-CANDIDATE-LIMIT), 且\n\n$$\nc_n(R)\\downarrow\n\\left(\\frac{\\pi-\\varphi}{\\varphi}\\right)^2,\n\\qquad \\varphi=\\arccos\\frac{\\kappa-1}{\\kappa+1}.\n$$\n\n这个极限大于 $1$, 与上一节并不冲突: 此处密度随 $n$ 改变. [平衡配置是否使比值最大](#claim-B3)仍须在所有可测密度中比较."
+      "map": "931c6e0a9de71a912749f1a128c6fc1c98b5d9d6a5f0f56ed41f019a479bf94d",
+      "text": "现固定 $L=1$, 令密度在[容许类](#sym-box) $\\mathcal K_R=\\{\\rho:1\\le\\rho\\le R\\text{ a.e.}\\}$ 中变化, $R>1$. 将密度乘以常数会使特征值按相反的比例变化, 所以 $r_n$ 只需考虑反差 $R$, 而 $D_n$ 还依赖密度的绝对尺度.\n\n**定理 5. [联合上确界](#claim-B1).** 设 $\\kappa=\\sqrt R$, $\\theta=\\arccos(\\kappa/(\\kappa+1))$. 则\n\n$$\n\\sup_{\\rho\\in\\mathcal K_R,\\ n\\ge1}r_n\n=\\max_{\\rho\\in\\mathcal K_R}r_1\n=\\left(\\frac{\\pi-\\theta}{\\theta}\\right)^2=:\\nu(R).\n$$\n\n首对极大密度从左到右取 $1,R,1$, 三段宽度之比为 $\\kappa:1:\\kappa$. [Mahar 与 Willner](#ref-mahar)考察了分段连续类中的首对极值. [可测密度的论证](#topic-eRatios)先用弱星紧性和固定编号特征值的连续性取得极值, 再由变分确定其形状.\n\n从首对到所有指标, 关键是倍指标比较 $\\lambda_{2n}/\\lambda_n\\le\\nu(R)$. 由 $n+1\\le2n$ 即得上界, 取 $n=1$ 就能达到. 反过来, 把首对最优的密度压缩成 $n$ 个相同的胞元, 只能使 $\\lambda_{2n}/\\lambda_n$ 达到这个值. 原来第 $k$ 个模态在每个胞元内有 $k-1$ 个零点, 加上 $n-1$ 个接缝, 总数为 $kn-1$. [重复胞元](#claim-B1-cell)对应的是第 $kn$ 个模态. 当 $n>1$ 时, 第 $2n$ 个模态不是第 $n+1$ 个模态.\n\n**固定指标时的候选.** 对 $n\\ge2$, 交替排列 $n+1$ 个轻块与 $n$ 个重块, 两端都是轻块. 令轻块宽 $\\kappa t_n$, 重块宽 $t_n=1/((n+1)\\kappa+n)$, 则每一块的光学长度相等. 比较这个配置与重复胞元可见, 后者合并了接缝两侧的轻块, 内部轻块的宽度是端部的两倍.\n\n记平衡配置的相邻比值为 [$c_n(R)$](#sym-candidate). 以 $y=\\sqrt{\\lambda}\\,\\kappa t_n$ 为共同相位, [首个相位区间](#claim-B-BandCount) $(0,\\pi)$ 恰含 $2n$ 个简单根. 借助嵌套的 Jacobi 矩阵, 可得[候选值严格递减](#claim-B3-CANDIDATE-LIMIT), 且\n\n$$\nc_n(R)\\downarrow\n\\left(\\frac{\\pi-\\varphi}{\\varphi}\\right)^2,\n\\qquad \\varphi=\\arccos\\frac{\\kappa-1}{\\kappa+1}.\n$$\n\n这个极限大于 $1$, 与上一节并不冲突: 此处密度随 $n$ 改变. [平衡配置是否使比值最大](#claim-B3)仍须在所有可测密度中比较. 可以先[比较交替密度的块宽](#claim-RatioBlocks), 也可以[直接估计末端相角的增量](#claim-RatioPhase). 前一种方法要先证明这种限制不会丢掉最大值."
     },
     "6. 单阱不能控制所有相邻比值": {
       "inputs": {
-        "claim-Well": 2,
+        "claim-Well": 3,
+        "claim-WellCeiling": 3,
         "ref-well": 2
       },
-      "text": "[Hedhly 的单阱上界](#ref-well)若用于第三与第二特征值, 给出 $\\lambda_3/\\lambda_2\\le9/4$. [下述光滑对称单阱](#claim-Well)在任意小的正扰动下都违反这一断言.\n\n在单位区间上令\n\n$$\nh(x)=\\cos(2\\pi x)-\\tfrac18\\cos(4\\pi x),\n\\qquad \\rho_\\varepsilon(x)=1+\\varepsilon h(x).\n$$\n\n当 $0<\\varepsilon<4/9$ 时密度严格为正. 由于 $h'=-2\\pi\\sin(2\\pi x)(1-\\tfrac12\\cos(2\\pi x))$, 它在中点左侧严格递减, 右侧严格递增. 这里先在正密度类中计算; 若要放入给定的 $\\mathcal K_R$, 只需将足够小的扰动除以它的最小值, 比值不变.\n\n对简单特征值的方程求导, 与未扰动模态 $\\sin(j\\pi x)$ 相乘并分部积分. 由于 $h$ 的平均值为零,\n\n$$\n\\left.\\frac{d}{d\\varepsilon}\\log\\lambda_j\\right|_0\n=-2\\int_0^1 h(x)\\sin^2(j\\pi x)\\,dx\n=\\int_0^1 h(x)\\cos(2j\\pi x)\\,dx.\n$$\n\n取 $j=2,3$ 时结果分别是 $-1/16,0$. 因而 $\\log r_2=\\log(9/4)+\\varepsilon/16+o(\\varepsilon)$. 对充分小的正 $\\varepsilon$ 有 $r_2>9/4$. 这个反例针对全指标断言, 不否定只比较前两个模态的命题."
+      "map": "87b4a06108cba63ab98931921f61bcc23be7ea344e394c3c5c396553551d7dd6",
+      "text": "[Hedhly 的单阱上界](#ref-well)若用于第三与第二特征值, 给出 $\\lambda_3/\\lambda_2\\le9/4$. [下述光滑对称单阱](#claim-Well)在任意小的正扰动下都违反这一断言.\n\n在单位区间上令\n\n$$\nh(x)=\\cos(2\\pi x)-\\tfrac18\\cos(4\\pi x),\n\\qquad \\rho_\\varepsilon(x)=1+\\varepsilon h(x).\n$$\n\n当 $0<\\varepsilon<4/9$ 时密度严格为正. 由于 $h'=-2\\pi\\sin(2\\pi x)(1-\\tfrac12\\cos(2\\pi x))$, 它在中点左侧严格递减, 右侧严格递增. 这里先在正密度类中计算; 若要放入给定的 $\\mathcal K_R$, 只需将足够小的扰动除以它的最小值, 比值不变.\n\n对简单特征值的方程求导, 与未扰动模态 $\\sin(j\\pi x)$ 相乘并分部积分. 由于 $h$ 的平均值为零,\n\n$$\n\\left.\\frac{d}{d\\varepsilon}\\log\\lambda_j\\right|_0\n=-2\\int_0^1 h(x)\\sin^2(j\\pi x)\\,dx\n=\\int_0^1 h(x)\\cos(2j\\pi x)\\,dx.\n$$\n\n取 $j=2,3$ 时结果分别是 $-1/16,0$. 因而 $\\log r_2=\\log(9/4)+\\varepsilon/16+o(\\varepsilon)$. 对充分小的正 $\\varepsilon$ 有 $r_2>9/4$. 这个反例针对全指标断言, 不否定只比较前两个模态的命题. [被检验的原断言](#claim-WellCeiling)与平衡交替配置的最优性是两个不同的问题."
     },
     "7. 谱隙极值与密度跳点": {
       "inputs": {
@@ -89,22 +101,33 @@
         "claim-B11": 2,
         "claim-B4-G2": 2,
         "claim-B4-ND": 2,
+        "claim-B4-Opt": 3,
         "claim-B4-SUP-LIMIT": 2,
         "claim-B4-switch": 2,
         "claim-B7": 2,
+        "claim-GapCompare": 3,
+        "claim-GapContinue": 3,
+        "claim-GapEnergy": 3,
+        "claim-GapReflect": 3,
         "sym-residual": 1,
         "topic-gInterfaces": 2
       },
-      "text": "固定 $n\\ge2$, 写 $0=x_0<x_1<\\cdots<x_{2n}<x_{2n+1}=1$. 在相邻区间交替取 $1,R$, 允许从任一值开始. 设 [$F_i(R,x)$](#sym-residual) 为 $f_n(x_i)/\\lambda_{n+1}$. 极值密度必须满足 $F(R,x)=0$.\n\n**定理 7. [有限反差下的分离性](#claim-B4-G2).** 对任意有限的 $R_*>1$, 存在 $\\eta(n,R_*)>0$, 使得在 $1\\le R\\le R_*$ 上, 每一个精确内点解都满足\n\n$$\n\\min_{0\\le i\\le 2n}(x_{i+1}-x_i)\\ge\\eta(n,R_*).\n$$\n\n这排除了分支在有限反差内因某一段长度趋零而终止的情形. 若要使用隐函数定理, 还须证明[关于跳点的雅可比矩阵可逆](#claim-B4-ND). 一列残差很小的近似配置, 本身既不能保证存在精确解, 也不能排除分支相交.\n\n求导时尤其要区分两种扰动. 在固定空间 $H_0^1(0,1)$ 上, 记 $b_x(h,g)=\\int_0^1\\rho_xhg$. 若第 $i$ 个跳点的右值减左值为 $s_i$, 则移动这个跳点等于增减一小段积分, 故有[质量型导数](#claim-B7)\n\n$$\n\\partial_{x_i}b_x(h,g)=-s_i h(x_i)g(x_i).\n$$\n\n这是点值作用. [有界密度扰动的谱尾估计](#claim-B11)要求扰动方向属于 $L^\\infty$, 不能直接用于此式. [界面变分](#topic-gInterfaces)还要区分残差的导数和谱隙的 Hessian.\n\n若只问大反差下的极限, 则对固定的 $n$ 已知[谱隙上确界](#claim-B4-SUP-LIMIT)趋于 $(n+1)^2\\pi^2$. 这一极限同样不能确定给定反差下跳点的位置."
+      "map": "386adcab4f70de1d94292a70b7286d5b1d628972bd8816eff07647c11fa33d4d",
+      "text": "固定 $n\\ge2$, 写 $0=x_0<x_1<\\cdots<x_{2n}<x_{2n+1}=1$. 在相邻区间交替取 $1,R$, 允许从任一值开始. 设 [$F_i(R,x)$](#sym-residual) 为 $f_n(x_i)/\\lambda_{n+1}$. 极值密度必须满足 $F(R,x)=0$.\n\n**定理 7. [有限反差下的分离性](#claim-B4-G2).** 对任意有限的 $R_*>1$, 存在 $\\eta(n,R_*)>0$, 使得在 $1\\le R\\le R_*$ 上, 每一个精确内点解都满足\n\n$$\n\\min_{0\\le i\\le 2n}(x_{i+1}-x_i)\\ge\\eta(n,R_*).\n$$\n\n这排除了分支在有限反差内因某一段长度趋零而终止的情形. 若要使用隐函数定理, 还须证明[关于跳点的雅可比矩阵可逆](#claim-B4-ND). 一列残差很小的近似配置, 本身既不能保证存在精确解, 也不能排除分支相交. 检验非退化性时, 可从[二阶变分](#claim-GapEnergy)或[反射分块](#claim-GapReflect)入手. 后者还须处理不对称根.\n\n求导时尤其要区分两种扰动. 在固定空间 $H_0^1(0,1)$ 上, 记 $b_x(h,g)=\\int_0^1\\rho_xhg$. 若第 $i$ 个跳点的右值减左值为 $s_i$, 则移动这个跳点等于增减一小段积分, 故有[质量型导数](#claim-B7)\n\n$$\n\\partial_{x_i}b_x(h,g)=-s_i h(x_i)g(x_i).\n$$\n\n这是点值作用. [有界密度扰动的谱尾估计](#claim-B11)要求扰动方向属于 $L^\\infty$, 不能直接用于此式. [界面变分](#topic-gInterfaces)还要区分残差的导数和谱隙的 Hessian.\n\n若只问大反差下的极限, 则对固定的 $n$ 已知[谱隙上确界](#claim-B4-SUP-LIMIT)趋于 $(n+1)^2\\pi^2$. 这一极限同样不能确定给定反差下跳点的位置. 要研究[高阶极值密度的唯一性](#claim-B4-Opt), 可以[跟踪全部精确驻点](#claim-GapContinue), 或只比较极值, [先排除不对称配置](#claim-GapCompare)."
     },
     "9. 如何排除一个表列最小值": {
       "inputs": {
-        "claim-Gap12": 2,
+        "claim-Gap12": 3,
+        "claim-Gap12-Min": 3,
+        "claim-Gap12Search": 3,
+        "claim-Gap12Table": 3,
         "claim-Lean.D12table": 2,
+        "claim-TableFloor": 3,
         "ref-weyl": 2,
         "topic-hGap": 2
       },
-      "text": "**命题 8. [第十二谱隙的严格比较](#claim-Gap12).** 当 $R=4$ 时, 存在一条关于中点对称、只取 $1,4$ 的弦, 满足\n\n$$\nD_{12}<0.255933600<0.25593826.\n$$\n\n因此旧表所列的 $0.25593826$ 不是最小值. 要否定一个最小值, 只需给出一条更好的弦, 无需求出全部驻点.\n\n**证明.** 取[跳点表](#topic-hGap)中的十二个有理数为左半弦的跳点, 从密度 $4$ 开始交替, 右半由镜像得到. 从 $(u(0),u'(0))=(0,1)$ 积分到中点. 若中点函数值为零, 作奇延拓; 若中点导数为零, 作偶延拓. 两种延拓都满足右端条件.\n\n| 中点所需条件 | 夹住根的两个谱参数 | 延拓后内零点数 |\n| --- | --- | --- |\n| $u(1/2)=0$ | $802.273868471$, $802.273868472$ | $11$ |\n| $u'(1/2)=0$ | $802.529802070$, $802.529802071$ | $12$ |\n\n每行用三次区间计算: 左右端点各一次, 验证相应中点量变号; 再把整个区间代入一次, 确定夹在其中的根处各跳点的符号. 每段相位长度小于 $\\pi$, 非零解在一段内不可能有两个零点. 第一行在左半开区间有五个零点, 镜像后另加中点, 共十一个; 第二行有六个, 镜像后共十二个. 由[振荡定理的编号约定](#ref-weyl), 两个根恰为 $\\lambda_{12}$ 和 $\\lambda_{13}$. 用第二行右端减第一行左端即得严格上界.\n\n这里 [Lean 核验的六次计算](#claim-Lean.D12table)给出整数区间递推的符号和有理数比较. 从这些整数到实解的包围, 还须估计 Taylor 余项并用连续性得到根; 从根到谱隙, 还须完成上述零点计数. 这两步见[解析证明](#claim-Gap12)."
+      "map": "7ce21f1db6c21574fef9f7db721c8005e265144cd8996f0b5d237d1e61223ed6",
+      "text": "**命题 8. [第十二谱隙的严格比较](#claim-Gap12).** 当 $R=4$ 时, 存在一条关于中点对称、只取 $1,4$ 的弦, 满足\n\n$$\nD_{12}<0.255933600<0.25593826.\n$$\n\n因此旧表所列的 $0.25593826$ 不是最小值. 要否定一个最小值, 只需给出一条更好的弦, 无需求出全部驻点. [旧表主张](#claim-Gap12Table)的障碍在于[全体密度的下界](#claim-TableFloor). 若要[确定真正的最小值](#claim-Gap12-Min), 还须[比较所有可能的跳点配置](#claim-Gap12Search).\n\n**证明.** 取[跳点表](#topic-hGap)中的十二个有理数为左半弦的跳点, 从密度 $4$ 开始交替, 右半由镜像得到. 从 $(u(0),u'(0))=(0,1)$ 积分到中点. 若中点函数值为零, 作奇延拓; 若中点导数为零, 作偶延拓. 两种延拓都满足右端条件.\n\n| 中点所需条件 | 夹住根的两个谱参数 | 延拓后内零点数 |\n| --- | --- | --- |\n| $u(1/2)=0$ | $802.273868471$, $802.273868472$ | $11$ |\n| $u'(1/2)=0$ | $802.529802070$, $802.529802071$ | $12$ |\n\n每行用三次区间计算: 左右端点各一次, 验证相应中点量变号; 再把整个区间代入一次, 确定夹在其中的根处各跳点的符号. 每段相位长度小于 $\\pi$, 非零解在一段内不可能有两个零点. 第一行在左半开区间有五个零点, 镜像后另加中点, 共十一个; 第二行有六个, 镜像后共十二个. 由[振荡定理的编号约定](#ref-weyl), 两个根恰为 $\\lambda_{12}$ 和 $\\lambda_{13}$. 用第二行右端减第一行左端即得严格上界.\n\n这里 [Lean 核验的六次计算](#claim-Lean.D12table)给出整数区间递推的符号和有理数比较. 从这些整数到实解的包围, 还须估计 Taylor 余项并用连续性得到根; 从根到谱隙, 还须完成上述零点计数. 这两步见[解析证明](#claim-Gap12)."
     },
     "左定空间中的多项式逼近与弦的相邻谱极值": {
       "focus": [
@@ -121,9 +144,11 @@
           "Gap12"
         ],
         [
+          "B3",
+          "B4-Opt",
           "A11-open",
           "A3",
-          "B3",
+          "Gap12-Min",
           "B4-ND"
         ]
       ],
@@ -132,15 +157,20 @@
         "claim-A11": 2,
         "claim-B4": 2,
         "claim-B4-rigid": 2,
-        "claim-B4-switch": 2
+        "claim-B4-switch": 2,
+        "claim-Index": 3,
+        "claim-Scope": 3,
+        "topic-zTexts": 3
       },
-      "text": "删去无穷多个多项式以后, 其余各项还能逼近哪些函数? 对一根两端固定的弦, 怎样分配有上下界的密度, 才能使相邻两个特征值的比值或间距达到最大?\n\n这两个问题都要从边界条件出发. 在逼近问题中, 端点条件决定哪些多项式可以使用. 在弦的问题中, 两个相邻模态的零点决定密度应当在哪里切换. 本文所说的谱隙是**特征值之差**, 即角频率平方之差.\n\n**主要结论.** 在原多项式族全体可用的阶数范围内, [任意删项后的余维](#claim-A11)由两个级数与至多三个中心迹决定. 对弦而言, [第一谱隙的两个极值](#claim-B4)都只由一种密度取得. 更高阶的极值密度恰有[两倍于指标的跳点](#claim-B4-switch), 但跳点个数还不能决定它们的位置."
+      "text": "删去无穷多个多项式以后, 其余各项还能逼近哪些函数? 对一根两端固定的弦, 怎样分配有上下界的密度, 才能使相邻两个特征值的比值或间距达到最大?\n\n这两个问题都要从边界条件出发. 在逼近问题中, 端点条件决定哪些多项式可以使用. 在弦的问题中, 两个相邻模态的零点决定密度应当在哪里切换. 本文所说的谱隙是**特征值之差**, 即角频率平方之差.\n\n**主要结论.** 在原多项式族全体可用的阶数范围内, [任意删项后的余维](#claim-A11)由两个级数与至多三个中心迹决定. 对弦而言, [第一谱隙的两个极值](#claim-B4)都只由一种密度取得. 更高阶的极值密度恰有[两倍于指标的跳点](#claim-B4-switch), 但跳点个数还不能决定它们的位置.\n\n各稿采用的版本见[手稿导读](#topic-zTexts), 已形式化的范围见[核验清单](../formal/README.md). 当前问题以[问题地图](../problems/README.md)为准, 历史研究图只供追溯."
     }
   },
   "frontier": [
+    "B3",
+    "B4-Opt",
     "A11-open",
     "A3",
-    "B3",
+    "Gap12-Min",
     "B4-ND"
   ],
   "history": [
@@ -151,6 +181,10 @@
     {
       "date": "2026-12-18T15:30:35.445888+00:00",
       "key": "dcb6902fdd124bad9b51680e34e5ff02"
+    },
+    {
+      "date": "2026-12-21T02:42:54.997115+00:00",
+      "key": "6c334d1786274836aa0935d12c456b7e"
     }
   ],
   "main": [
@@ -1007,7 +1041,7 @@
       }
     },
     "claim-B2-Step": {
-      "revision": 2,
+      "revision": 3,
       "value": {
         "corrections": [],
         "files": {
@@ -1039,6 +1073,10 @@
             {
               "id": "B2",
               "type": "related"
+            },
+            {
+              "id": "StepLeading",
+              "type": "refutes"
             }
           ],
           "needs": [],
@@ -1372,6 +1410,43 @@
         }
       }
     },
+    "claim-B4-Opt": {
+      "revision": 3,
+      "value": {
+        "corrections": [],
+        "files": {
+          "problems/routes/gaps.md": "a596013fccf523936fc17a269377c216d6afbaece0a70ade085ec4dd8909e074"
+        },
+        "item": {
+          "files": [
+            {
+              "locator": "L9",
+              "path": "problems/routes/gaps.md",
+              "role": "note"
+            }
+          ],
+          "id": "B4-Opt",
+          "kind": "question",
+          "links": [
+            {
+              "id": "B4",
+              "type": "related"
+            },
+            {
+              "id": "B4-stationary",
+              "type": "related"
+            },
+            {
+              "id": "B4-SUP-LIMIT",
+              "type": "related"
+            }
+          ],
+          "needs": [],
+          "text": "设 $R>1$, $\\rho$ 为 $(0,1)$ 上满足 $1\\le\\rho\\le R$ 几乎处处成立的可测密度. 记 $\\lambda_j$ 为 $-u''=\\lambda\\rho u$ 两端 Dirichlet 问题的第 $j$ 个特征值, 从 $1$ 起编号. 固定 $n\\ge2$, 谱隙 $\\lambda_{n+1}-\\lambda_n$ 的极大密度与极小密度是否各自唯一, 并且都关于中点对称? 密度按几乎处处相等识别.",
+          "title": "高阶谱隙极值密度的唯一性"
+        }
+      }
+    },
     "claim-B4-SUP-LIMIT": {
       "revision": 2,
       "value": {
@@ -1673,8 +1748,54 @@
         }
       }
     },
+    "claim-CompareSelectors": {
+      "revision": 3,
+      "value": {
+        "corrections": [],
+        "files": {
+          "problems/routes/constraints.md": "ba1c5a2be5f2146033e0567c09c04932d8b53882b4eeaa85ea129c2a3e5cd76f"
+        },
+        "item": {
+          "files": [
+            {
+              "locator": "L9",
+              "path": "problems/routes/constraints.md",
+              "role": "note"
+            }
+          ],
+          "id": "CompareSelectors",
+          "kind": "open",
+          "links": [
+            {
+              "id": "A3-KREIN-FINITE",
+              "type": "related"
+            },
+            {
+              "id": "A-WeightTail",
+              "type": "related"
+            },
+            {
+              "id": "A-Shift",
+              "type": "related"
+            }
+          ],
+          "needs": [],
+          "proposed_route": {
+            "conditions": [
+              "Selector",
+              "CriterionMix",
+              "A4"
+            ],
+            "goal": "A3",
+            "test": "在 $H=\\mathbb C^2$ 中取标准基和直线 $V=\\{(z,z):z\\in\\mathbb C\\}$. 分别写出三种方法得到的集合, 再检验哪些论证需要有限余维."
+          },
+          "text": "给定闭子空间 $V$, 能否分别用保留指标、约束值之间的线性关系和正交补, 比较逐项筛选、有限重组、正交投影三种方法在 $V$ 中的闭包?",
+          "title": "把逐项筛选、重组和投影分开检验"
+        }
+      }
+    },
     "claim-Gap12": {
-      "revision": 2,
+      "revision": 3,
       "value": {
         "corrections": [],
         "files": {
@@ -1745,6 +1866,10 @@
             {
               "id": "B4-stationary",
               "type": "related"
+            },
+            {
+              "id": "TableFloor",
+              "type": "refutes"
             }
           ],
           "needs": [
@@ -1754,6 +1879,359 @@
           "purpose": "给出一条比旧表更优的弦，就能排除那个最小值。先用六组区间计算确定中点的变号，再数内部零点以辨认第十二和第十三个特征值。这个例子没有确定真正的最小值。",
           "text": "在 $[0,1]$ 上存在只取 $1,4$ 两值且关于中点对称的分段常密度 $\\rho$, 使两端 Dirichlet 问题 $-u''=\\lambda\\rho u$ 的第十二谱隙 $\\lambda_{13}-\\lambda_{12}<0.255933600$. 因而旧表值 $0.25593826$ 不是最小值.",
           "title": "一条两值密度的弦排除了旧表中的第十二谱隙最小值"
+        }
+      }
+    },
+    "claim-Gap12-Min": {
+      "revision": 3,
+      "value": {
+        "corrections": [],
+        "files": {
+          "problems/routes/gap12.md": "553611ac1f7dd657e2e3e3ba1a0d2d1247c54ca456c6afae5fc8e2f94e8853d0"
+        },
+        "item": {
+          "files": [
+            {
+              "locator": "L9",
+              "path": "problems/routes/gap12.md",
+              "role": "note"
+            }
+          ],
+          "id": "Gap12-Min",
+          "kind": "question",
+          "links": [
+            {
+              "id": "Gap12",
+              "type": "related"
+            },
+            {
+              "id": "B4-switch",
+              "type": "related"
+            }
+          ],
+          "needs": [],
+          "text": "对 $(0,1)$ 上所有可测密度 $1\\le\\rho\\le4$, 记 $D_{12}(\\rho)=\\lambda_{13}(\\rho)-\\lambda_{12}(\\rho)$, 其中 $\\lambda_j$ 为 $-u''=\\lambda\\rho u$ 的两端 Dirichlet 特征值, 从 $1$ 起编号. 求 $D_{12}$ 的最小值及达到它的密度. 已有严格可行上界 $0.255933600$, 最小值仍未确定.",
+          "title": "第十二谱隙的最小值"
+        }
+      }
+    },
+    "claim-Gap12Search": {
+      "revision": 3,
+      "value": {
+        "corrections": [],
+        "files": {
+          "problems/routes/gap12.md": "553611ac1f7dd657e2e3e3ba1a0d2d1247c54ca456c6afae5fc8e2f94e8853d0"
+        },
+        "item": {
+          "files": [
+            {
+              "locator": "L13",
+              "path": "problems/routes/gap12.md",
+              "role": "note"
+            }
+          ],
+          "id": "Gap12Search",
+          "kind": "open",
+          "links": [
+            {
+              "id": "B4-G2",
+              "type": "related"
+            },
+            {
+              "id": "Gap12",
+              "type": "related"
+            },
+            {
+              "id": "Lean.D12table",
+              "type": "related"
+            }
+          ],
+          "needs": [],
+          "proposed_route": {
+            "conditions": [
+              "B4-switch",
+              "Gap12Compare"
+            ],
+            "goal": "Gap12-Min",
+            "test": "先在已给的有理跳点上重现中点变号与结点数. 再将单点外包改为一族跳点的统一估计, 哪些误差随区间宽度增长?"
+          },
+          "text": "能否先把极小化限制到二十四个内跳点的交替密度, 再利用谱编号、驻点方程与正块宽下界隔离所有可能的极小配置, 逐一比较第十二谱隙?",
+          "title": "比较所有二十四个跳点的配置"
+        }
+      }
+    },
+    "claim-Gap12Table": {
+      "revision": 3,
+      "value": {
+        "corrections": [],
+        "files": {
+          "problems/routes/gap12.md": "553611ac1f7dd657e2e3e3ba1a0d2d1247c54ca456c6afae5fc8e2f94e8853d0"
+        },
+        "item": {
+          "files": [
+            {
+              "locator": "L25",
+              "path": "problems/routes/gap12.md",
+              "role": "note"
+            }
+          ],
+          "id": "Gap12Table",
+          "kind": "open",
+          "links": [
+            {
+              "id": "Lean.D12table",
+              "type": "related"
+            }
+          ],
+          "needs": [],
+          "proposed_route": {
+            "conditions": [
+              "TableFloor",
+              "TableEquality"
+            ],
+            "goal": "Gap12-Min",
+            "test": "将有理跳点弦的第十三特征值上端点减去第十二特征值下端点. 这个差与旧表值孰小?"
+          },
+          "text": "若能证明 $0.25593826$ 同时是全体容许密度的下界和一条可行弦的谱隙, 它就会是最小值. 哪一步与已经构造出的两值密度矛盾?",
+          "title": "复查旧表的最小值主张"
+        }
+      }
+    },
+    "claim-GapCompare": {
+      "revision": 3,
+      "value": {
+        "corrections": [],
+        "files": {
+          "problems/routes/gaps.md": "a596013fccf523936fc17a269377c216d6afbaece0a70ade085ec4dd8909e074"
+        },
+        "item": {
+          "files": [
+            {
+              "locator": "L21",
+              "path": "problems/routes/gaps.md",
+              "role": "note"
+            }
+          ],
+          "id": "GapCompare",
+          "kind": "open",
+          "links": [
+            {
+              "id": "B4-rigid",
+              "type": "related"
+            },
+            {
+              "id": "B4-switch",
+              "type": "related"
+            }
+          ],
+          "needs": [],
+          "proposed_route": {
+            "conditions": [
+              "GapImprove",
+              "GapSymmetric"
+            ],
+            "goal": "B4-Opt",
+            "test": "从首隙极小化的三个常值段出发. 换成五段后, 哪个比较步骤用到了只有一对内接口?"
+          },
+          "text": "能否对每个不对称的候选密度找出更优的竞争者, 再仅在对称密度中证明两种极值的唯一性? 这条思路容许存在非极值的其他驻点.",
+          "title": "先排除不对称的极值密度"
+        }
+      }
+    },
+    "claim-GapContinue": {
+      "revision": 3,
+      "value": {
+        "corrections": [],
+        "files": {
+          "problems/routes/gaps.md": "a596013fccf523936fc17a269377c216d6afbaece0a70ade085ec4dd8909e074"
+        },
+        "item": {
+          "files": [
+            {
+              "locator": "L13",
+              "path": "problems/routes/gaps.md",
+              "role": "note"
+            }
+          ],
+          "id": "GapContinue",
+          "kind": "open",
+          "links": [
+            {
+              "id": "B4",
+              "type": "related"
+            },
+            {
+              "id": "B4-stationary",
+              "type": "related"
+            },
+            {
+              "id": "B4-SUP-LIMIT",
+              "type": "related"
+            }
+          ],
+          "needs": [],
+          "proposed_route": {
+            "conditions": [
+              "B4-switch",
+              "B4-G2",
+              "B4-ND"
+            ],
+            "goal": "B4-Opt",
+            "test": "取 $n=2$. 将四个开关按次序跟到大反差时, 怎样区分某一块趋于零和内点分支相交? 有界反差下的紧性只排除前一种情形."
+          },
+          "text": "对固定的第 $n$ 个谱隙, 能否由 $R=1$ 处的初值、有限反差下的正块宽以及每个精确零点的非退化性, 把两种交替图案各自的唯一局部分支延拓到全部 $R>1$? 再检验反射对称性和两种极值的归属.",
+          "title": "从小反差延拓两类驻点"
+        }
+      }
+    },
+    "claim-GapEnergy": {
+      "revision": 3,
+      "value": {
+        "corrections": [],
+        "files": {
+          "problems/routes/gaps.md": "a596013fccf523936fc17a269377c216d6afbaece0a70ade085ec4dd8909e074"
+        },
+        "item": {
+          "files": [
+            {
+              "locator": "L39",
+              "path": "problems/routes/gaps.md",
+              "role": "note"
+            }
+          ],
+          "id": "GapEnergy",
+          "kind": "open",
+          "links": [
+            {
+              "id": "B7",
+              "type": "related"
+            },
+            {
+              "id": "B-Interface2",
+              "type": "related"
+            },
+            {
+              "id": "B-Angle",
+              "type": "related"
+            },
+            {
+              "id": "B11",
+              "type": "related"
+            }
+          ],
+          "needs": [],
+          "proposed_route": {
+            "conditions": [
+              "JumpKernel"
+            ],
+            "goal": "B4-ND",
+            "test": "先用第二谱隙的末层不等式检验一个主元, 再找出其余主元仍需的符号条件. 不能把有界函数扰动的谱尾估计直接用于点质量."
+          },
+          "text": "在每个精确零点, 残差雅可比与谱隙 Hessian 相差可逆的对角因子. 能否利用对称二次型的估计, 排除 Hessian 的零特征值, 进而排除残差雅可比的核?",
+          "title": "用二阶变分检验非退化性"
+        }
+      }
+    },
+    "claim-GapReflect": {
+      "revision": 3,
+      "value": {
+        "corrections": [],
+        "files": {
+          "problems/routes/gaps.md": "a596013fccf523936fc17a269377c216d6afbaece0a70ade085ec4dd8909e074"
+        },
+        "item": {
+          "files": [
+            {
+              "locator": "L51",
+              "path": "problems/routes/gaps.md",
+              "role": "note"
+            }
+          ],
+          "id": "GapReflect",
+          "kind": "open",
+          "links": [
+            {
+              "id": "B9",
+              "type": "related"
+            },
+            {
+              "id": "B10",
+              "type": "related"
+            }
+          ],
+          "needs": [],
+          "proposed_route": {
+            "conditions": [
+              "CrossBlocks",
+              "AwayFromSymmetry"
+            ],
+            "goal": "B4-ND",
+            "test": "在 $n=2$ 的对称根上分别考察对称和反对称位移, 比较雅可比与谱隙 Hessian 的作用空间."
+          },
+          "text": "能否在反射不变的精确根处分别控制两个交叉块, 并对所有非对称的精确根另作排除或可逆性检验? 反射分块本身不能证明所有根都对称.",
+          "title": "区分对称根和非对称根"
+        }
+      }
+    },
+    "claim-Index": {
+      "revision": 3,
+      "value": {
+        "corrections": [],
+        "files": {
+          "formal/README.md": "ece8da1b9ce69133e62ff5216ec39ce60261cae07f446f563fc3b2da6e44d7fc",
+          "problems/README.md": "cbcbd2760619c5ec3cce1095135037cad7c74bcb1111b872e49dfed477dc5357",
+          "reports/closure-20261215/README.md": "867153aa87af6271f2ac0411b34a025c3d5875602b41581875a9cb7fe347f1fe",
+          "state/RESUME.md": "60e3d6bac85fb12a9c8d06890d79f6e0f787f0d98125e32b497ad3118602eea0"
+        },
+        "item": {
+          "binding": {
+            "content": "9cd90c75325597973874aa7ffd6a0ae3a60b1f60eea019a9a8c9e0c4d99c7cf1",
+            "parents": {},
+            "version": 1
+          },
+          "files": [
+            {
+              "locator": "A / B · 当前问题表",
+              "path": "problems/README.md",
+              "role": "note",
+              "sha256": "cbcbd2760619c5ec3cce1095135037cad7c74bcb1111b872e49dfed477dc5357"
+            },
+            {
+              "locator": "现用文本",
+              "path": "reports/closure-20261215/README.md",
+              "role": "note",
+              "sha256": "867153aa87af6271f2ac0411b34a025c3d5875602b41581875a9cb7fe347f1fe"
+            },
+            {
+              "locator": "42 稿逐项表",
+              "path": "reports/closure-20261215/coverage.tsv",
+              "role": "data",
+              "sha256": "87e8028ed52b5ea25788c8883790ba963c6e6dc5196d8438f7df2da5ccaddf4b"
+            },
+            {
+              "locator": "首次复审与退回",
+              "path": "reports/reaudit-20261215/README.md",
+              "role": "review",
+              "sha256": "f3a11a7589c33417f905a4224493afb7f45a68e8c7c1e838772ad3fe81728a87"
+            },
+            {
+              "locator": "四个根",
+              "path": "formal/README.md",
+              "role": "note",
+              "sha256": "ece8da1b9ce69133e62ff5216ec39ce60261cae07f446f563fc3b2da6e44d7fc"
+            },
+            {
+              "locator": "当前接续",
+              "path": "state/RESUME.md",
+              "role": "note",
+              "sha256": "60e3d6bac85fb12a9c8d06890d79f6e0f787f0d98125e32b497ad3118602eea0"
+            }
+          ],
+          "id": "Index",
+          "kind": "method",
+          "needs": [],
+          "text": "按问题编号选方向, 按逐稿表选证明. 16 份限首次审阅范围, 26 份使用指定替换段落. 形式化只覆盖列明的四个根, 其中两项依赖外引.",
+          "title": "谱论手稿的现用版本与适用范围"
         }
       }
     },
@@ -1838,8 +2316,300 @@
         }
       }
     },
+    "claim-RatioBlocks": {
+      "revision": 3,
+      "value": {
+        "corrections": [],
+        "files": {
+          "problems/routes/ratios.md": "cf8e1af90687e5d4b2ed0e383533188f707406fcb369264b15142fb4449a667a"
+        },
+        "item": {
+          "files": [
+            {
+              "locator": "L9",
+              "path": "problems/routes/ratios.md",
+              "role": "note"
+            }
+          ],
+          "id": "RatioBlocks",
+          "kind": "open",
+          "links": [
+            {
+              "id": "B3-CANDIDATE-LIMIT",
+              "type": "related"
+            },
+            {
+              "id": "B-BandCount",
+              "type": "related"
+            }
+          ],
+          "needs": [],
+          "proposed_route": {
+            "conditions": [
+              "RatioSwitch",
+              "RatioWidths"
+            ],
+            "goal": "B3",
+            "test": "先取 $n=2$, $R=4$. 当两个相邻接口接近时, 仍能用同一个不等式控制第三与第二特征值之比吗?"
+          },
+          "text": "对固定的 $n\\ge2$ 和 $R>1$, 能否先把全部可测密度上的最大比值归结为 $2n$ 个开关的交替弦, 再证明等光学长度的配置在这一族中最优?",
+          "title": "在交替密度中比较各块宽度"
+        }
+      }
+    },
+    "claim-RatioPhase": {
+      "revision": 3,
+      "value": {
+        "corrections": [],
+        "files": {
+          "problems/routes/ratios.md": "cf8e1af90687e5d4b2ed0e383533188f707406fcb369264b15142fb4449a667a"
+        },
+        "item": {
+          "files": [
+            {
+              "locator": "L27",
+              "path": "problems/routes/ratios.md",
+              "role": "note"
+            }
+          ],
+          "id": "RatioPhase",
+          "kind": "open",
+          "links": [
+            {
+              "id": "B8",
+              "type": "related"
+            },
+            {
+              "id": "B2-Step",
+              "type": "related"
+            },
+            {
+              "id": "B1-cell",
+              "type": "related"
+            }
+          ],
+          "needs": [],
+          "proposed_route": {
+            "conditions": [
+              "AngleIndex",
+              "AngleStep"
+            ],
+            "goal": "B3",
+            "test": "常密度的相角可直接算出. 保持密度的取值上下界不变, 加入一个跳点后, 比较过程中的哪个等式会失效?"
+          },
+          "text": "把满足左端条件的解按连续相角编号. 谱参数从 $\\lambda_n$ 增至 $c_n(R)\\lambda_n$ 时, 能否证明末端相角至少增加 $\\pi$, 从而覆盖下一根?",
+          "title": "比较相邻两根的末端相角"
+        }
+      }
+    },
+    "claim-Scope": {
+      "revision": 3,
+      "value": {
+        "corrections": [],
+        "files": {
+          "docs/SL_spectral_topics_summary.tex": "409a37fbeff2910fd74d6be37497d1658fb6aade084ac118679f438a6a072474",
+          "literature/maps/PAPER_MAP.md": "dd19de53032d8a9ca137c58e592a1c198bc1f197ea65aa04f581a6128fda0db1",
+          "results/revisions/Ratios.md": "08a30e5ffc02481471e967d22a5a75f9fe01a7fa1b0f1f7a265b4bf517d5c576"
+        },
+        "item": {
+          "binding": {
+            "content": "c3c7a1a4208216058c0e2dad744e80168b800d2b8ecd3b88d04edce706c450c0",
+            "parents": {},
+            "version": 1
+          },
+          "files": [
+            {
+              "locator": "OverviewB-2 · L127 起, 按后继稿限定的替换范围读取",
+              "path": "results/revisions/Ratios.md",
+              "role": "proof",
+              "sha256": "08a30e5ffc02481471e967d22a5a75f9fe01a7fa1b0f1f7a265b4bf517d5c576"
+            },
+            {
+              "locator": "FixRatios-3 · 后继复核",
+              "path": "reports/closure-20261215/records/FixRatios/report.json",
+              "role": "review",
+              "sha256": "695bf266fd34324c6ba8e58a3c2f1c15819946e318ac5e5f4047a6bca641b3f4"
+            },
+            {
+              "locator": "OverviewB-2 · 原稿退修原因",
+              "path": "reports/reaudit-20261215/OverviewB.md",
+              "role": "review",
+              "sha256": "31a5db39a932682671520a0dcafa410dc51a3257f2ea86fc3077ab858d6572b6"
+            },
+            {
+              "locator": "OverviewB-2 · 退修稿, 只取后继文本明确保留的段落",
+              "path": "docs/SL_spectral_topics_summary.tex",
+              "role": "source",
+              "sha256": "409a37fbeff2910fd74d6be37497d1658fb6aade084ac118679f438a6a072474"
+            },
+            {
+              "locator": "文献对应线索, 不作独立证明",
+              "path": "literature/maps/PAPER_MAP.md",
+              "role": "source",
+              "sha256": "dd19de53032d8a9ca137c58e592a1c198bc1f197ea65aa04f581a6128fda0db1"
+            }
+          ],
+          "id": "Scope",
+          "kind": "method",
+          "links": [
+            {
+              "id": "Index",
+              "type": "source"
+            }
+          ],
+          "needs": [],
+          "text": "谱论综述按修订后的边界项、外引假设和极值范围阅读. 旧图与旧综述中的状态不随条目导入.",
+          "title": "谱论综述的边界条件与外部前提"
+        }
+      }
+    },
+    "claim-SparseDual": {
+      "revision": 3,
+      "value": {
+        "corrections": [],
+        "files": {
+          "problems/routes/deletions.md": "b8638ffe9f51903b46b1178039334ef238dc64243f43a9567f41379988487889"
+        },
+        "item": {
+          "files": [
+            {
+              "locator": "L9",
+              "path": "problems/routes/deletions.md",
+              "role": "note"
+            }
+          ],
+          "id": "SparseDual",
+          "kind": "open",
+          "links": [
+            {
+              "id": "A1",
+              "type": "related"
+            },
+            {
+              "id": "A11",
+              "type": "related"
+            },
+            {
+              "id": "A-Parity",
+              "type": "related"
+            },
+            {
+              "id": "A-SparseExamples",
+              "type": "related"
+            }
+          ],
+          "needs": [],
+          "proposed_route": {
+            "conditions": [
+              "ParityDual",
+              "MomentTail"
+            ],
+            "goal": "A11-open",
+            "test": "先在 $s=2$ 时保留 $1,x$ 及两个奇偶支中的 $m=2^j$, $j\\ge1$. 若把每一列拆成两个单项式, 先检验每个单项式是否仍在原定义域中, 再比较这两组零化条件."
+          },
+          "text": "能否在左定空间的连续对偶中描述所有满足 $\\ell(p_j)=0$ $(j\\in N)$ 的泛函, 再取它们的核交? 关键是逐列保留相邻幂次之间的系数关系.",
+          "title": "通过零化泛函刻画闭包"
+        }
+      }
+    },
+    "claim-SparseGram": {
+      "revision": 3,
+      "value": {
+        "corrections": [],
+        "files": {
+          "problems/routes/deletions.md": "b8638ffe9f51903b46b1178039334ef238dc64243f43a9567f41379988487889"
+        },
+        "item": {
+          "files": [
+            {
+              "locator": "L25",
+              "path": "problems/routes/deletions.md",
+              "role": "note"
+            }
+          ],
+          "id": "SparseGram",
+          "kind": "open",
+          "links": [
+            {
+              "id": "A-TSVD",
+              "type": "related"
+            },
+            {
+              "id": "A-H2",
+              "type": "related"
+            },
+            {
+              "id": "A-SparseExamples",
+              "type": "related"
+            }
+          ],
+          "needs": [],
+          "proposed_route": {
+            "conditions": [
+              "SparseGramLimit"
+            ],
+            "goal": "A11-open",
+            "test": "在偶支和奇支上分别试验等差保留与二幂保留. 计算误差能否区分确实不在闭包内和有限矩阵病态这两种情形?"
+          },
+          "text": "按次数增加保留列, 研究左定内积下的最佳逼近误差. 能否把误差趋零改写成只涉及保留指标、阶数和被逼近函数的可检验条件?",
+          "title": "从有限列的投影误差寻找判别式"
+        }
+      }
+    },
+    "claim-StepLeading": {
+      "revision": 3,
+      "value": {
+        "corrections": [
+          "B2-Step"
+        ],
+        "files": {
+          "problems/routes/ratios.md": "cf8e1af90687e5d4b2ed0e383533188f707406fcb369264b15142fb4449a667a"
+        },
+        "item": {
+          "files": [
+            {
+              "locator": "L51",
+              "path": "problems/routes/ratios.md",
+              "role": "note"
+            }
+          ],
+          "id": "StepLeading",
+          "kind": "question",
+          "needs": [],
+          "purpose": "两层弦已排除这个统一首项. 比值趋于一和收敛速度为 $O(1/n)$ 都不要求首项系数是二.",
+          "text": "在 $(0,1)$ 上考虑 $-u''=\\lambda\\rho u$, $u(0)=u(1)=0$, 特征值从 $1$ 起按升序编号. 对每个固定的分段常正密度 $\\rho$, 若只有有限个跳点, 则 $n(\\lambda_{n+1}/\\lambda_n-1)\\to 2$.",
+          "title": "有跳点的弦是否仍有常密度的渐近首项"
+        }
+      }
+    },
+    "claim-TableFloor": {
+      "revision": 3,
+      "value": {
+        "corrections": [
+          "Gap12"
+        ],
+        "files": {
+          "problems/routes/gap12.md": "553611ac1f7dd657e2e3e3ba1a0d2d1247c54ca456c6afae5fc8e2f94e8853d0"
+        },
+        "item": {
+          "files": [
+            {
+              "locator": "L33",
+              "path": "problems/routes/gap12.md",
+              "role": "note"
+            }
+          ],
+          "id": "TableFloor",
+          "kind": "question",
+          "needs": [],
+          "purpose": "被检验的是全称下界. 一条可行弦即可反驳它; 不能从这条弦的谱隙读出真实最小值.",
+          "text": "对 $(0,1)$ 上所有可测密度 $1\\le\\rho\\le4$, 记 $D_{12}(\\rho)=\\lambda_{13}(\\rho)-\\lambda_{12}(\\rho)$, 其中 $\\lambda_j$ 为 $-u''=\\lambda\\rho u$ 的两端 Dirichlet 特征值, 从 $1$ 起编号. 对所有这样的 $\\rho$ 均有 $D_{12}(\\rho)\\ge0.25593826$.",
+          "title": "旧表值是否给出所有密度的下界"
+        }
+      }
+    },
     "claim-Well": {
-      "revision": 2,
+      "revision": 3,
       "value": {
         "corrections": [],
         "files": {
@@ -1937,11 +2707,41 @@
             {
               "id": "B1",
               "type": "related"
+            },
+            {
+              "id": "WellCeiling",
+              "type": "refutes"
             }
           ],
           "needs": [],
           "text": "令 $\\rho_s(x)=1+s(\\cos(2\\pi x)-\\frac18\\cos(4\\pi x))$. 对充分小的 $s>0$, 这是 $(0,1)$ 上关于中点对称的光滑严格单阱, $1/2<\\rho_s<3/2$. 对两端 Dirichlet 问题 $-u''=\\lambda\\rho_su$, 从 $1$ 编号的特征值满足 $\\lambda_3/\\lambda_2>9/4$.",
           "title": "光滑对称单阱也能使 λ₃/λ₂ 大于 9/4"
+        }
+      }
+    },
+    "claim-WellCeiling": {
+      "revision": 3,
+      "value": {
+        "corrections": [
+          "Well"
+        ],
+        "files": {
+          "problems/routes/ratios.md": "cf8e1af90687e5d4b2ed0e383533188f707406fcb369264b15142fb4449a667a"
+        },
+        "item": {
+          "files": [
+            {
+              "locator": "L43",
+              "path": "problems/routes/ratios.md",
+              "role": "note"
+            }
+          ],
+          "id": "WellCeiling",
+          "kind": "question",
+          "needs": [],
+          "purpose": "被检验的是全指标断言. 第二对的反例不否定首对比较, 也不判定平衡配置是否最优.",
+          "text": "在 $(0,1)$ 上考虑 $-u''=\\lambda\\rho u$, $u(0)=u(1)=0$, 特征值从 $1$ 起按升序编号. 对每个关于中点对称、先严格递减再严格递增且 $1/2<\\rho<3/2$ 的光滑密度及每个 $n\\ge1$, 均有 $\\lambda_{n+1}/\\lambda_n\\le ((n+1)/n)^2$.",
+          "title": "单阱的首对比较能否推广到所有相邻项"
         }
       }
     },
@@ -2306,9 +3106,26 @@
           "title": "由中点变号与结点计数夹住第十二谱隙"
         }
       }
+    },
+    "topic-zTexts": {
+      "revision": 3,
+      "value": {
+        "corrections": [],
+        "files": {
+          "docs/manuscript-guide.md": "49488783d2cea6d2fed85a9868816ec36b6ce794e3849bb44eaa5b6d069bd4c0"
+        },
+        "item": {
+          "claims": [
+            "Index",
+            "Scope"
+          ],
+          "path": "docs/manuscript-guide.md",
+          "title": "按数学问题查阅 42 份原稿与修订稿"
+        }
+      }
     }
   },
-  "revision": 2,
+  "revision": 3,
   "schema": "mathdesk/research-v1",
   "sources": {
     "mahar": {
@@ -2431,7 +3248,7 @@
       "name": "$f^{(j)}(0)$"
     }
   },
-  "synced": "2026-12-18T15:30:35.445888+00:00",
+  "synced": "2026-12-21T02:42:54.997115+00:00",
   "topics": {
     "aDomain": {
       "claims": [

@@ -128,6 +128,10 @@
         {
           "id": "B2",
           "type": "related"
+        },
+        {
+          "type": "refutes",
+          "id": "StepLeading"
         }
       ],
       "needs": [],
@@ -223,6 +227,10 @@
         {
           "id": "B1",
           "type": "related"
+        },
+        {
+          "type": "refutes",
+          "id": "WellCeiling"
         }
       ],
       "needs": [],
@@ -294,6 +302,10 @@
         {
           "id": "B4-stationary",
           "type": "related"
+        },
+        {
+          "type": "refutes",
+          "id": "TableFloor"
         }
       ],
       "needs": [
@@ -2557,6 +2569,814 @@
       "needs": [],
       "text": "设 $n\\ge1$ 为整数, $s>1$. 对 $a>0$ 定义 $T_a(y)=\\begin{pmatrix}\\cos y&a^{-1}\\sin y\\\\-a\\sin y&\\cos y\\end{pmatrix}$. 则 $$G_{n,s}(y)=\\left[T_1(y)(T_s(y)T_1(y))^n\\right]_{12}$$ 在开区间 $(0,\\pi)$ 恰有 $2n$ 个零点, 且均为简单零点.",
       "title": "平衡交替弦的首个相位区间恰有 2n 个简单零点"
+    },
+    {
+      "id": "RatioBlocks",
+      "kind": "open",
+      "title": "在交替密度中比较各块宽度",
+      "text": "对固定的 $n\\ge2$ 和 $R>1$, 能否先把全部可测密度上的最大比值归结为 $2n$ 个开关的交替弦, 再证明等光学长度的配置在这一族中最优?",
+      "needs": [],
+      "files": [
+        {
+          "role": "note",
+          "path": "problems/routes/ratios.md",
+          "locator": "L9"
+        }
+      ],
+      "links": [
+        {
+          "type": "related",
+          "id": "B3-CANDIDATE-LIMIT"
+        },
+        {
+          "type": "related",
+          "id": "B-BandCount"
+        }
+      ],
+      "proposed_route": {
+        "goal": "B3",
+        "conditions": [
+          "RatioSwitch",
+          "RatioWidths"
+        ],
+        "test": "先取 $n=2$, $R=4$. 当两个相邻接口接近时, 仍能用同一个不等式控制第三与第二特征值之比吗?"
+      }
+    },
+    {
+      "id": "RatioSwitch",
+      "kind": "question",
+      "title": "比值极大元能否限制在交替弦中",
+      "text": "设 $R>1$, $\\rho$ 为 $(0,1)$ 上满足 $1\\le\\rho\\le R$ 几乎处处成立的可测密度. 记 $\\lambda_j$ 为 $-u''=\\lambda\\rho u$ 两端 Dirichlet 问题的第 $j$ 个特征值, 从 $1$ 起编号. 对每个 $n\\ge2$, 是否有一条密度从 $1$ 开始、在 $1$ 和 $R$ 之间恰好切换 $2n$ 次的弦, 使 $\\lambda_{n+1}/\\lambda_n$ 达到全部容许密度上的上确界?",
+      "needs": [],
+      "files": [
+        {
+          "role": "note",
+          "path": "problems/routes/ratios.md",
+          "locator": "L17"
+        }
+      ],
+      "purpose": "原稿单列了比值极大元结构, 本次只确认候选谱的范围. 这里要核对的是比值, 不能套用谱隙的开关定理."
+    },
+    {
+      "id": "RatioWidths",
+      "kind": "question",
+      "title": "等光学长度能否压过任意块宽",
+      "text": "固定 $n\\ge2$ 和 $R>1$. 记 $c_n(R)$ 为两端 Dirichlet 弦的平衡配置下的 $\\lambda_{n+1}/\\lambda_n$. 它在单位区间上由 $1,R$ 交替排列的 $2n+1$ 块组成, 首末块取 $1$, 各块的宽度乘密度的平方根相同. 对每组正块宽 $\\ell_1,\\ldots,\\ell_{2n+1}$ 且 $\\sum_i\\ell_i=1$, 按同样顺序交替取值的弦是否满足 $\\lambda_{n+1}/\\lambda_n\\le c_n(R)$?",
+      "needs": [],
+      "files": [
+        {
+          "role": "note",
+          "path": "problems/routes/ratios.md",
+          "locator": "L23"
+        }
+      ],
+      "links": [
+        {
+          "type": "related",
+          "id": "B-BandCount"
+        },
+        {
+          "type": "related",
+          "id": "B3-CANDIDATE-LIMIT"
+        }
+      ]
+    },
+    {
+      "id": "RatioPhase",
+      "kind": "open",
+      "title": "比较相邻两根的末端相角",
+      "text": "把满足左端条件的解按连续相角编号. 谱参数从 $\\lambda_n$ 增至 $c_n(R)\\lambda_n$ 时, 能否证明末端相角至少增加 $\\pi$, 从而覆盖下一根?",
+      "needs": [],
+      "files": [
+        {
+          "role": "note",
+          "path": "problems/routes/ratios.md",
+          "locator": "L27"
+        }
+      ],
+      "links": [
+        {
+          "type": "related",
+          "id": "B8"
+        },
+        {
+          "type": "related",
+          "id": "B2-Step"
+        },
+        {
+          "type": "related",
+          "id": "B1-cell"
+        }
+      ],
+      "proposed_route": {
+        "goal": "B3",
+        "conditions": [
+          "AngleIndex",
+          "AngleStep"
+        ],
+        "test": "常密度的相角可直接算出. 保持密度的取值上下界不变, 加入一个跳点后, 比较过程中的哪个等式会失效?"
+      }
+    },
+    {
+      "id": "AngleIndex",
+      "kind": "question",
+      "title": "末端相角能否逐根确定谱编号",
+      "text": "设 $R>1$, $\\rho$ 为 $(0,1)$ 上满足 $1\\le\\rho\\le R$ 几乎处处成立的可测密度. 记 $\\lambda_j$ 为 $-u''=\\lambda\\rho u$ 两端 Dirichlet 问题的第 $j$ 个特征值, 从 $1$ 起编号. 取 $y(0)=0$, $y'(0)=1$, 令 $\\theta(1,\\lambda)$ 是沿空间从角 $0$ 连续提升的 $\\arg(y'+iy)$ 的终值. 对任意这样的密度, 它是否随 $\\lambda>0$ 严格递增且在 $\\lambda_j$ 处恰为 $j\\pi$?",
+      "needs": [],
+      "files": [
+        {
+          "role": "note",
+          "path": "problems/routes/ratios.md",
+          "locator": "L35"
+        }
+      ],
+      "links": [
+        {
+          "type": "related",
+          "id": "B8"
+        }
+      ]
+    },
+    {
+      "id": "AngleStep",
+      "kind": "question",
+      "title": "从候选比值能否得到统一的相角增量",
+      "text": "固定 $n\\ge2$ 和 $R>1$. 记 $c_n(R)$ 为两端 Dirichlet 弦的平衡配置下的 $\\lambda_{n+1}/\\lambda_n$. 它在单位区间上由 $1,R$ 交替排列的 $2n+1$ 块组成, 首末块取 $1$, 各块的宽度乘密度的平方根相同. 对任意可测的 $1\\le\\rho\\le R$, 取 $y(0)=0,y'(0)=1$ 的射击解, 写 $\\theta(1,\\lambda)$ 为 $\\arg(y'+iy)$ 从左端 $0$ 连续提升后的终值. 是否有 $\\theta(1,c_n(R)\\lambda_n)-\\theta(1,\\lambda_n)\\ge\\pi$?",
+      "needs": [],
+      "files": [
+        {
+          "role": "note",
+          "path": "problems/routes/ratios.md",
+          "locator": "L39"
+        }
+      ]
+    },
+    {
+      "id": "WellCeiling",
+      "kind": "question",
+      "title": "单阱的首对比较能否推广到所有相邻项",
+      "text": "在 $(0,1)$ 上考虑 $-u''=\\lambda\\rho u$, $u(0)=u(1)=0$, 特征值从 $1$ 起按升序编号. 对每个关于中点对称、先严格递减再严格递增且 $1/2<\\rho<3/2$ 的光滑密度及每个 $n\\ge1$, 均有 $\\lambda_{n+1}/\\lambda_n\\le ((n+1)/n)^2$.",
+      "needs": [],
+      "files": [
+        {
+          "role": "note",
+          "path": "problems/routes/ratios.md",
+          "locator": "L43"
+        }
+      ],
+      "purpose": "被检验的是全指标断言. 第二对的反例不否定首对比较, 也不判定平衡配置是否最优."
+    },
+    {
+      "id": "StepLeading",
+      "kind": "question",
+      "title": "有跳点的弦是否仍有常密度的渐近首项",
+      "text": "在 $(0,1)$ 上考虑 $-u''=\\lambda\\rho u$, $u(0)=u(1)=0$, 特征值从 $1$ 起按升序编号. 对每个固定的分段常正密度 $\\rho$, 若只有有限个跳点, 则 $n(\\lambda_{n+1}/\\lambda_n-1)\\to 2$.",
+      "needs": [],
+      "files": [
+        {
+          "role": "note",
+          "path": "problems/routes/ratios.md",
+          "locator": "L51"
+        }
+      ],
+      "purpose": "两层弦已排除这个统一首项. 比值趋于一和收敛速度为 $O(1/n)$ 都不要求首项系数是二."
+    },
+    {
+      "id": "B4-Opt",
+      "kind": "question",
+      "title": "高阶谱隙极值密度的唯一性",
+      "text": "设 $R>1$, $\\rho$ 为 $(0,1)$ 上满足 $1\\le\\rho\\le R$ 几乎处处成立的可测密度. 记 $\\lambda_j$ 为 $-u''=\\lambda\\rho u$ 两端 Dirichlet 问题的第 $j$ 个特征值, 从 $1$ 起编号. 固定 $n\\ge2$, 谱隙 $\\lambda_{n+1}-\\lambda_n$ 的极大密度与极小密度是否各自唯一, 并且都关于中点对称? 密度按几乎处处相等识别.",
+      "needs": [],
+      "files": [
+        {
+          "role": "note",
+          "path": "problems/routes/gaps.md",
+          "locator": "L9"
+        }
+      ],
+      "links": [
+        {
+          "type": "related",
+          "id": "B4"
+        },
+        {
+          "type": "related",
+          "id": "B4-stationary"
+        },
+        {
+          "type": "related",
+          "id": "B4-SUP-LIMIT"
+        }
+      ]
+    },
+    {
+      "id": "GapContinue",
+      "kind": "open",
+      "title": "从小反差延拓两类驻点",
+      "text": "对固定的第 $n$ 个谱隙, 能否由 $R=1$ 处的初值、有限反差下的正块宽以及每个精确零点的非退化性, 把两种交替图案各自的唯一局部分支延拓到全部 $R>1$? 再检验反射对称性和两种极值的归属.",
+      "needs": [],
+      "files": [
+        {
+          "role": "note",
+          "path": "problems/routes/gaps.md",
+          "locator": "L13"
+        }
+      ],
+      "links": [
+        {
+          "type": "related",
+          "id": "B4"
+        },
+        {
+          "type": "related",
+          "id": "B4-stationary"
+        },
+        {
+          "type": "related",
+          "id": "B4-SUP-LIMIT"
+        }
+      ],
+      "proposed_route": {
+        "goal": "B4-Opt",
+        "conditions": [
+          "B4-switch",
+          "B4-G2",
+          "B4-ND"
+        ],
+        "test": "取 $n=2$. 将四个开关按次序跟到大反差时, 怎样区分某一块趋于零和内点分支相交? 有界反差下的紧性只排除前一种情形."
+      }
+    },
+    {
+      "id": "GapCompare",
+      "kind": "open",
+      "title": "先排除不对称的极值密度",
+      "text": "能否对每个不对称的候选密度找出更优的竞争者, 再仅在对称密度中证明两种极值的唯一性? 这条思路容许存在非极值的其他驻点.",
+      "needs": [],
+      "files": [
+        {
+          "role": "note",
+          "path": "problems/routes/gaps.md",
+          "locator": "L21"
+        }
+      ],
+      "links": [
+        {
+          "type": "related",
+          "id": "B4-rigid"
+        },
+        {
+          "type": "related",
+          "id": "B4-switch"
+        }
+      ],
+      "proposed_route": {
+        "goal": "B4-Opt",
+        "conditions": [
+          "GapImprove",
+          "GapSymmetric"
+        ],
+        "test": "从首隙极小化的三个常值段出发. 换成五段后, 哪个比较步骤用到了只有一对内接口?"
+      }
+    },
+    {
+      "id": "GapImprove",
+      "kind": "question",
+      "title": "怎样在不对称配置上严格改进谱隙",
+      "text": "设 $R>1$, $\\rho$ 为 $(0,1)$ 上满足 $1\\le\\rho\\le R$ 几乎处处成立的可测密度. 记 $\\lambda_j$ 为 $-u''=\\lambda\\rho u$ 两端 Dirichlet 问题的第 $j$ 个特征值, 从 $1$ 起编号. 记 $D_n=\\lambda_{n+1}-\\lambda_n$. 对每个 $n\\ge2$ 和每条与自身反射不几乎处处相等的容许密度 $\\rho$, 能否分别构造容许密度 $\\rho_-,\\rho_+$ 使 $D_n(\\rho_-)<D_n(\\rho)<D_n(\\rho_+)$?",
+      "needs": [],
+      "files": [
+        {
+          "role": "note",
+          "path": "problems/routes/gaps.md",
+          "locator": "L29"
+        }
+      ],
+      "purpose": "只取反射不够, 因为反射保持全部特征值."
+    },
+    {
+      "id": "GapSymmetric",
+      "kind": "question",
+      "title": "对称类内的极大元与极小元是否各自唯一",
+      "text": "设 $R>1$, $\\rho$ 为 $(0,1)$ 上满足 $1\\le\\rho\\le R$ 几乎处处成立的可测密度. 记 $\\lambda_j$ 为 $-u''=\\lambda\\rho u$ 两端 Dirichlet 问题的第 $j$ 个特征值, 从 $1$ 起编号. 把密度限制为关于中点对称. 对每个 $n\\ge2$, 极大化和极小化 $\\lambda_{n+1}-\\lambda_n$ 是否各有唯一的密度, 按几乎处处相等识别?",
+      "needs": [],
+      "files": [
+        {
+          "role": "note",
+          "path": "problems/routes/gaps.md",
+          "locator": "L35"
+        }
+      ],
+      "links": [
+        {
+          "type": "related",
+          "id": "B4"
+        }
+      ]
+    },
+    {
+      "id": "GapEnergy",
+      "kind": "open",
+      "title": "用二阶变分检验非退化性",
+      "text": "在每个精确零点, 残差雅可比与谱隙 Hessian 相差可逆的对角因子. 能否利用对称二次型的估计, 排除 Hessian 的零特征值, 进而排除残差雅可比的核?",
+      "needs": [],
+      "files": [
+        {
+          "role": "note",
+          "path": "problems/routes/gaps.md",
+          "locator": "L39"
+        }
+      ],
+      "links": [
+        {
+          "type": "related",
+          "id": "B7"
+        },
+        {
+          "type": "related",
+          "id": "B-Interface2"
+        },
+        {
+          "type": "related",
+          "id": "B-Angle"
+        },
+        {
+          "type": "related",
+          "id": "B11"
+        }
+      ],
+      "proposed_route": {
+        "goal": "B4-ND",
+        "conditions": [
+          "JumpKernel"
+        ],
+        "test": "先用第二谱隙的末层不等式检验一个主元, 再找出其余主元仍需的符号条件. 不能把有界函数扰动的谱尾估计直接用于点质量."
+      }
+    },
+    {
+      "id": "JumpKernel",
+      "kind": "question",
+      "title": "谱隙 Hessian 的最小奇异值能否远离零",
+      "text": "固定 $n\\ge2$, $R>1$. 在单位区间用 $2n$ 个严格有序的内点 $x_i$ 分段, 密度在 $1$ 与 $R$ 之间交替, 两种起始值均考虑. 取 $-u''=\\lambda\\rho u$ 的两端 Dirichlet 特征对, 从 $1$ 起编号, $\\int_0^1\\rho u_j^2=1$. 令 $F_i=(\\lambda_n u_n(x_i)^2-\\lambda_{n+1}u_{n+1}(x_i)^2)/\\lambda_{n+1}$. 对每个紧区间 $[R_0,R_1]\\subset(1,\\infty)$, 是否有 $\\delta>0$ 使得其中任意 $R$ 下的每个 $F=0$ 的内点都满足 $\\|D_x^2(\\lambda_{n+1}-\\lambda_n)v\\|_2\\ge\\delta\\|v\\|_2$ 对所有 $v\\in\\mathbb R^{2n}$ 成立?",
+      "needs": [],
+      "files": [
+        {
+          "role": "note",
+          "path": "problems/routes/gaps.md",
+          "locator": "L47"
+        }
+      ],
+      "links": [
+        {
+          "type": "related",
+          "id": "B7"
+        },
+        {
+          "type": "related",
+          "id": "B-Interface2"
+        }
+      ]
+    },
+    {
+      "id": "GapReflect",
+      "kind": "open",
+      "title": "区分对称根和非对称根",
+      "text": "能否在反射不变的精确根处分别控制两个交叉块, 并对所有非对称的精确根另作排除或可逆性检验? 反射分块本身不能证明所有根都对称.",
+      "needs": [],
+      "files": [
+        {
+          "role": "note",
+          "path": "problems/routes/gaps.md",
+          "locator": "L51"
+        }
+      ],
+      "links": [
+        {
+          "type": "related",
+          "id": "B9"
+        },
+        {
+          "type": "related",
+          "id": "B10"
+        }
+      ],
+      "proposed_route": {
+        "goal": "B4-ND",
+        "conditions": [
+          "CrossBlocks",
+          "AwayFromSymmetry"
+        ],
+        "test": "在 $n=2$ 的对称根上分别考察对称和反对称位移, 比较雅可比与谱隙 Hessian 的作用空间."
+      }
+    },
+    {
+      "id": "CrossBlocks",
+      "kind": "question",
+      "title": "对称根处的两个交叉块能否同时可逆",
+      "text": "固定 $n\\ge2$, $R>1$. 在单位区间用 $2n$ 个严格有序的内点 $x_i$ 分段, 密度在 $1$ 与 $R$ 之间交替, 两种起始值均考虑. 取 $-u''=\\lambda\\rho u$ 的两端 Dirichlet 特征对, 从 $1$ 起编号, $\\int_0^1\\rho u_j^2=1$. 令 $F_i=(\\lambda_n u_n(x_i)^2-\\lambda_{n+1}u_{n+1}(x_i)^2)/\\lambda_{n+1}$. 令 $J=D_xF$, $P$ 为坐标反序矩阵. 对每个满足 $F=0$ 及 $x_i+x_{2n+1-i}=1$ 的内点, $J$ 从 $\\ker(P-I)$ 到 $\\ker(P+I)$ 及反向的两个限制是否都是同构?",
+      "needs": [],
+      "files": [
+        {
+          "role": "note",
+          "path": "problems/routes/gaps.md",
+          "locator": "L59"
+        }
+      ],
+      "links": [
+        {
+          "type": "related",
+          "id": "B9"
+        }
+      ]
+    },
+    {
+      "id": "AwayFromSymmetry",
+      "kind": "question",
+      "title": "反射不变子空间之外会不会出现退化根",
+      "text": "固定 $n\\ge2$, $R>1$. 在单位区间用 $2n$ 个严格有序的内点 $x_i$ 分段, 密度在 $1$ 与 $R$ 之间交替, 两种起始值均考虑. 取 $-u''=\\lambda\\rho u$ 的两端 Dirichlet 特征对, 从 $1$ 起编号, $\\int_0^1\\rho u_j^2=1$. 令 $F_i=(\\lambda_n u_n(x_i)^2-\\lambda_{n+1}u_{n+1}(x_i)^2)/\\lambda_{n+1}$. 是否不存在同时满足 $F=0$, $\\det D_xF=0$ 且某个 $x_i+x_{2n+1-i}\\ne1$ 的内点?",
+      "needs": [],
+      "files": [
+        {
+          "role": "note",
+          "path": "problems/routes/gaps.md",
+          "locator": "L63"
+        }
+      ],
+      "links": [
+        {
+          "type": "related",
+          "id": "B4-G2"
+        }
+      ]
+    },
+    {
+      "id": "Gap12-Min",
+      "kind": "question",
+      "title": "第十二谱隙的最小值",
+      "text": "对 $(0,1)$ 上所有可测密度 $1\\le\\rho\\le4$, 记 $D_{12}(\\rho)=\\lambda_{13}(\\rho)-\\lambda_{12}(\\rho)$, 其中 $\\lambda_j$ 为 $-u''=\\lambda\\rho u$ 的两端 Dirichlet 特征值, 从 $1$ 起编号. 求 $D_{12}$ 的最小值及达到它的密度. 已有严格可行上界 $0.255933600$, 最小值仍未确定.",
+      "needs": [],
+      "files": [
+        {
+          "role": "note",
+          "path": "problems/routes/gap12.md",
+          "locator": "L9"
+        }
+      ],
+      "links": [
+        {
+          "type": "related",
+          "id": "Gap12"
+        },
+        {
+          "type": "related",
+          "id": "B4-switch"
+        }
+      ]
+    },
+    {
+      "id": "Gap12Search",
+      "kind": "open",
+      "title": "比较所有二十四个跳点的配置",
+      "text": "能否先把极小化限制到二十四个内跳点的交替密度, 再利用谱编号、驻点方程与正块宽下界隔离所有可能的极小配置, 逐一比较第十二谱隙?",
+      "needs": [],
+      "files": [
+        {
+          "role": "note",
+          "path": "problems/routes/gap12.md",
+          "locator": "L13"
+        }
+      ],
+      "links": [
+        {
+          "type": "related",
+          "id": "B4-G2"
+        },
+        {
+          "type": "related",
+          "id": "Gap12"
+        },
+        {
+          "type": "related",
+          "id": "Lean.D12table"
+        }
+      ],
+      "proposed_route": {
+        "goal": "Gap12-Min",
+        "conditions": [
+          "B4-switch",
+          "Gap12Compare"
+        ],
+        "test": "先在已给的有理跳点上重现中点变号与结点数. 再将单点外包改为一族跳点的统一估计, 哪些误差随区间宽度增长?"
+      }
+    },
+    {
+      "id": "Gap12Compare",
+      "kind": "question",
+      "title": "怎样排除谱隙更小的其他配置",
+      "text": "对 $(0,1)$ 上所有可测密度 $1\\le\\rho\\le4$, 记 $D_{12}(\\rho)=\\lambda_{13}(\\rho)-\\lambda_{12}(\\rho)$, 其中 $\\lambda_j$ 为 $-u''=\\lambda\\rho u$ 的两端 Dirichlet 特征值, 从 $1$ 起编号. 在两种交替取 $4,1$ 且恰有 $24$ 个内跳点的图案中, 能否给出一种图案和一组严格有序的跳点, 使其 $D_{12}$ 不大于两种图案下任意配置的 $D_{12}$? 不能预设关于中点对称.",
+      "needs": [],
+      "files": [
+        {
+          "role": "note",
+          "path": "problems/routes/gap12.md",
+          "locator": "L21"
+        }
+      ],
+      "links": [
+        {
+          "type": "related",
+          "id": "B4-stationary"
+        },
+        {
+          "type": "related",
+          "id": "B4-G2"
+        }
+      ]
+    },
+    {
+      "id": "Gap12Table",
+      "kind": "open",
+      "title": "复查旧表的最小值主张",
+      "text": "若能证明 $0.25593826$ 同时是全体容许密度的下界和一条可行弦的谱隙, 它就会是最小值. 哪一步与已经构造出的两值密度矛盾?",
+      "needs": [],
+      "files": [
+        {
+          "role": "note",
+          "path": "problems/routes/gap12.md",
+          "locator": "L25"
+        }
+      ],
+      "links": [
+        {
+          "type": "related",
+          "id": "Lean.D12table"
+        }
+      ],
+      "proposed_route": {
+        "goal": "Gap12-Min",
+        "conditions": [
+          "TableFloor",
+          "TableEquality"
+        ],
+        "test": "将有理跳点弦的第十三特征值上端点减去第十二特征值下端点. 这个差与旧表值孰小?"
+      }
+    },
+    {
+      "id": "TableFloor",
+      "kind": "question",
+      "title": "旧表值是否给出所有密度的下界",
+      "text": "对 $(0,1)$ 上所有可测密度 $1\\le\\rho\\le4$, 记 $D_{12}(\\rho)=\\lambda_{13}(\\rho)-\\lambda_{12}(\\rho)$, 其中 $\\lambda_j$ 为 $-u''=\\lambda\\rho u$ 的两端 Dirichlet 特征值, 从 $1$ 起编号. 对所有这样的 $\\rho$ 均有 $D_{12}(\\rho)\\ge0.25593826$.",
+      "needs": [],
+      "files": [
+        {
+          "role": "note",
+          "path": "problems/routes/gap12.md",
+          "locator": "L33"
+        }
+      ],
+      "purpose": "被检验的是全称下界. 一条可行弦即可反驳它; 不能从这条弦的谱隙读出真实最小值."
+    },
+    {
+      "id": "TableEquality",
+      "kind": "question",
+      "title": "旧表值本身能否取到",
+      "text": "对 $(0,1)$ 上所有可测密度 $1\\le\\rho\\le4$, 记 $D_{12}(\\rho)=\\lambda_{13}(\\rho)-\\lambda_{12}(\\rho)$, 其中 $\\lambda_j$ 为 $-u''=\\lambda\\rho u$ 的两端 Dirichlet 特征值, 从 $1$ 起编号. 是否存在容许密度 $\\rho$ 使 $D_{12}(\\rho)=0.25593826$?",
+      "needs": [],
+      "files": [
+        {
+          "role": "note",
+          "path": "problems/routes/gap12.md",
+          "locator": "L41"
+        }
+      ],
+      "purpose": "即使该值可以取到, 也不足以证明它最小. 现有反例只涉及下界."
+    },
+    {
+      "id": "SparseDual",
+      "kind": "open",
+      "title": "通过零化泛函刻画闭包",
+      "text": "能否在左定空间的连续对偶中描述所有满足 $\\ell(p_j)=0$ $(j\\in N)$ 的泛函, 再取它们的核交? 关键是逐列保留相邻幂次之间的系数关系.",
+      "needs": [],
+      "files": [
+        {
+          "role": "note",
+          "path": "problems/routes/deletions.md",
+          "locator": "L9"
+        }
+      ],
+      "links": [
+        {
+          "type": "related",
+          "id": "A1"
+        },
+        {
+          "type": "related",
+          "id": "A11"
+        },
+        {
+          "type": "related",
+          "id": "A-Parity"
+        },
+        {
+          "type": "related",
+          "id": "A-SparseExamples"
+        }
+      ],
+      "proposed_route": {
+        "goal": "A11-open",
+        "conditions": [
+          "ParityDual",
+          "MomentTail"
+        ],
+        "test": "先在 $s=2$ 时保留 $1,x$ 及两个奇偶支中的 $m=2^j$, $j\\ge1$. 若把每一列拆成两个单项式, 先检验每个单项式是否仍在原定义域中, 再比较这两组零化条件."
+      }
+    },
+    {
+      "id": "ParityDual",
+      "kind": "question",
+      "title": "奇偶分解后哪些低阶条件仍须保留",
+      "text": "设 $c>0$, $K_cf=-f''+cf$ 在 $H^2(-1,1)$ 中取边界条件 $f'(\\pm1)=(f(1)-f(-1))/2$. 记 $H=D(K_c^{s/2})$, $0\\le s<7/2$, 及 $\\mathcal D=\\{0,1,4,5,\\ldots\\}$. 令 $p_0=1$, $p_1=x$, $p_{2m+\\epsilon}=x^{2m+\\epsilon}-\\frac m{m-1}x^{2m-2+\\epsilon}$, $m\\ge2$, $\\epsilon=0,1$. 设 $N\\subset\\mathcal D$, 至少一个奇偶支满足 $\\sum_{m\\ge2,\\,2m+\\epsilon\\in N}1/m<\\infty$. 按反射奇偶性分解连续对偶后, 零化保留列所要求的低阶条件是什么? 在 $s=1/2,3/2,5/2$ 处, 分别检验该迹在 $H$ 上的连续性.",
+      "needs": [],
+      "files": [
+        {
+          "role": "note",
+          "path": "problems/routes/deletions.md",
+          "locator": "L17"
+        }
+      ],
+      "links": [
+        {
+          "type": "related",
+          "id": "A-Parity"
+        },
+        {
+          "type": "related",
+          "id": "A9"
+        },
+        {
+          "type": "related",
+          "id": "A12"
+        }
+      ]
+    },
+    {
+      "id": "MomentTail",
+      "kind": "question",
+      "title": "不拆开相邻两次幂能否表示全部零化泛函",
+      "text": "设 $c>0$, $K_cf=-f''+cf$ 在 $H^2(-1,1)$ 中取边界条件 $f'(\\pm1)=(f(1)-f(-1))/2$. 记 $H=D(K_c^{s/2})$, $0\\le s<7/2$, 及 $\\mathcal D=\\{0,1,4,5,\\ldots\\}$. 令 $p_0=1$, $p_1=x$, $p_{2m+\\epsilon}=x^{2m+\\epsilon}-\\frac m{m-1}x^{2m-2+\\epsilon}$, $m\\ge2$, $\\epsilon=0,1$. 设 $N\\subset\\mathcal D$, 至少一个奇偶支满足 $\\sum_{m\\ge2,\\,2m+\\epsilon\\in N}1/m<\\infty$. 能否不借助到保留族闭包的正交投影, 直接给出全部 $\\ell\\in H^*$ 且 $\\ell(p_j)=0$ ($j\\in N$) 的表示, 连同表示所需的范数条件? 不能预设 $\\ell$ 一定由 $L^2$ 函数给出.",
+      "needs": [],
+      "files": [
+        {
+          "role": "note",
+          "path": "problems/routes/deletions.md",
+          "locator": "L21"
+        }
+      ],
+      "links": [
+        {
+          "type": "related",
+          "id": "A11"
+        },
+        {
+          "type": "related",
+          "id": "A-WeightTail"
+        }
+      ]
+    },
+    {
+      "id": "SparseGram",
+      "kind": "open",
+      "title": "从有限列的投影误差寻找判别式",
+      "text": "按次数增加保留列, 研究左定内积下的最佳逼近误差. 能否把误差趋零改写成只涉及保留指标、阶数和被逼近函数的可检验条件?",
+      "needs": [],
+      "files": [
+        {
+          "role": "note",
+          "path": "problems/routes/deletions.md",
+          "locator": "L25"
+        }
+      ],
+      "links": [
+        {
+          "type": "related",
+          "id": "A-TSVD"
+        },
+        {
+          "type": "related",
+          "id": "A-H2"
+        },
+        {
+          "type": "related",
+          "id": "A-SparseExamples"
+        }
+      ],
+      "proposed_route": {
+        "goal": "A11-open",
+        "conditions": [
+          "SparseGramLimit"
+        ],
+        "test": "在偶支和奇支上分别试验等差保留与二幂保留. 计算误差能否区分确实不在闭包内和有限矩阵病态这两种情形?"
+      }
+    },
+    {
+      "id": "SparseGramLimit",
+      "kind": "question",
+      "title": "怎样由有限 Gram 矩阵判断无限逼近",
+      "text": "设 $c>0$, $K_cf=-f''+cf$ 在 $H^2(-1,1)$ 中取边界条件 $f'(\\pm1)=(f(1)-f(-1))/2$. 记 $H=D(K_c^{s/2})$, $0\\le s<7/2$, 及 $\\mathcal D=\\{0,1,4,5,\\ldots\\}$. 令 $p_0=1$, $p_1=x$, $p_{2m+\\epsilon}=x^{2m+\\epsilon}-\\frac m{m-1}x^{2m-2+\\epsilon}$, $m\\ge2$, $\\epsilon=0,1$. 设 $N\\subset\\mathcal D$, 至少一个奇偶支满足 $\\sum_{m\\ge2,\\,2m+\\epsilon\\in N}1/m<\\infty$. 对任意 $f\\in H$, 令 $d_j(f)$ 为 $f$ 到 $\\operatorname{span}\\{p_k:k\\in N,\\ k\\le j\\}$ 的 $H$ 距离. 能否从相邻截断的 Gram 矩阵中提取投影增量, 并按保留指标估计这些增量的平方和尾项, 从而判定 $d_j(f)\\to0$?",
+      "needs": [],
+      "files": [
+        {
+          "role": "note",
+          "path": "problems/routes/deletions.md",
+          "locator": "L33"
+        }
+      ],
+      "links": [
+        {
+          "type": "related",
+          "id": "A-TSVD"
+        }
+      ]
+    },
+    {
+      "id": "CompareSelectors",
+      "kind": "open",
+      "title": "把逐项筛选、重组和投影分开检验",
+      "text": "给定闭子空间 $V$, 能否分别用保留指标、约束值之间的线性关系和正交补, 比较逐项筛选、有限重组、正交投影三种方法在 $V$ 中的闭包?",
+      "needs": [],
+      "files": [
+        {
+          "role": "note",
+          "path": "problems/routes/constraints.md",
+          "locator": "L9"
+        }
+      ],
+      "links": [
+        {
+          "type": "related",
+          "id": "A3-KREIN-FINITE"
+        },
+        {
+          "type": "related",
+          "id": "A-WeightTail"
+        },
+        {
+          "type": "related",
+          "id": "A-Shift"
+        }
+      ],
+      "proposed_route": {
+        "goal": "A3",
+        "conditions": [
+          "Selector",
+          "CriterionMix",
+          "A4"
+        ],
+        "test": "在 $H=\\mathbb C^2$ 中取标准基和直线 $V=\\{(z,z):z\\in\\mathbb C\\}$. 分别写出三种方法得到的集合, 再检验哪些论证需要有限余维."
+      }
+    },
+    {
+      "id": "Selector",
+      "kind": "question",
+      "title": "怎样从保留指标判断逐项筛选是否稠密",
+      "text": "设 $H$ 为复 Hilbert 空间, $(p_j)$ 的线性包稠密, $V=\\bigcap_{\\alpha}\\ker L_\\alpha$, $L_\\alpha\\in H^*$. 如何从矩阵 $(L_\\alpha(p_j))$ 的零列和原族的几何关系确定保留列在 $V$ 中的闭包? 哪些充分条件可推广到无穷多个约束?",
+      "needs": [],
+      "files": [
+        {
+          "role": "note",
+          "path": "problems/routes/constraints.md",
+          "locator": "L17"
+        }
+      ],
+      "links": [
+        {
+          "type": "related",
+          "id": "A3-KREIN-FINITE"
+        }
+      ]
+    },
+    {
+      "id": "CriterionMix",
+      "kind": "question",
+      "title": "重组后怎样保持约束并控制逼近误差",
+      "text": "设 $E$ 是复 Hilbert 空间 $H$ 中的稠密线性子空间, $V$ 为闭子空间. 若 $f\\in V$ 且 $f_j\\in E$ 收敛到 $f$, 在什么条件下可选择 $g_j\\in E$ 使得 $g_j\\to0$ 且 $f_j-g_j\\in V$? 要区分有限余维与无限余维的情形.",
+      "needs": [],
+      "files": [
+        {
+          "role": "note",
+          "path": "problems/routes/constraints.md",
+          "locator": "L21"
+        }
+      ],
+      "links": [
+        {
+          "type": "related",
+          "id": "A4"
+        },
+        {
+          "type": "related",
+          "id": "A-Shift"
+        }
+      ]
     }
   ],
   "schema": "mathdesk/claims-v1"
