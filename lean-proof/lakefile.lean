@@ -2,15 +2,14 @@ import Lake
 open Lake DSL
 
 package LeanProof where
-  -- Extract formal/legacy-sources.zip in a separate directory first.
-  -- Apply the overlay in formal/legacy-portable/README.md before building.
+  -- Formalizations for the Sturm-Liouville theory research project.
 
 require mathlib from git
   "https://github.com/leanprover-community/mathlib4.git" @ "v4.31.0"
 
--- The historical B3 file remains in the archive. The draft target uses
--- its successor in SL.Drafts. Library names below are historical names,
--- not claims about the verification status of these drafts.
+-- Every active legacy module is retained. The single byte-bound historical
+-- B3 module has an explicit repaired successor under SL.Drafts. See
+-- research/artifacts/full-formalization-20261009/build-migration.json.
 lean_lib SL where
   globs := #[
     .one `SL.A6Root1RationalNoGo_Scaffold,
@@ -93,11 +92,13 @@ lean_lib SLVerified where
 lean_lib SLDrafts where
   roots := #[`SLDrafts]
 
--- Development targets have separate scopes.
+-- Explicitly selected development increment. Its coverage ledger still
+-- records all source obligations that remain unproved.
 lean_lib SLFullVerified where
   roots := #[`SLFullVerified]
 
--- A conjunction of the incremental statements.
+-- One conjunction retains all current source-authored increment contracts.
+-- It is one exact-verification receipt; full source coverage is still open.
 lean_lib SLFullCheckpoint where
   roots := #[`SLFullCheckpoint]
 
@@ -119,9 +120,11 @@ lean_lib SLWeightedRefinementsFinalImports where
 lean_lib SLN1CertificateImports where
   roots := #[`SLN1CertificateImports]
 
+
 -- Actual v4 full measurable physical DD/DN, bounded directions and finite cells.
 lean_lib SLWeightedPhysicalImports where
   roots := #[`SLWeightedPhysicalImports]
+
 
 -- Original full-domain M2/IN and complex four-parameter eventual-ratio classification.
 lean_lib SLN1M2FullImports where
@@ -138,7 +141,7 @@ lean_lib SLR10FullWordImports where
 lean_lib SLN1C4RegionsImports where
   roots := #[`SLN1C4RegionsSourceImports, `SLN1C4RegionsImports]
 
--- Claim A and the all-class B2 statement.
+-- Accepted original Claim A and all-class B2 proofs; dependencies keep exact bytes.
 lean_lib SLAcceptedOriginalIncrement where
   roots := #[`SL.INF.ClaimA, `SL.Weighted.GlobalRatioInf]
 
@@ -146,83 +149,54 @@ lean_lib SLAcceptedOriginalIncrement where
 lean_lib SLCriticalIntervalFour where
   roots := #[`SLCriticalIntervalFour]
 
--- Source contracts for low-order powers, critical remainders and retained indices.
+-- Accepted source contracts for low-order powers, critical remainders and retained indices.
 lean_lib SLLeftDefiniteAcceptedSmall where
   roots := #[`SLLeftDefiniteAcceptedSmall, `SLKreinLowOrderFull,
     `SLKreinH1CriticalRemainder, `SLMuntzRetainedHarmonicIndexing,
     `SLKreinCriticalTracePSeries]
 
--- Low-order Bessel and zero-extension statements.
+-- Accepted private source scopes; fresh integrated activity verification is required.
 lean_lib SLAcceptedRepairBesselCritical where
   roots := #[`SLFullAcceptance05, `SLFullAcceptance06, `SLFullAcceptance07,
     `SLKreinActualPowerBessel, `SLCriticalZeroExtension]
 
+-- Same-byte accepted square-domain and fixed-density Weyl source roots.
 lean_lib SLSquareWeylSource where
   roots := #[`SLKreinSquareDomainPhysical, `SL.Weighted.MeasurableWeylComplete]
 
+
+-- Accepted private Althammer and original closed Legendre roots; active exact still required.
 lean_lib SLAlthammerEightSource where
   roots := #[`SLAlthammerEightSource]
 
 lean_lib SLLegendreClosedIdentityRoot where
   roots := #[`SLLegendreClosedIdentityRoot]
 
+
+-- Accepted original five-contract real-polynomial Gram root; active exact still required.
 lean_lib SLOriginalPolynomialGram where
   roots := #[`SLOriginalPolynomialGram]
 
+
+-- Accepted original three-contract Kn orthogonality root; active exact still required.
 lean_lib SLOriginalKreinPolynomialSourceRoot where
   roots := #[`SLOriginalKreinPolynomialSourceRoot]
 
+
+-- Exact private Energy conjunction and two fresh semantic reviews; active recheck pending.
 lean_lib SLWeylEnergySelectedScope where
   roots := #[`WeylStage09]
 
+
+-- Exact complete original Q01-Q04 and fresh actual-type/source reviews; official recheck pending.
 lean_lib SLOriginalSmoothReferenceQ where
   roots := #[`WeylStage21]
 
+
+-- Original coalescing-density six-conjunct scope; official replay remains required.
 lean_lib SLOriginalCoalescingG2 where
   roots := #[`G2CoalescingSourceContractV460]
 
+
 lean_lib SLGrubbSameCoordinate where
   roots := #[`GrubbSameCoordinateVerified]
-
--- These top-level modules are not under the SL namespace or any existing
--- root. A clean Lake build must be able to resolve their imports by name.
-lean_lib SLLegacyImports where
-  roots := #[
-    `G2CoalescingStepL1,
-    `GrubbBesselBinomialL1,
-    `GrubbBesselExplicitEnvelope,
-    `GrubbFourierScaleCurrent,
-    `GrubbGaussianLaplaceL1,
-    `GrubbL1FourierConvolutionCurrent,
-    `GrubbL1FourierEvaluationCoreCurrent,
-    `GrubbL1KernelOperatorCurrent,
-    `GrubbL1MultiplierTransferCurrent,
-    `GrubbLocalBanachCurrent,
-    `GrubbLpConvolutionCurrent,
-    `GrubbLpDilationCurrent,
-    `GrubbNormalizedGaussianL1,
-    `GrubbPhysicalBanachCurrent,
-    `GrubbPhysicalConvolutionCurrent,
-    `GrubbPhysicalDensityCurrent,
-    `GrubbPhysicalKernelOperatorCurrent,
-    `GrubbPrimaryLocalCurrent,
-    `GrubbPrimaryZeroExtensionCurrent,
-    `GrubbSameCoordinateDistribution,
-    `GrubbSameCoordinateDomain,
-    `GrubbSameCoordinateLocal,
-    `GrubbSameCoordinateLocalWhole,
-    `GrubbSameCoordinateRatioKernel,
-    `GrubbSchwartzCompactApproximation,
-    `GrubbSchwartzConvolutionCurrent,
-    `GrubbStandardLocalCurrent,
-    `GrubbTranslationsCurrent,
-    `GrubbWholeSobolevCurrent,
-    `SLAlthammerPolynomialImports,
-    `SLLegendreClosedIdentityRootImports,
-    `SLLegendreClosedSourceImports,
-    `SLOriginalKreinPolynomialOrthogonalityImports,
-    `SLOriginalKreinPolynomialSourceRootImports,
-    `SLOriginalPolynomialGramFineTacticImports,
-    `SLOriginalPolynomialGramImports,
-    `SmoothStepList
-  ]

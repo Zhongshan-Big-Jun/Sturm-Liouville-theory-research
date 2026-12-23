@@ -2,7 +2,7 @@
 
 [原始归档](../legacy-sources.zip) · [原文件索引](../legacy.tsv) · [声明与限制](notes.md) · [现行四项核验](../README.md)
 
-仓库顶层的 `lake build` 与这批工作稿相互独立. 要读旧稿, 从仓库根目录把归档解到**新的空目录**, 补入下列五份源和[更新的 Lake 配置](../../lean-proof/lakefile.lean). 原归档不变. 请勿将归档展开到当前仓库的 `lean-proof/`: 该目录只保留了部分历史原件.
+仓库顶层的 `lake build` 与这批工作稿相互独立. 要读旧稿, 从仓库根目录把归档解到**新的空目录**, 补入下列五份源和[更新的 Lake 配置](lakefile.lean). 原归档不变. 请勿将归档展开到当前仓库的 `lean-proof/`: 该目录只保留了部分历史原件.
 
 ## 恢复和编译
 
@@ -12,7 +12,7 @@
 work=$(mktemp -d) &&
 unzip -q formal/legacy-sources.zip -d "$work" &&
 cp formal/legacy-portable/SL/Analysis/*.lean "$work/lean-proof/SL/Analysis/" &&
-cp lean-proof/lakefile.lean "$work/lean-proof/" &&
+cp formal/legacy-portable/lakefile.lean "$work/lean-proof/" &&
 cd "$work/lean-proof"
 ~~~
 
@@ -22,7 +22,7 @@ Windows PowerShell:
 $work = Join-Path ([IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString('N'))
 Expand-Archive -LiteralPath formal/legacy-sources.zip -DestinationPath $work
 Copy-Item formal/legacy-portable/SL/Analysis/*.lean (Join-Path $work 'lean-proof/SL/Analysis')
-Copy-Item -LiteralPath lean-proof/lakefile.lean -Destination (Join-Path $work 'lean-proof')
+Copy-Item -LiteralPath formal/legacy-portable/lakefile.lean -Destination (Join-Path $work 'lean-proof')
 Set-Location -LiteralPath (Join-Path $work 'lean-proof')
 ~~~
 
@@ -49,7 +49,7 @@ lake build SLVerified SLDrafts
 | [LegendreNormalization](SL/Analysis/LegendreNormalization.lean) | Orthogonality |
 | [LegendreRecurrence](SL/Analysis/LegendreRecurrence.lean) | Normalization, PolynomialBasis |
 
-另有 37 个顶层辅助模块位于 `SL` 命名空间以外, 原归档虽有文件, Lake 却无法按名称找到它们. 配置中新增的 `SLLegacyImports` 只把它们登记为构建目标. 原有库名与默认入口 `SLVerified` 保持不变.
+另有 37 个顶层辅助模块位于 `SL` 命名空间以外, 原归档虽有文件, Lake 却无法按名称找到它们. 配置中新增的 `SLLegacyImports` 只把它们登记为构建目标. 原有库名与默认入口 `SLVerified` 保持不变. [当时采用的配置](../../lean-proof/lakefile.lean)与压缩包中的原件逐字节一致, 仍供查历史版本. 实际恢复时用本目录下的配置, 无需历史迁移清单或工作机目录.
 
 ## 核对范围
 

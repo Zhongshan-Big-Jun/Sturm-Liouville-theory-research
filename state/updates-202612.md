@@ -20,6 +20,8 @@
 
 从原 zip 恢复时, 两份文件引用未收录的 LegendreRecurrence, 沿直接前提共缺五个模块. 在原整数阶 Riesz 源码比对输入和另存的复审输入中逐份确认相同字节. 原 Lake 配置又在已具备源文件的情况下报告 unknown module SLOriginalPolynomialGramImports. 按顶层名称补齐 37 个未注册辅助模块, 用 Lake 逐项查询 322 个活动模块, 与源码核对 479 条项目内导入. 对照用的 B3 旧件未纳入活动图. 按依赖顺序在独立目录用 Lean 4.31.0 编译六个入口合计 53 个模块, 包含补齐的五个数学模块, 各有输出. 其中 11 个草稿模块保留 sorry 警告. 在另一份只使用公开材料恢复的目录中, 实际执行 lake build +SL.Analysis.LegendreRecurrence 与 lake build SLOriginalPolynomialGram, 两个目标均成功. 这项验证针对[旧稿的恢复与可读性](../formal/legacy-portable/README.md), 与当前四项的形式化状态分开.
 
+另查旧版采用清单时, 确认其绑定了原 Lake 配置. 原文件留在旧稿路径并与归档逐字节一致; [可移植配置](../formal/legacy-portable/lakefile.lean)与五份补充源码同放, 使用前述独立构建实际读取的配置字节. 这样既能还原原始输入, 也能从空目录解析补齐后的导入.
+
 <a id="krein-20261223"></a>
 
 ## 2026-12-23 A13–A15 定量逼近
