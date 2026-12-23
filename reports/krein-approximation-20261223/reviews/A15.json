@@ -1,0 +1,52 @@
+{
+  "attestation": {
+    "attested": true,
+    "packet_sha256": "39fc404ef95ae9c9ff147bdc8ca23f0dd547095e82d40a855b2624b4907bf1b2",
+    "reference": "MathDesk Review v1 / BVE 2026-12-23 / A15-r1 (native dispatch and completion retained by coordinator)",
+    "report_sha256": "1e171eab71675b0ee79eba2f1a279c58022f5d03a4d35c3a3ee0e725fc5a964b",
+    "reviewer": "Codex.Planck.A15-r1"
+  },
+  "citations": [
+    "KreinA15Lecture"
+  ],
+  "claim": "A15",
+  "coverage": "full",
+  "inputs": [
+    {
+      "locator": "§§1–3, 定理 1 及半数节点的维数",
+      "path": "results/krein-approximation/A15.md",
+      "role": "proof",
+      "sha256": "ae321dbe8f04616e0f18456cf82dc186da30eb703329a4e88f1eef1a1c136c47"
+    },
+    {
+      "locator": "§§1–3, 特别是连续点值和有限初段",
+      "path": "results/krein-approximation/model.md",
+      "role": "proof",
+      "sha256": "59b288db4e6898da9781c3b618310210361e4e6bb903995a1a77f4d05bad4e18"
+    },
+    {
+      "locator": "讲义: §19.4.5, 定理 19.3, 习题 19.5 与解答 (PDF 212–216, 262)",
+      "path": "reports/krein-approximation-20261223/sources/A15.md",
+      "role": "source",
+      "sha256": "ebfb70044409d182fd7bcbdd143f9b1c5ee65f23bff82a93876b60a77527dbc5"
+    }
+  ],
+  "proofs": {
+    "results/krein-approximation/A15.md": "ae321dbe8f04616e0f18456cf82dc186da30eb703329a4e88f1eef1a1c136c47",
+    "results/krein-approximation/model.md": "59b288db4e6898da9781c3b618310210361e4e6bb903995a1a77f4d05bad4e18"
+  },
+  "reason": "核对范围：独立回读第（一）项、claims.json 与 manifest.json 中的 A15、合并证明 §§1–3、共同模型 §§1–3，以及原件快照讲义部分第14–43、49–194、200–216行。三种陈述的算子、复数标量域、范数、节点、次数和量词一致。原讲义定理19.3直接陈述半数节点的结果，习题19.5及解答将误差结论推广至固定 α>1/π；正式命题还明确写出了对不满足边界条件的多项式也成立的指数估计。原证明的圆盘论证确实只用了次数、指定零点和区间一致范数，因此这一明确化成立。\n共同模型：定义域包含紧支光滑函数，故稠密。伴随域中的 g 满足分布意义的 −g''+cg∈L²，二次积分后得到 g∈H²。Green 边界型为 [f·conj(g')−f'·conj(g)]₋₁¹；代入 f 的边界条件并使仿射 f 的两个端值独立取遍复数，恰得 g'(1)=g'(−1)=Δg/2，反向代入边界型为零，故自伴。分部积分给出 (K_cf,f)=‖f'‖₂²−|Δf|²/2+c‖f‖₂²≥c‖f‖₂²。由自伴性和严格正下界，值域闭且稠密，逆存在且有界。又 ‖f''‖₂≤2‖K_cf‖₂；以零点为基点的积分余项及其导数由 ‖f''‖₂ 控制，仿射部分 a+bx 的平方范数为 2|a|²+2|b|²/3，故得到 H² 范数等价及 C¹ 一致控制。原讲义积分余项中的 √(8/3) 也由 ∫₋₁ˣ(x−t)²dt≤8/3 得到。逆算子经 H² 到 L² 的紧嵌入而紧。\n有限初段与维数：原族偶支在1处的导数、奇支在1处的导数减函数值分别消去，配合奇偶性满足两端条件。两个边界泛函作用于 x²、x³ 的列为 (2,−2)、(2,2)，秩为2，故 Π_{M+1}∩D(K_c) 的复维数为 M；原族不同首项给出同一空间。二阶导数的两个矩分别为 f'(1)−f'(−1) 和 f'(1)+f'(−1)−Δf，亦与边界条件等价。半数节点时，在 k 个指定点及1处插值得 deg P≤k，W=(1−x²)∏_{i=2}^k(x−x_i) 在两端均为单零点，仿射修正 Wℓ 可以独立调整两端导数而不改变节点值，次数至多 k+2≤M+1。故评价映射满射，核维数 M−k。最小情形 M=4、k=2 时节点为 −1、0，修正次数至多4，仍满足次数限制。讲义所用宽度夹逼也成立：下界在前 M+1 个谱方向中同时施加 k 个节点条件和 M−k 个正交条件；上界将前 M−k 个谱方向正交投影到 V_M 即可。\n圆盘估计：将全部复内零点 u 按重数从 z−u 换成 1−conj(u)z，恒等式 |1−conj(u)z|²−|z−u|²=(1−|u|²)(1−|z|²) 保证圆周模不变、内部模增加。所得 Q 无开盘内零点；对 ρ<1，log|Q(ρz)| 在闭盘邻域调和，Poisson 平均成立，也可由各因子的绝对一致收敛级数验证。ρ↑1 时利用连续的 exp(G) 有正下界取得对数的单向一致上界，不要求圆周无零点。恢复 P 时舍去未选零点的正贡献，得到式(2)，方向正确。零多项式及检验点恰为零点的情形直接成立。对归一化的复多项式 q，w^{M+1}q((w+w⁻¹)/2) 是闭盘上模不超过1的多项式。写 w=exp(−r+iφ)，由 |cosφ|≤R(1+a) 和 |Im ζ|=sinh(r)|sinφ| 得 r≤C_R R|sinθ|，故圆周增长估计成立，不依赖 q 的实系数性。\n定量平衡：固定 0<a<v<1 和 0<R<1/(1+a)，所选零点间距 h=1/((k−1)R)，左端截断误差至多一格，g_v 在 [−1,a] 连续非负，故 (MR)⁻¹∑g_v(t_i)→αI(a,v)。恰落在 −1 的点贡献为零。直接以 u=cosθ 积分得 J(v)=(1−v²)log((1+v)/(1−v))/(πv)。由 ∂_v g_v=(t²−1)/((1−vt)(v−t))≤0 可用单调收敛；以 u=a−t 积分得 I(a,a)=(1−a²)log(1/(1−a))/a，端点对数奇性可积。因此 J(a)/I(a,a)=(1+log(1+a)/log(1/(1−a)))/π→1/π。先选 a，再选 R，最后选 v>a，保证 D=αI(a,v)−C_RJ(v)>0；此后才令 M 增大。归一化对数除以 MR 的上界趋于 −D，且与 q 无关，所以 x_*=R(v−a)、η=RD/2 对全部充分大的 M 和全部所述 q 同时有效。半数节点取 a=3/4 时差为 (7/12)(log2−log7/π)>0。临界处反而有 I(a,v)<I(v,v)<πJ(v)，故此论证没有越过严格不等式的适用范围。\n误差下界：固定在 x_* 非零的右半区间紧支光滑函数 ψ，反复施行 K_c 仍为紧支光滑函数，故由谱演算属于任意所需分数幂域。归一化后它属于每个目标截面。第二层正交投影 q_M 存在且 ‖q_M‖∞≤C_c‖ψ‖_{2,c}，指数估计使 q_M(x_*)→0，得到 b_M≥|ψ(x_*)|/(2C_c) 对充分大的 M 成立。其余有限项因 ψ 非多项式且试探空间有限维闭而距离严格为正。零多项式和谱下界给出 b_M≤c^{−δ/2}。所有常数均可在固定 c、δ、α 后选定。未发现证明缺口。",
+  "references": {
+    "KreinA15Lecture": {
+      "locator": "§19.4.5, 定理 19.3, 习题 19.5 与解答 (PDF 212–216, 262)",
+      "path": "reports/krein-approximation-20261223/sources/A15.md",
+      "title": "《Sturm–Liouville 谱理论与左定空间》 · 左半区间采样的密度分界 · 2026-12-23 v1.0.1, 213bdb2",
+      "url": "https://github.com/xsoc1/sl-spectral-theory-lecture-notes/blob/213bdb20bc5c2376efe8e2073871de113831bf21/chapters/19_widths.tex#L364-L509",
+      "usage": "给出左半区间采样的指数障碍, 只处理严格大于分界值的一侧."
+    }
+  },
+  "reviewer": "Codex.Planck.A15-r1",
+  "schema": "mathdesk/natural-review-v1",
+  "statement": "固定 $c>0$. 在复 $L^2(-1,1;dx)$ 中取 $K_cf=-f''+cf$, 定义域为满足 $f'(1)=f'(-1)=(f(1)-f(-1))/2$ 的 $H^2(-1,1)$ 函数. 记 $\\mathcal H_c^s=D(K_c^{s/2})$, $\\|f\\|_{s,c}=\\|K_c^{s/2}f\\|_2$ ($s\\ge0$), $\\operatorname{dist}_{2,c}$ 为第二层的距离. 对固定 $\\delta>0$, 令 $K_\\delta=\\{f\\in\\mathcal H_c^{2+\\delta}:\\|f\\|_{2+\\delta,c}\\le1\\}$. 设 $0<\\alpha<1$ 固定, $M$ 为正整数, $k=\\lfloor\\alpha M\\rfloor\\ge2$, $x_i=-1+(i-1)/(k-1)$ ($1\\le i\\le k$). 令 $V_M=\\{f\\in\\mathcal H_c^2:f(x_i)=0,\\ 1\\le i\\le k\\}$, $E_M$ 为 $\\mathcal H_c^2$ 中次数不超过 $M+1$ 的全体多项式. 记 $b_M=\\sup_{f\\in K_\\delta\\cap V_M}\\operatorname{dist}_{2,c}(f,E_M\\cap V_M)$.\n\n若 $1/\\pi<\\alpha<1$, 则存在固定 $x_*\\in(0,1)$ 与 $\\eta>0$, 对所有充分大的 $M$ 及每个次数不超过 $M+1$ 且在全部 $x_i$ 为零的多项式 $q$, 有 $|q(x_*)|\\le e^{-\\eta M}\\|q\\|_{\\infty,[-1,1]}$. 从而 $b_M\\asymp_{c,\\delta,\\alpha}1$. 特别地, $\\alpha=1/2$ 时对每个 $M\\ge4$, 有 $\\dim(E_M\\cap V_M)=M-k$.",
+  "verdict": "APPROVED"
+}

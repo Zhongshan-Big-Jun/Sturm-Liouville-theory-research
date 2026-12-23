@@ -10,7 +10,7 @@
 
 **主要结论.** 在原多项式族全体可用的阶数范围内, [任意删项后的余维](SL_full_window_deletions_and_finite_constraints.md)由两个级数与至多三个中心迹决定. 对弦而言, [第一谱隙的两个极值](../results/revisions/First.md)都只由一种密度取得. 更高阶的极值密度恰有[两倍于指标的跳点](SL_gap_nge2_exact_2n_switches_proof.tex), 但跳点个数还不能决定它们的位置.
 
-各稿采用的版本见[手稿导读](manuscript-guide.md), 已形式化的范围见[核验清单](../formal/README.md). 当前问题以[问题地图](../problems/README.md)为准, 历史研究图只供追溯.
+**[现行问题地图: A13–A15 与原有编号](../problems/map.md).** 三个定量问题见下文第 3A 节. 先前 42 稿采用的版本见[手稿导读](manuscript-guide.md), 已形式化的范围见[核验清单](../formal/README.md). 页首的旧问题表和研究图按各自日期读取.
 
 ## 1. 多项式可以用到几阶
 
@@ -119,6 +119,69 @@ $$
 $$
 
 其中 $\Pi_N$ 是次数不超过 $N$ 的多项式空间. [这一替代基](SL_integer_left_definite_riesz_systems.md)的稳定性来自端点数据和导数的范数等价, 不能由原族的稠密性推出.
+
+## 3A. 稠密之后: 精度、支撑与约束
+
+在第二左定空间中, 只保留 $1,x,p_4,p_5,p_8,p_9,\ldots$ 仍然稠密. 即使保留项越来越多, 被删去的 $p_6$ 仍能用来检验有限初段的精度. 要比较两组有限维空间, 先固定目标的正则性和量误差的范数.
+
+沿用 [$K_c$](#notation-operator) 与[原族](#notation-family). 以下 $c>0$ 固定, $\epsilon=0,1$ 标记奇偶支, $\delta>0$ 表示比第二层多出的光滑度. 以 [$\mathcal K_\delta$](#notation-highBall) 表示 $\mathcal H_c^{2+\delta}$ 的闭单位球, 全部误差在 $\mathcal H_c^2$ 中计算. 记 [$E_M$](#notation-fullSection) 为原族按次数排列的前 $M$ 项的线性包. 当 $M\ge2$ 时, 它是次数不超过 $M+1$ 的全部边界相容多项式. [共同引理](../results/krein-approximation/model.md)给出两个重要工具: 用谱展开算同维宽度, 在去掉仿射项后, 用保持原坐标支撑的奇偶变换算单项式距离.
+
+### 隔项保留的代价
+
+令 $U_N=\operatorname{span}\{1,x,p_{4j},p_{4j+1}:1\le j\le N\}$. [讲义 §20.6.5](#source-KreinA13Lecture)的[整球误差估计 A13](../results/krein-approximation/A13.md)为
+
+$$
+\begin{aligned}
+ e_N(\delta)
+ &=\sup_{f\in\mathcal K_\delta}\operatorname{dist}_{2,c}(f,U_N)\\
+ &\asymp_{c,\delta}
+ \begin{cases}
+ N^{-\delta/2},&0<\delta<5/2,\\
+ N^{-5/4}\sqrt{\log N},&\delta=5/2,\\
+ N^{-5/4},&\delta>5/2 .
+ \end{cases}
+\end{aligned}
+$$
+
+若允许任选 $2N+2$ 维空间, 最优误差恰为 $(c+(N+1)^2\pi^2)^{-\delta/2}$. 两个误差都趋于零, 它们的比值却趋于无穷.
+
+为什么临界点有对数? 令 $R_N$ 为到 $U_N$ 的正交投影的余项算子. 对频率不超过小常数乘 $\sqrt N$ 的偶模态, 可以把投影余项的主项都写成 $R_N(p_6/18)$ 的倍数. 在临界阶, 按高阶范数归一化后, 这些倍数的平方和是 $(\log N)/(8\pi)+O(1)$, 这里固定了低频截断常数. 再求第一缺项的精确距离, [未刊报告 §§2.3–2.4](#source-KreinA13Report)的[加强结论 A13-Limit](../results/krein-approximation/A13.md)给出
+
+$$
+ \lim_{N\to\infty}\frac{N^{5/4}e_N(5/2)}{\sqrt{\log N}}
+   =\frac{\Gamma(3/4)}{4\pi\sqrt5}.
+$$
+
+当 $\delta>5/2$ 时, 平方和收敛, [同一证明](../results/krein-approximation/A13.md)给出了依赖 $c,\delta$ 的级数常数.
+
+### 保持所有初段的换基
+
+若不删项, 改取一组 Riesz 基 $v_j$, 使前 $M$ 项对每个 $M$ 都张成 $E_M$, 则各初段的最佳逼近误差不变. 此时问的是计算一个 $v_j$ 需要多少个原成员. 记这个数为 [$\kappa_j$](#notation-supportSize).
+
+[讲义 §20.7](#source-KreinA14Lecture)的[A14](../results/krein-approximation/A14.md)给出 $\kappa_M\ge M/2-C\sqrt M$. 同时存在一组固定的基, 在无穷多个位置上有 $\kappa_M\le M/2-\gamma\sqrt M$, 其中 $\gamma>0$ 固定. 这项构造须使无限维换基算子有有界逆; 仅仅逐个初段可逆还不够.
+
+这样的节省能否从某处起一直维持? [报告 §3.3](#source-KreinA14Report)的[A14-Window](../results/krein-approximation/A14.md)给出否定回答. 令 $D(M)=M^{1/3}(\log M)^{2/3}$. 常数 $C$ 只需依赖 $c$ 和基的两侧稳定界. 对每个充分大的 $M$, 存在
+
+$$
+ M-CD(M)\le j\le M,\qquad \kappa_j\ge M/2-CD(M).
+$$
+
+由于 $D(M)=o(\sqrt M)$ 且 $j/M\to1$, 这样的 $j$ 不可能同时节省 $\gamma\sqrt j$ 项. [证明](../results/krein-approximation/A14.md)从首项转向一个中间次数的系数泛函, 用整个初段估计它的范数.
+
+### 目标与试探函数有相同的零点
+
+固定 $0<\alpha<1$. 在 $[-1,0]$ 上放置 $k=\lfloor\alpha M\rfloor\ge2$ 个含两端的等距节点. 令 $V_M$ 由第二层中在全部节点为零的函数组成. 两边都加约束后, 误差为
+
+$$
+ b_M=\sup_{f\in\mathcal K_\delta\cap V_M}
+      \operatorname{dist}_{2,c}(f,E_M\cap V_M).
+$$
+
+当 $\alpha=1/2$ 时, 试探空间还剩 $M-k$ 维, 但误差有正下界. [讲义 §19.4.5 及习题 19.5](#source-KreinA15Lecture)的[A15](../results/krein-approximation/A15.md)说明了原因: 只要 $\alpha>1/\pi$, 所有满足节点条件且次数不超过 $M+1$ 的多项式, 在右半区间某个固定点相对于一致范数都指数衰减. 因此可用右侧的一个紧支光滑函数检验误差.
+
+[报告 §4.3](#source-KreinA15Report)的[A15-Threshold](../results/krein-approximation/A15.md)补全了另一侧: $b_M\to0$ 当且仅当 $0<\alpha\le1/\pi$. 取 $n=M-3$. 在临界点仍有 $k-1\le M/\pi-1<n/\pi$. 因此把指定零点写成余弦值时, 对应角的最小间距大于 $\pi/n$. [构造](../results/krein-approximation/A15.md)把这些角嵌入扰动的 Chebyshev 网格, 再用 $(1-x^2)^2$ 补两端的相容性. 先处理一个光滑目标, 再借紧性过渡到变动的整球截面. 这一步给出收敛性, 并未给出统一误差速度.
+
+三组问题的区别在于: A13 换了试探空间, A14 保留试探空间而换坐标, A15 让试探空间和目标集同时变化. [逐项来源与复核](../reports/krein-approximation-20261223/README.md)把讲义与报告的结论分开列出.
 
 ## 4. 一根弦的高频谱
 
@@ -308,6 +371,18 @@ $V_N,\ S_\delta$　$N$ 为保留指标集. $V_N$ 是保留列在 $\mathcal H_c^s
 
 $f^{(j)}(0)$　中心迹是内点 $0$ 的导数值, $j=0$ 表示函数值. 在原族适用范围内, 仅当 $s>j+1/2$ 时计入. 不等于端点边界条件.
 
+<a name="notation-highBall"></a>
+
+$\mathcal K_\delta$　固定 $c,\delta>0$ 时, $\mathcal H_c^{2+\delta}$ 的闭单位球. A13 与 A15 的证明中简写为 $K_\delta$, 区别于算子 $K_c$.
+
+<a name="notation-fullSection"></a>
+
+$E_M$　原族按次数排列的前 $M$ 个成员的线性包. 对 $M\ge2$, 它等于 $\Pi_{M+1}\cap\mathcal H_c^2$.
+
+<a name="notation-supportSize"></a>
+
+$\kappa_j$　第 $j$ 个新基向量在原多项式族的唯一有限表示中非零系数的个数, 不是展开成单项式的项数.
+
 <a name="notation-spectrum"></a>
 
 $\lambda_j$　区间 $(0,L)$ 上 $-u''=\lambda\rho u$ 的两端 Dirichlet 特征值, 从 $j=1$ 递增编号. 第 $j$ 个模态有 $j-1$ 个内零点. 特征值是角频率的平方.
@@ -341,6 +416,42 @@ $f_n$　$f_n=\lambda_nu_n^2-\lambda_{n+1}u_{n+1}^2$. 在极大密度处, 正号�
 $x_i,\ F_i$　$x_1<\cdots<x_{2n}$ 是内跳点, $x_0=0,\ x_{2n+1}=1$. $F_i=f_n(x_i)/\lambda_{n+1}$, 其中模态和谱都随跳点和反差而变. $F=0$ 表示满足驻点方程.
 
 ## 参考文献
+
+<a name="source-KreinA13Lecture"></a>
+
+[《Sturm–Liouville 谱理论与左定空间》 · 隔项保留的整球误差](https://github.com/xsoc1/sl-spectral-theory-lecture-notes/blob/213bdb20bc5c2376efe8e2073871de113831bf21/chapters/20_higher_structure.tex#L576-L737). 2026-12-23 v1.0.1, 213bdb2, §20.6.5, 引理 20.6、命题 20.2 (PDF 230–233).
+
+给出整球误差的三段估计及其低频证明.
+
+<a name="source-KreinA13Report"></a>
+
+[《三项定量结果的发表价值》 · 隔项保留的整球误差](../reports/krein-approximation-20261223/sources/A13.md). 2026-12-23 未刊研究报告, §§2.3–2.4, 推论 1 与超临界式 (页 4–5).
+
+在低频估计的基础上分出秩一主项, 计算两个首项常数.
+
+<a name="source-KreinA14Lecture"></a>
+
+[《Sturm–Liouville 谱理论与左定空间》 · 保初段的稳定换基](https://github.com/xsoc1/sl-spectral-theory-lecture-notes/blob/213bdb20bc5c2376efe8e2073871de113831bf21/chapters/20_higher_structure.tex#L739-L957). 2026-12-23 v1.0.1, 213bdb2, §20.7, 引理 20.7、定理 20.7–20.8 (PDF 233–237).
+
+给出所有初段的支撑下界和同一组基上的无穷子列构造.
+
+<a name="source-KreinA14Report"></a>
+
+[《三项定量结果的发表价值》 · 保初段的稳定换基](../reports/krein-approximation-20261223/sources/A14.md). 2026-12-23 未刊研究报告, §3.3, 推论 2 (页 7).
+
+用中间系数泛函在每个足够长的初段末尾定位一列, 排除最终逐项节省.
+
+<a name="source-KreinA15Lecture"></a>
+
+[《Sturm–Liouville 谱理论与左定空间》 · 左半区间采样的密度分界](https://github.com/xsoc1/sl-spectral-theory-lecture-notes/blob/213bdb20bc5c2376efe8e2073871de113831bf21/chapters/19_widths.tex#L364-L509). 2026-12-23 v1.0.1, 213bdb2, §19.4.5, 定理 19.3, 习题 19.5 与解答 (PDF 212–216, 262).
+
+给出左半区间采样的指数障碍, 只处理严格大于分界值的一侧.
+
+<a name="source-KreinA15Report"></a>
+
+[《三项定量结果的发表价值》 · 左半区间采样的密度分界](../reports/krein-approximation-20261223/sources/A15.md). 2026-12-23 未刊研究报告, §4.3, 推论 3 (页 9).
+
+以扰动的 Chebyshev 网格补齐收敛侧, 包含临界点.
 
 <a name="source-mahar"></a>
 

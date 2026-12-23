@@ -12,7 +12,7 @@
 
 ## 目标与范围
 
-维护 Sturm-Liouville 边值问题的两条长期研究线: 左定空间/正交系及特征值比值/谱隙极值. 区分既有文献, 合作者工作和项目推导. 当前问题编号, 范围, 依赖和未闭合项统一读 [问题地图](problems/README.md); 选证明读 [逐项替换](reports/closure-20261215/README.md), 接手读 [RESUME](state/RESUME.md). 本文件不另维护逐轮数学状态.
+维护 Sturm-Liouville 边值问题的两条长期研究线: 左定空间/正交系及特征值比值/谱隙极值. 区分既有文献, 合作者工作和项目推导. 当前问题编号, 范围, 依赖和未闭合项统一读 [问题地图](problems/map.md); 旧稿读 [逐项替换](reports/closure-20261215/README.md), A13–A15 读[定量逼近](results/krein-approximation/README.md), 接手读 [当前接续](state/README.md). 本文件不另维护逐轮数学状态.
 
 ## 每次进入与交付
 
@@ -20,7 +20,7 @@
 2. 根据本次用户请求界定动作. 分析请求不授权编辑; 已完成阶段的派发/发布要求按当时范围读取. 本次明确指令优先于冲突的历史授权, 不自动重启旧任务或扩大提交范围.
 3. 引用数学结果时读取实际陈述及依赖; 目录/状态标签/最新日期不能替代证明. 本地修改完成后按请求做相称验证, 如实报告失败和未执行项.
 4. 每组连贯改动后在本文件留简短有日期的请求/决定/结果摘要, 详细具体对话与操作追加到本机 state/AGENTS_SESSION_LOG.md. 保持原历史前缀字节, 公开时只续写[去私密信息的研究记录](state/updates-202612.md), 不为记录更新再递归记日志.
-5. [RESUME](state/RESUME.md) 顶部只呈现当前接续, [current.json](state/current.json) 维持兼容摘要; ID, run, 预算与接收状态必须有实际来源. 无派发的维护任务不伪造 Q-/R- 身份.
+5. [当前接续](state/README.md) 顶部只呈现当前接续, [current.json](state/current.json) 维持兼容摘要; ID, run, 预算与接收状态必须有实际来源. 无派发的维护任务不伪造 Q-/R- 身份.
 
 ## 数学与证据纪律
 
@@ -43,7 +43,7 @@
 
 ## 当前证据和工作方式
 
-- 当前问题和优先级见 [27 个编号](problems/README.md), 使用原稿前先读 [替换表](reports/closure-20261215/README.md), 首次退回原因见 [逐稿复审](reports/reaudit-20261215/README.md). 原 research_map.md 与 docs/research-guide.md 绑定旧审查, 维持字节和路径. 原图的 SOLVED/STRICT 不自动迁移.
+- 当前问题和优先级见 [30 个编号](problems/map.md), 使用原稿前先读 [替换表](reports/closure-20261215/README.md), 首次退回原因见 [逐稿复审](reports/reaudit-20261215/README.md). 原 research_map.md 与 docs/research-guide.md 绑定旧审查. 2026-12-15 的 problems/README.md 与 state/RESUME.md 还绑定了旧版记录. 这四件均维持字节和路径, 后续导航改现行地图与接续页. 原图的 SOLVED/STRICT 不自动迁移.
 - [新 Lean 交付](formal/README.md) 以每一批明确的事实清单为界. 优先调用真实库定理; 仅把外部已确认且缺少可调用等价库结果的引用设为具名公理. 本地缺口、目标、猜想不得作公理. 独立核对完整类型盲读、引文原文、查库及逐项覆盖. 未形式化的解析修订不进已验证包.
 - 旧 lean-proof 是历史源和移植候选. 不从旧审批、构建或索引继承验收. 用 `rg '检索词' formal/symbols.tsv` 定位定义; 本机重查命令见 [复查步骤](formal/README.md). 对新材料在原工程外新建输出目录, 不覆盖原回执.
 - 以 `git -c core.longpaths=true status --short` 核对现状. 当前详细旧规则、历次决定和授权原文见 本机改版前根记录 `docs/history/rebuild-20261215/AGENTS.md.snapshot`, [会话日志](state/AGENTS_SESSION_LOG.md) 及 [快照清单](docs/history/rebuild-20261215/manifest.json). 历史运行状态、八小时预算与单次发布授权不转为当前任命或预算.
@@ -114,3 +114,7 @@
 ## 2026-12-23 历史记录与可移植工作稿
 
 用户要求把原有本地工作也同步到公开主仓和 fork, 旧记录与 Lean 稿先去除私密信息并整理为可移植版本. [旧题录](reports/legacy-20261223/README.md)按原日期整理选择、失败与后继, [旧稿恢复](formal/legacy-portable/README.md)补齐五份 Legendre 源及顶层模块的 Lake 入口. 从空项目输出编译六个入口所需的 53 个模块, 草稿仍有占位. 原归档、当前四项 Lean 核验和退役状态不变. 后续只从独立目录复现旧稿, 不将原始会话、机器路径、缓存或身份转录加入提交. [范围与核查](state/updates-202612.md#2026-12-23-历史记录与可移植工作稿).
+
+## 2026-12-23 A13–A15 定量逼近
+
+用户要求先独立复核讲义三项与报告三项加强, 通过后按三个问题登记, 同步公开主仓与 fork. 通过三组分开的陈述盲读和完整证明比对后, [六项解析研究稿](results/krein-approximation/README.md)逐项绑定[原件与全文意见](reports/krein-approximation-20261223/README.md). A13 确定三段误差与临界、超临界首项; A14 区分同一组基的好子列和逐列节省; A15 的密度临界值属于收敛侧. 次临界常数、窗口最优性和收敛侧速度未由这些证明给出. 现行地图为 problems/map.md, 接续为 state/README.md. 用安装版 `mathdesk result . --evidence A15-Threshold` 核对版本与范围. 六项均非 Lean 核验, 不继承旧编号的批准. [判断依据与操作](state/updates-202612.md#krein-20261223).

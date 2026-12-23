@@ -6,4 +6,6 @@
 
 **多项式逼近.** 在 $(-1,1)$ 上取 $c>0$, 令 $K_cf=-f''+cf$, 其定义域由满足 $f'(\pm1)=(f(1)-f(-1))/2$ 的 $H^2$ 函数组成. 在 $\mathcal H_c^s=D(K_c^{s/2})$ 中, 两种无限删项的结果可以完全不同. 例如在二阶空间中, [等差保留仍可稠密, 二幂保留却不行](../literature/absorption-20260923/approximation/notes/04_infinite_deletions.md). 当余维无穷时, 还要刻画哪些函数仍可逼近.
 
+**稠密之后.** 在第二层量误差, 隔项保留仍能逼近, 但比同维最优空间慢. 换基若保持所有初段, 误差不变, 要比较的是每一列由多少个原成员组成. 把左半区间的等距零点同时加在目标和试探函数上, 比例 $1/\pi$ 是收敛侧的临界值. [A13–A15 的陈述、证明与边界](../results/krein-approximation/README.md) · [问题地图](../problems/map.md).
+
 **弦的相邻特征值.** 在 $(0,1)$ 上取可测密度 $1\le\rho\le R$, 将 $-u''=\lambda\rho u$, $u(0)=u(1)=0$ 的特征值记为 $\lambda_1<\lambda_2<\cdots$. 固定密度时, [相邻比值趋于一](../results/B2/README.md). 固定 $n\ge2$ 时, 还要判定哪种密度使 $\lambda_{n+1}/\lambda_n$ 最大, 以及使谱隙 $\lambda_{n+1}-\lambda_n$ 达到极值的跳点应当放在哪里.

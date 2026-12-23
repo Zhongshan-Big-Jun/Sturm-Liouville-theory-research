@@ -1,0 +1,52 @@
+{
+  "attestation": {
+    "attested": true,
+    "packet_sha256": "d81a2a05cb4659a17ea19fd8e170ec8accfcf3595f68452f2caf91296629d732",
+    "reference": "MathDesk Review v1 / BVE 2026-12-23 / A13-r1 (native dispatch and completion retained by coordinator)",
+    "report_sha256": "7563cc3b9430231a20b5c0f374e8581ec43cf7daebe95c2ab92bda3da46ff9af",
+    "reviewer": "Codex.Hegel.A13-r1"
+  },
+  "citations": [
+    "KreinA13Report"
+  ],
+  "claim": "A13-Limit",
+  "coverage": "full",
+  "inputs": [
+    {
+      "locator": "§§1–2, (5) 与 §§4–5, 定理 2",
+      "path": "results/krein-approximation/A13.md",
+      "role": "proof",
+      "sha256": "1880bfd9eb9eee5aa095e0a06cf0df15c0980666e3d88996695e6f47f9a6157a"
+    },
+    {
+      "locator": "§§1–5, 特别是偶支右逆与幂距离",
+      "path": "results/krein-approximation/model.md",
+      "role": "proof",
+      "sha256": "59b288db4e6898da9781c3b618310210361e4e6bb903995a1a77f4d05bad4e18"
+    },
+    {
+      "locator": "研究报告: §§2.3–2.4, 推论 1 与超临界式 (页 4–5)",
+      "path": "reports/krein-approximation-20261223/sources/A13.md",
+      "role": "source",
+      "sha256": "8b33aa5a1f3e1f16f93ade8f7022b46d3a7fd7bab7a2e01e3004f102064c9516"
+    }
+  ],
+  "proofs": {
+    "results/krein-approximation/A13.md": "1880bfd9eb9eee5aa095e0a06cf0df15c0980666e3d88996695e6f47f9a6157a",
+    "results/krein-approximation/model.md": "59b288db4e6898da9781c3b618310210361e4e6bb903995a1a77f4d05bad4e18"
+  },
+  "reason": "陈述核对：独立回读、claims.json、manifest.json、证明稿 A13.md 第 30–45、184–257 行与原件快照第 183–262 行（研究报告 §§2.3–2.4）一致。逐项核对了自然对数、临界归一化、固定 δ>5/2 的量词、a_ω 的分子分母、仅对正频偶支求和、谱权和两个常数。报告援引的低频不等式已按本包所列公式独立推导，不以外部链接代替证明。共同模型的自伴性、谱完备性、复数内积、加权正交坐标、变换反向估计、右逆及幂距离均按前项所述核实。\n第一缺项的长度（A13.md §4）：g=p₆/18=x⁶/18−x⁴/12，故 g′=x³(x²−1)/3，T₀g=x²。奇偶正交允许把最佳近似限制在偶支。对 v=g−q，令 h=T₀v=x²−y，y∈Y_N^0，H=∫₀ˣh。由 v′(0)=0 得 v′=(x²−1)H，v″=(x²−1)h+2xH，无须 v(0)=0。两端导数为零，故半区间上 ‖v‖_{2,c}²/2=‖v″‖²+2c‖v′‖²+c²‖v‖²。展开 ‖v″‖² 的复交叉项为 2x(x²−1)(|H|²)′，分部积分无边界贡献，与 4x²|H|² 合并为 2(1−x²)|H|²，符号及全区间因子 √2 均正确。\n长度下界不能直接把权 1−x² 去掉。固定整数 L≥1，乘以 (1−x⁴)^L 将 Y_N^0 送入 Y_{N+L}^0，所得下界为 √2/B_L 乘 x²(1−x⁴)^L 到后者的距离。由幂距离乘积，对固定 j≥1，次数 2+4j 的距离为 O_{j,L}(N^{−5/4−2j})；展开有限项并在商空间使用正反三角不等式，距离等于 D_{N+L}+O_L(N^{−13/4})，与 D_N 之比趋于 1。令 t=x²，B_L 是 (1+t)(1−t²)^{L−1} 的最大值，极大点为 1/(2L−1)，L=1 时取端点，故 1≤B_L≤1+1/(2L−1)。先取 N 极限再取 L 极限，得到相对下界 √2，不需要关于 L 的一致渐近。\n长度上界取 h_N=x²−P_{Y_N^0}x²，v=J₀h_N。则 g−v∈U_N，v(0)=0。x↦x⁴ 是 [0,1] 的自同胚，故递增空间 Y_N^0 的并稠密。h_N/D_N 范数为 1，且最终正交于每个固定的 Y_M^0，由稠密性弱趋于零。Volterra 积分算子的核平方积分为 1/2，因而紧，推出 ‖H‖=o(D_N)，再由 v′=(x²−1)H 和零初值推出 ‖v′‖+‖v‖=o(D_N)。代回能量恒等式且 |1−x²|≤1，得到相合上界，故 ‖R_Ng‖_{2,c}∼√2 D_N∼Γ(3/4)N^{−5/4}/√(10π)。此处只对积分后的归一化残量使用强收敛，未把弱收敛误作范数收敛。\n秩一分离与无限维余项（§5）：N≥2 时，偶支在第二层扣去 a_ωg 后变换的二次项为零，常数项与四次项均已保留，奇支最低未保留项为三次。利用 (1)、(2) 分别从 m=6、3 求和，逐模态余项≤CN^{−1/4}(ω/√N)^m。实际 (K_cg)′(1)=−14/3，故 g 不属于 D(K_c²)，不能在临界高阶空间中直接作此减法；证明只在第二层相减，规避了这一真实的域障碍。对 δ≥5/2 取 σ=min(δ,3)，非仿射频率满足 λ_ω>1，故 λ_ω^{−δ}≤ω^{−2σ}。两支低频余项的算子范数平方由加权 Cauchy–Schwarz 分别控制为 CN^{−m−1/2}Σ_{ω≤b√N}ω^{2m−2σ}=O(N^{−σ})，因为指数非负、频率数为 O(√N)。无限高频用投影压缩性与谱尾直接控制为 O(N^{−δ/2})，仿射项为零。因此 R_N−(R_Ng)ℓ_N 从高阶空间到第二层的算子范数为 O(N^{−σ/2})，并未假设输出正交或要求逐点估计自动升级为算子范数估计。\n常数复算：有限复线性泛函 ℓ_N 的对偶范数平方恰为 Σ_{k≤b√N/π}|a_{kπ}|²λ_{kπ}^{−δ}，由加权正交坐标取共轭系数即可达到。通项可写成 ω^{4−2δ}(1−6/ω²)²(1+c/ω²)^{−δ−2}/4。临界时为 1/(4kπ)+O_c(k^{−3})，截断至 ⌊b√N/π⌋ 得 (log N)/(8π)+O_{b,c}(1)，没有将发散的临界全和当作有界泛函。秩一算子范数等于两因子范数之积，反三角不等式给出的 O(N^{−5/4}) 误差相对临界主项趋零；Γ(3/4)/√(10π) 再乘 1/√(8π) 即 Γ(3/4)/(4π√5)。超临界时 4−2δ<−1，全和收敛且首项非零，σ>5/2 保证余项为 o(N^{−5/4})，得到正式命题中的完整级数常数。两个极限均与 A13 的双边阶一致，未发现解析缺口。",
+  "references": {
+    "KreinA13Report": {
+      "locator": "§§2.3–2.4, 推论 1 与超临界式 (页 4–5)",
+      "path": "reports/krein-approximation-20261223/sources/A13.md",
+      "title": "《三项定量结果的发表价值》 · 隔项保留的整球误差 · 2026-12-23 未刊研究报告",
+      "url": "",
+      "usage": "在低频估计的基础上分出秩一主项, 计算两个首项常数."
+    }
+  },
+  "reviewer": "Codex.Hegel.A13-r1",
+  "schema": "mathdesk/natural-review-v1",
+  "statement": "固定 $c>0$. 在复 $L^2(-1,1;dx)$ 中取 $K_cf=-f''+cf$, 定义域为满足 $f'(1)=f'(-1)=(f(1)-f(-1))/2$ 的 $H^2(-1,1)$ 函数. 记 $\\mathcal H_c^s=D(K_c^{s/2})$, $\\|f\\|_{s,c}=\\|K_c^{s/2}f\\|_2$ ($s\\ge0$), $\\operatorname{dist}_{2,c}$ 为第二层的距离. 取 $p_0=1,p_1=x$, $p_{2m+\\epsilon}=x^{2m+\\epsilon}-\\frac m{m-1}x^{2m-2+\\epsilon}$ ($m\\ge2$ 为整数, $\\epsilon=0,1$). 对固定 $\\delta>0$, 令 $K_\\delta=\\{f\\in\\mathcal H_c^{2+\\delta}:\\|f\\|_{2+\\delta,c}\\le1\\}$. 对正整数 $N$, 记 $U_N=\\operatorname{span}\\{1,x,p_{4j},p_{4j+1}:1\\le j\\le N\\}$, $e_N(\\delta)=\\sup_{f\\in K_\\delta}\\operatorname{dist}_{2,c}(f,U_N)$.\n\n以自然对数计,\n$$\n\\lim_{N\\to\\infty}\\frac{N^{5/4}e_N(5/2)}{\\sqrt{\\log N}}=\\frac{\\Gamma(3/4)}{4\\pi\\sqrt5}.\n$$\n对每个固定 $\\delta>5/2$, 置 $a_\\omega=(3\\omega^2-\\omega^4/2)/(c+\\omega^2)$, 则\n$$\n\\lim_{N\\to\\infty}N^{5/4}e_N(\\delta)=\n\\frac{\\Gamma(3/4)}{\\sqrt{10\\pi}}\\left(\\sum_{k=1}^\\infty\\frac{|a_{k\\pi}|^2}{(c+k^2\\pi^2)^\\delta}\\right)^{1/2}.\n$$",
+  "verdict": "APPROVED"
+}

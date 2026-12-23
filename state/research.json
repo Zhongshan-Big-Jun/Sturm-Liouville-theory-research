@@ -46,6 +46,32 @@
       "map": "9a1765782beccb9c871fbb710aa2df0c8cc7ace94129549a414e1433458fcc66",
       "text": "设 $0\\le s<7/2$, $V$ 是 $\\mathcal H_c^s$ 中有限个连续线性泛函的核交. 只留下本来就属于 $V$ 的 $p_j$, 与先把每个 $p_j$ 正交投影到 $V$ 中, 是两种不同的逼近方法.\n\n**定理 3. [逐项筛选的充要条件](#claim-A3-KREIN-FINITE).** 在 $0\\le s<7/2$ 内, 留下的多项式在 $V$ 中稠密, 当且仅当 $V$ 是上一节所列连续中心迹中若干个的核交, 允许空交. 若放宽到一般闭子空间, 还要[分开比较筛选、重组和投影](#claim-CompareSelectors).\n\n**证明.** 事实上, 若筛选成功, 所得闭包有有限余维, 两支倒数和就必定都发散. 删项定理随即给出必要性. 反之, 每个生效的中心迹恰好剔除对应的一列, [余有限删项](#topic-bDeletion)即给出充分性.\n\n若允许投影, 对任意列族 $E$ 和闭子空间 $V$, 正交投影 $P_V$ 满足\n\n$$\n\\overline{\\operatorname{span}}(P_V E)=V\n\\quad\\Longleftrightarrow\\quad V\\cap E^\\perp=\\{0\\}.\n$$\n\n这是因为对 $v\\in V$ 有 $\\langle v,P_Ve\\rangle=\\langle v,e\\rangle$. [投影判据](#claim-A4)适用于任意闭子空间, 却没有回答[一般约束下如何从原族选列](#claim-A3).\n\n若还要求展开系数稳定, 可以换用[按次数分层的 Riesz 基](#claim-A10). 对任意整数 $r\\ge1$, 先用次数至多 $2r-1$ 的 Hermite 多项式匹配允许的端点数据. 余项及其前 $r-1$ 阶导数在两端全为零, 其 $r$ 阶导数对次数小于 $r$ 的多项式正交. 因此可从第 $r$ 次 Legendre 多项式起逐项积分 $r$ 次. 这一构造在所有整数阶都可用, 且对 $N\\ge2r-1$ 有\n\n$$\n\\dim(\\Pi_N\\cap\\mathcal H_c^r)=N+1-2\\lfloor r/2\\rfloor,\n$$\n\n其中 $\\Pi_N$ 是次数不超过 $N$ 的多项式空间. [这一替代基](#topic-cBasis)的稳定性来自端点数据和导数的范数等价, 不能由原族的稠密性推出."
     },
+    "3A. 稠密之后: 精度、支撑与约束": {
+      "inputs": {
+        "claim-A13": 5,
+        "claim-A13-Limit": 5,
+        "claim-A14": 5,
+        "claim-A14-Window": 5,
+        "claim-A15": 5,
+        "claim-A15-Threshold": 5,
+        "ref-KreinA13Lecture": 5,
+        "ref-KreinA13Report": 5,
+        "ref-KreinA14Lecture": 5,
+        "ref-KreinA14Report": 5,
+        "ref-KreinA15Lecture": 5,
+        "ref-KreinA15Report": 5,
+        "sym-family": 1,
+        "sym-fullSection": 5,
+        "sym-highBall": 5,
+        "sym-operator": 1,
+        "sym-supportSize": 5,
+        "topic-cModel": 5,
+        "topic-cRate": 5,
+        "topic-cSupport": 5,
+        "topic-cZeros": 5
+      },
+      "text": "在第二左定空间中, 只保留 $1,x,p_4,p_5,p_8,p_9,\\ldots$ 仍然稠密. 即使保留项越来越多, 被删去的 $p_6$ 仍能用来检验有限初段的精度. 要比较两组有限维空间, 先固定目标的正则性和量误差的范数.\n\n沿用 [$K_c$](#sym-operator) 与[原族](#sym-family). 以下 $c>0$ 固定, $\\epsilon=0,1$ 标记奇偶支, $\\delta>0$ 表示比第二层多出的光滑度. 以 [$\\mathcal K_\\delta$](#sym-highBall) 表示 $\\mathcal H_c^{2+\\delta}$ 的闭单位球, 全部误差在 $\\mathcal H_c^2$ 中计算. 记 [$E_M$](#sym-fullSection) 为原族按次数排列的前 $M$ 项的线性包. 当 $M\\ge2$ 时, 它是次数不超过 $M+1$ 的全部边界相容多项式. [共同引理](#topic-cModel)给出两个重要工具: 用谱展开算同维宽度, 在去掉仿射项后, 用保持原坐标支撑的奇偶变换算单项式距离.\n\n### 隔项保留的代价\n\n令 $U_N=\\operatorname{span}\\{1,x,p_{4j},p_{4j+1}:1\\le j\\le N\\}$. [讲义 §20.6.5](#ref-KreinA13Lecture)的[整球误差估计 A13](#claim-A13)为\n\n$$\n\\begin{aligned}\n e_N(\\delta)\n &=\\sup_{f\\in\\mathcal K_\\delta}\\operatorname{dist}_{2,c}(f,U_N)\\\\\n &\\asymp_{c,\\delta}\n \\begin{cases}\n N^{-\\delta/2},&0<\\delta<5/2,\\\\\n N^{-5/4}\\sqrt{\\log N},&\\delta=5/2,\\\\\n N^{-5/4},&\\delta>5/2 .\n \\end{cases}\n\\end{aligned}\n$$\n\n若允许任选 $2N+2$ 维空间, 最优误差恰为 $(c+(N+1)^2\\pi^2)^{-\\delta/2}$. 两个误差都趋于零, 它们的比值却趋于无穷.\n\n为什么临界点有对数? 令 $R_N$ 为到 $U_N$ 的正交投影的余项算子. 对频率不超过小常数乘 $\\sqrt N$ 的偶模态, 可以把投影余项的主项都写成 $R_N(p_6/18)$ 的倍数. 在临界阶, 按高阶范数归一化后, 这些倍数的平方和是 $(\\log N)/(8\\pi)+O(1)$, 这里固定了低频截断常数. 再求第一缺项的精确距离, [未刊报告 §§2.3–2.4](#ref-KreinA13Report)的[加强结论 A13-Limit](#claim-A13-Limit)给出\n\n$$\n \\lim_{N\\to\\infty}\\frac{N^{5/4}e_N(5/2)}{\\sqrt{\\log N}}\n   =\\frac{\\Gamma(3/4)}{4\\pi\\sqrt5}.\n$$\n\n当 $\\delta>5/2$ 时, 平方和收敛, [同一证明](#topic-cRate)给出了依赖 $c,\\delta$ 的级数常数.\n\n### 保持所有初段的换基\n\n若不删项, 改取一组 Riesz 基 $v_j$, 使前 $M$ 项对每个 $M$ 都张成 $E_M$, 则各初段的最佳逼近误差不变. 此时问的是计算一个 $v_j$ 需要多少个原成员. 记这个数为 [$\\kappa_j$](#sym-supportSize).\n\n[讲义 §20.7](#ref-KreinA14Lecture)的[A14](#claim-A14)给出 $\\kappa_M\\ge M/2-C\\sqrt M$. 同时存在一组固定的基, 在无穷多个位置上有 $\\kappa_M\\le M/2-\\gamma\\sqrt M$, 其中 $\\gamma>0$ 固定. 这项构造须使无限维换基算子有有界逆; 仅仅逐个初段可逆还不够.\n\n这样的节省能否从某处起一直维持? [报告 §3.3](#ref-KreinA14Report)的[A14-Window](#claim-A14-Window)给出否定回答. 令 $D(M)=M^{1/3}(\\log M)^{2/3}$. 常数 $C$ 只需依赖 $c$ 和基的两侧稳定界. 对每个充分大的 $M$, 存在\n\n$$\n M-CD(M)\\le j\\le M,\\qquad \\kappa_j\\ge M/2-CD(M).\n$$\n\n由于 $D(M)=o(\\sqrt M)$ 且 $j/M\\to1$, 这样的 $j$ 不可能同时节省 $\\gamma\\sqrt j$ 项. [证明](#topic-cSupport)从首项转向一个中间次数的系数泛函, 用整个初段估计它的范数.\n\n### 目标与试探函数有相同的零点\n\n固定 $0<\\alpha<1$. 在 $[-1,0]$ 上放置 $k=\\lfloor\\alpha M\\rfloor\\ge2$ 个含两端的等距节点. 令 $V_M$ 由第二层中在全部节点为零的函数组成. 两边都加约束后, 误差为\n\n$$\n b_M=\\sup_{f\\in\\mathcal K_\\delta\\cap V_M}\n      \\operatorname{dist}_{2,c}(f,E_M\\cap V_M).\n$$\n\n当 $\\alpha=1/2$ 时, 试探空间还剩 $M-k$ 维, 但误差有正下界. [讲义 §19.4.5 及习题 19.5](#ref-KreinA15Lecture)的[A15](#claim-A15)说明了原因: 只要 $\\alpha>1/\\pi$, 所有满足节点条件且次数不超过 $M+1$ 的多项式, 在右半区间某个固定点相对于一致范数都指数衰减. 因此可用右侧的一个紧支光滑函数检验误差.\n\n[报告 §4.3](#ref-KreinA15Report)的[A15-Threshold](#claim-A15-Threshold)补全了另一侧: $b_M\\to0$ 当且仅当 $0<\\alpha\\le1/\\pi$. 取 $n=M-3$. 在临界点仍有 $k-1\\le M/\\pi-1<n/\\pi$. 因此把指定零点写成余弦值时, 对应角的最小间距大于 $\\pi/n$. [构造](#topic-cZeros)把这些角嵌入扰动的 Chebyshev 网格, 再用 $(1-x^2)^2$ 补两端的相容性. 先处理一个光滑目标, 再借紧性过渡到变动的整球截面. 这一步给出收敛性, 并未给出统一误差速度.\n\n三组问题的区别在于: A13 换了试探空间, A14 保留试探空间而换坐标, A15 让试探空间和目标集同时变化. [逐项来源与复核](../reports/krein-approximation-20261223/README.md)把讲义与报告的结论分开列出."
+    },
     "4. 一根弦的高频谱": {
       "inputs": {
         "claim-B2": 2,
@@ -136,6 +162,12 @@
           "A11",
           "A3-KREIN-FINITE",
           "A10",
+          "A13",
+          "A13-Limit",
+          "A14",
+          "A14-Window",
+          "A15",
+          "A15-Threshold",
           "B2",
           "B1",
           "Well",
@@ -160,9 +192,9 @@
         "claim-B4-switch": 2,
         "claim-Index": 3,
         "claim-Scope": 3,
-        "topic-zTexts": 3
+        "topic-zTexts": 5
       },
-      "text": "删去无穷多个多项式以后, 其余各项还能逼近哪些函数? 对一根两端固定的弦, 怎样分配有上下界的密度, 才能使相邻两个特征值的比值或间距达到最大?\n\n这两个问题都要从边界条件出发. 在逼近问题中, 端点条件决定哪些多项式可以使用. 在弦的问题中, 两个相邻模态的零点决定密度应当在哪里切换. 本文所说的谱隙是**特征值之差**, 即角频率平方之差.\n\n**主要结论.** 在原多项式族全体可用的阶数范围内, [任意删项后的余维](#claim-A11)由两个级数与至多三个中心迹决定. 对弦而言, [第一谱隙的两个极值](#claim-B4)都只由一种密度取得. 更高阶的极值密度恰有[两倍于指标的跳点](#claim-B4-switch), 但跳点个数还不能决定它们的位置.\n\n各稿采用的版本见[手稿导读](#topic-zTexts), 已形式化的范围见[核验清单](../formal/README.md). 当前问题以[问题地图](../problems/README.md)为准, 历史研究图只供追溯."
+      "text": "删去无穷多个多项式以后, 其余各项还能逼近哪些函数? 对一根两端固定的弦, 怎样分配有上下界的密度, 才能使相邻两个特征值的比值或间距达到最大?\n\n这两个问题都要从边界条件出发. 在逼近问题中, 端点条件决定哪些多项式可以使用. 在弦的问题中, 两个相邻模态的零点决定密度应当在哪里切换. 本文所说的谱隙是**特征值之差**, 即角频率平方之差.\n\n**主要结论.** 在原多项式族全体可用的阶数范围内, [任意删项后的余维](#claim-A11)由两个级数与至多三个中心迹决定. 对弦而言, [第一谱隙的两个极值](#claim-B4)都只由一种密度取得. 更高阶的极值密度恰有[两倍于指标的跳点](#claim-B4-switch), 但跳点个数还不能决定它们的位置.\n\n**[现行问题地图: A13–A15 与原有编号](../problems/map.md).** 三个定量问题见下文第 3A 节. 先前 42 稿采用的版本见[手稿导读](#topic-zTexts), 已形式化的范围见[核验清单](../formal/README.md). 页首的旧问题表和研究图按各自日期读取."
     }
   },
   "frontier": [
@@ -185,6 +217,10 @@
     {
       "date": "2026-12-21T02:42:54.997115+00:00",
       "key": "6c334d1786274836aa0935d12c456b7e"
+    },
+    {
+      "date": "2026-12-23T09:14:01.750277+00:00",
+      "key": "5ad5216d10cb4fb6ab1d4ab7d6cc7c70"
     }
   ],
   "main": [
@@ -192,6 +228,12 @@
     "A11",
     "A3-KREIN-FINITE",
     "A10",
+    "A13",
+    "A13-Limit",
+    "A14",
+    "A14-Window",
+    "A15",
+    "A15-Threshold",
     "B2",
     "B1",
     "Well",
@@ -467,6 +509,360 @@
           ],
           "text": "设 $0\\le s<7/2$. 对每个余有限 $N\\subset\\mathcal D$, 保留族的闭线性包是缺失连续中心迹的核交, 余维为缺失连续迹的个数. 对应于指标 $0,1,4$ 的连续中心迹依次为 $f(0), f'(0), f''(0)$, 分别只在 $s>1/2,3/2,5/2$ 时计入.\n\n固定 $c>0$, 在 $(-1,1)$ 上取 $K_cf=-f''+cf$, 定义域为满足 $f'(\\pm1)=(f(1)-f(-1))/2$ 的 $H^2$ 函数. 写 $\\mathcal H_c^s=D(K_c^{s/2})$, $\\mathcal D=\\{0,1,4,5,\\ldots\\}$. 令 $p_0=1,p_1=x$, 当 $m\\ge2,\\epsilon=0,1$ 时 $p_{2m+\\epsilon}=x^{2m+\\epsilon}-\\frac m{m-1}x^{2m-2+\\epsilon}$.",
           "title": "余有限删项的余维等于缺失的连续中心迹数"
+        }
+      }
+    },
+    "claim-A13": {
+      "revision": 5,
+      "value": {
+        "corrections": [],
+        "files": {
+          "reports/krein-approximation-20261223/sources/A13.md": "8b33aa5a1f3e1f16f93ade8f7022b46d3a7fd7bab7a2e01e3004f102064c9516",
+          "results/krein-approximation/A13.md": "1880bfd9eb9eee5aa095e0a06cf0df15c0980666e3d88996695e6f47f9a6157a",
+          "results/krein-approximation/model.md": "59b288db4e6898da9781c3b618310210361e4e6bb903995a1a77f4d05bad4e18"
+        },
+        "item": {
+          "author_ids": [
+            "Astra.BVE.Krein.20261223"
+          ],
+          "binding": {
+            "content": "cfab7b89999e8d837f683b00e40595e94522735ebe4fff333048f281baffb165",
+            "parents": {},
+            "version": 2
+          },
+          "files": [
+            {
+              "locator": "§§1–3, 定理 1; (1)–(5)",
+              "path": "results/krein-approximation/A13.md",
+              "role": "proof",
+              "sha256": "1880bfd9eb9eee5aa095e0a06cf0df15c0980666e3d88996695e6f47f9a6157a"
+            },
+            {
+              "locator": "§§1–5, 特别是谱序与内区间估计",
+              "path": "results/krein-approximation/model.md",
+              "role": "proof",
+              "sha256": "59b288db4e6898da9781c3b618310210361e4e6bb903995a1a77f4d05bad4e18"
+            },
+            {
+              "locator": "讲义: §20.6.5, 引理 20.6、命题 20.2 (PDF 230–233)",
+              "path": "reports/krein-approximation-20261223/sources/A13.md",
+              "role": "source",
+              "sha256": "8b33aa5a1f3e1f16f93ade8f7022b46d3a7fd7bab7a2e01e3004f102064c9516"
+            },
+            {
+              "locator": "reason · 完整解析核对; inputs · 原件版本; citations · 对照原文",
+              "path": "reports/krein-approximation-20261223/reviews/A13.json",
+              "role": "review",
+              "sha256": "78d857da7767c646f999240f58d05caccc02367d71337475c5622fbabc6caaee"
+            }
+          ],
+          "id": "A13",
+          "kind": "result",
+          "links": [
+            {
+              "id": "A11",
+              "type": "related"
+            },
+            {
+              "id": "A-SparseExamples",
+              "type": "related"
+            }
+          ],
+          "needs": [],
+          "purpose": "固定目标的误差只能给出一侧估计. 此处对整球同时取上确界, 并用同一线性泛函合并一批余弦方向.",
+          "text": "固定 $c>0$. 在复 $L^2(-1,1;dx)$ 中取 $K_cf=-f''+cf$, 定义域为满足 $f'(1)=f'(-1)=(f(1)-f(-1))/2$ 的 $H^2(-1,1)$ 函数. 记 $\\mathcal H_c^s=D(K_c^{s/2})$, $\\|f\\|_{s,c}=\\|K_c^{s/2}f\\|_2$ ($s\\ge0$), $\\operatorname{dist}_{2,c}$ 为第二层的距离. 取 $p_0=1,p_1=x$, $p_{2m+\\epsilon}=x^{2m+\\epsilon}-\\frac m{m-1}x^{2m-2+\\epsilon}$ ($m\\ge2$ 为整数, $\\epsilon=0,1$). 对固定 $\\delta>0$, 令 $K_\\delta=\\{f\\in\\mathcal H_c^{2+\\delta}:\\|f\\|_{2+\\delta,c}\\le1\\}$. 对正整数 $N$, 记 $U_N=\\operatorname{span}\\{1,x,p_{4j},p_{4j+1}:1\\le j\\le N\\}$, $e_N(\\delta)=\\sup_{f\\in K_\\delta}\\operatorname{dist}_{2,c}(f,U_N)$.\n\n当 $N\\to\\infty$ 时,\n$$\ne_N(\\delta)\\asymp_{c,\\delta}\\begin{cases}\nN^{-\\delta/2},&0<\\delta<5/2,\\\\\nN^{-5/4}\\sqrt{\\log N},&\\delta=5/2,\\\\\nN^{-5/4},&\\delta>5/2.\n\\end{cases}\n$$\n相同维数 $2N+2$ 的 Kolmogorov 宽度为 $(c+(N+1)^2\\pi^2)^{-\\delta/2}$. 对每个固定的 $\\delta>0$, 两者之比趋于无穷.",
+          "title": "隔项保留在临界光滑度多出根号对数"
+        }
+      }
+    },
+    "claim-A13-Limit": {
+      "revision": 5,
+      "value": {
+        "corrections": [],
+        "files": {
+          "reports/krein-approximation-20261223/sources/A13.md": "8b33aa5a1f3e1f16f93ade8f7022b46d3a7fd7bab7a2e01e3004f102064c9516",
+          "results/krein-approximation/A13.md": "1880bfd9eb9eee5aa095e0a06cf0df15c0980666e3d88996695e6f47f9a6157a",
+          "results/krein-approximation/model.md": "59b288db4e6898da9781c3b618310210361e4e6bb903995a1a77f4d05bad4e18"
+        },
+        "item": {
+          "author_ids": [
+            "Astra.BVE.Krein.20261223"
+          ],
+          "binding": {
+            "content": "49faf32b1a4009dc4d922129beaccc28a785cd7d26a4fdc850f39f06d5715574",
+            "parents": {},
+            "version": 2
+          },
+          "files": [
+            {
+              "locator": "§§1–2, (5) 与 §§4–5, 定理 2",
+              "path": "results/krein-approximation/A13.md",
+              "role": "proof",
+              "sha256": "1880bfd9eb9eee5aa095e0a06cf0df15c0980666e3d88996695e6f47f9a6157a"
+            },
+            {
+              "locator": "§§1–5, 特别是偶支右逆与幂距离",
+              "path": "results/krein-approximation/model.md",
+              "role": "proof",
+              "sha256": "59b288db4e6898da9781c3b618310210361e4e6bb903995a1a77f4d05bad4e18"
+            },
+            {
+              "locator": "研究报告: §§2.3–2.4, 推论 1 与超临界式 (页 4–5)",
+              "path": "reports/krein-approximation-20261223/sources/A13.md",
+              "role": "source",
+              "sha256": "8b33aa5a1f3e1f16f93ade8f7022b46d3a7fd7bab7a2e01e3004f102064c9516"
+            },
+            {
+              "locator": "reason · 完整解析核对; inputs · 原件版本; citations · 对照原文",
+              "path": "reports/krein-approximation-20261223/reviews/A13-Limit.json",
+              "role": "review",
+              "sha256": "6258adc17faac592caa70d8b1222cc25ed5dd9f5121015224713a77800acc64a"
+            }
+          ],
+          "id": "A13-Limit",
+          "kind": "result",
+          "links": [
+            {
+              "id": "A13",
+              "type": "part"
+            }
+          ],
+          "needs": [],
+          "purpose": "目标球和误差范数使用相同的正移位. 临界常数与移位无关, 超临界常数由偶频率的收敛级数给出.",
+          "text": "固定 $c>0$. 在复 $L^2(-1,1;dx)$ 中取 $K_cf=-f''+cf$, 定义域为满足 $f'(1)=f'(-1)=(f(1)-f(-1))/2$ 的 $H^2(-1,1)$ 函数. 记 $\\mathcal H_c^s=D(K_c^{s/2})$, $\\|f\\|_{s,c}=\\|K_c^{s/2}f\\|_2$ ($s\\ge0$), $\\operatorname{dist}_{2,c}$ 为第二层的距离. 取 $p_0=1,p_1=x$, $p_{2m+\\epsilon}=x^{2m+\\epsilon}-\\frac m{m-1}x^{2m-2+\\epsilon}$ ($m\\ge2$ 为整数, $\\epsilon=0,1$). 对固定 $\\delta>0$, 令 $K_\\delta=\\{f\\in\\mathcal H_c^{2+\\delta}:\\|f\\|_{2+\\delta,c}\\le1\\}$. 对正整数 $N$, 记 $U_N=\\operatorname{span}\\{1,x,p_{4j},p_{4j+1}:1\\le j\\le N\\}$, $e_N(\\delta)=\\sup_{f\\in K_\\delta}\\operatorname{dist}_{2,c}(f,U_N)$.\n\n以自然对数计,\n$$\n\\lim_{N\\to\\infty}\\frac{N^{5/4}e_N(5/2)}{\\sqrt{\\log N}}=\\frac{\\Gamma(3/4)}{4\\pi\\sqrt5}.\n$$\n对每个固定 $\\delta>5/2$, 置 $a_\\omega=(3\\omega^2-\\omega^4/2)/(c+\\omega^2)$, 则\n$$\n\\lim_{N\\to\\infty}N^{5/4}e_N(\\delta)=\n\\frac{\\Gamma(3/4)}{\\sqrt{10\\pi}}\\left(\\sum_{k=1}^\\infty\\frac{|a_{k\\pi}|^2}{(c+k^2\\pi^2)^\\delta}\\right)^{1/2}.\n$$",
+          "title": "临界与超临界整球误差的首项常数"
+        }
+      }
+    },
+    "claim-A14": {
+      "revision": 5,
+      "value": {
+        "corrections": [],
+        "files": {
+          "reports/krein-approximation-20261223/sources/A14.md": "f811100f9a535a404e26fa147ae6bec8005777c4f1cb9f5f979e204eea6e167e",
+          "results/krein-approximation/A14.md": "1b0352c95e7ed3d6644e14070fe10a093037462408fff62e0fe9e71b97de3296",
+          "results/krein-approximation/model.md": "59b288db4e6898da9781c3b618310210361e4e6bb903995a1a77f4d05bad4e18"
+        },
+        "item": {
+          "author_ids": [
+            "Astra.BVE.Krein.20261223"
+          ],
+          "binding": {
+            "content": "0987eb697917597a7db154910d4bd04d2239aa96d7d52e0992777be9189c99d5",
+            "parents": {},
+            "version": 2
+          },
+          "files": [
+            {
+              "locator": "§§1–4, 定理 1 的下界与构造",
+              "path": "results/krein-approximation/A14.md",
+              "role": "proof",
+              "sha256": "1b0352c95e7ed3d6644e14070fe10a093037462408fff62e0fe9e71b97de3296"
+            },
+            {
+              "locator": "§§1, 3–5, 特别是原点数据及幂距离",
+              "path": "results/krein-approximation/model.md",
+              "role": "proof",
+              "sha256": "59b288db4e6898da9781c3b618310210361e4e6bb903995a1a77f4d05bad4e18"
+            },
+            {
+              "locator": "讲义: §20.7, 引理 20.7、定理 20.7–20.8 (PDF 233–237)",
+              "path": "reports/krein-approximation-20261223/sources/A14.md",
+              "role": "source",
+              "sha256": "f811100f9a535a404e26fa147ae6bec8005777c4f1cb9f5f979e204eea6e167e"
+            },
+            {
+              "locator": "reason · 完整解析核对; inputs · 原件版本; citations · 对照原文",
+              "path": "reports/krein-approximation-20261223/reviews/A14.json",
+              "role": "review",
+              "sha256": "6bd354059375f6ee932e0097c7b1b403f038cf21f31d2d75cadb9c5e0afe9dd7"
+            }
+          ],
+          "id": "A14",
+          "kind": "result",
+          "links": [
+            {
+              "id": "A10",
+              "type": "related"
+            }
+          ],
+          "needs": [],
+          "purpose": "计数是在原稀疏族中进行. 保持每一初段且所有替换同时稳定, 比为每个维数单独选一个稀疏向量要求更强.",
+          "text": "固定 $c>0$. 在复 $L^2(-1,1;dx)$ 中取 $K_cf=-f''+cf$, 定义域为满足 $f'(1)=f'(-1)=(f(1)-f(-1))/2$ 的 $H^2(-1,1)$ 函数. 记 $\\mathcal H_c^s=D(K_c^{s/2})$, $\\|f\\|_{s,c}=\\|K_c^{s/2}f\\|_2$ ($s\\ge0$), $\\operatorname{dist}_{2,c}$ 为第二层的距离. 取 $p_0=1,p_1=x$, $p_{2m+\\epsilon}=x^{2m+\\epsilon}-\\frac m{m-1}x^{2m-2+\\epsilon}$ ($m\\ge2$ 为整数, $\\epsilon=0,1$). 令 $E_M$ 为按次数递增的前 $M$ 项的线性包. 对 $\\mathcal H_c^2$ 中的序列 $(v_j)_{j\\ge1}$, 要求每个正整数 $M$ 都有 $\\operatorname{span}(v_1,\\ldots,v_M)=E_M$, 且存在与 $M$ 无关的常数 $0<a\\le b<\\infty$, 对任意复系数都满足 $a\\sum_{j=1}^M|z_j|^2\\le\\|\\sum_{j=1}^M z_jv_j\\|_{2,c}^2\\le b\\sum_{j=1}^M|z_j|^2$. 记 $\\kappa_j$ 为 $v_j$ 用原族 $p_0,p_1,p_4,p_5,\\ldots$ 唯一有限表示的非零项数.\n\n对每组上述基, 存在只依赖 $a,b,c$ 的 $C>0$, 使所有充分大的 $M$ 都满足 $\\kappa_M\\ge M/2-C\\sqrt M$. 反之, 每个固定 $c>0$ 都存在一组满足上述条件的 Riesz 基、常数 $\\gamma>0$ 和严格递增的整数列 $M_i\\to\\infty$, 使 $\\kappa_{M_i}\\le M_i/2-\\gamma\\sqrt{M_i}$ 对所有 $i$ 成立.",
+          "title": "保持全部初段的稳定换基至多省平方根阶项"
+        }
+      }
+    },
+    "claim-A14-Window": {
+      "revision": 5,
+      "value": {
+        "corrections": [],
+        "files": {
+          "reports/krein-approximation-20261223/sources/A14.md": "f811100f9a535a404e26fa147ae6bec8005777c4f1cb9f5f979e204eea6e167e",
+          "results/krein-approximation/A14.md": "1b0352c95e7ed3d6644e14070fe10a093037462408fff62e0fe9e71b97de3296",
+          "results/krein-approximation/model.md": "59b288db4e6898da9781c3b618310210361e4e6bb903995a1a77f4d05bad4e18"
+        },
+        "item": {
+          "author_ids": [
+            "Astra.BVE.Krein.20261223"
+          ],
+          "binding": {
+            "content": "682031224f3bc728ef8fcb105ceb1228f7003deed4ba087f4e89facc76be3370",
+            "parents": {
+              "A14": "0987eb697917597a7db154910d4bd04d2239aa96d7d52e0992777be9189c99d5"
+            },
+            "version": 2
+          },
+          "files": [
+            {
+              "locator": "§§1, 4–5, 定理 2 及其与定理 1 的合并",
+              "path": "results/krein-approximation/A14.md",
+              "role": "proof",
+              "sha256": "1b0352c95e7ed3d6644e14070fe10a093037462408fff62e0fe9e71b97de3296"
+            },
+            {
+              "locator": "§§1, 3–5, 特别是支撑与局部估计",
+              "path": "results/krein-approximation/model.md",
+              "role": "proof",
+              "sha256": "59b288db4e6898da9781c3b618310210361e4e6bb903995a1a77f4d05bad4e18"
+            },
+            {
+              "locator": "研究报告: §3.3, 推论 2 (页 7)",
+              "path": "reports/krein-approximation-20261223/sources/A14.md",
+              "role": "source",
+              "sha256": "f811100f9a535a404e26fa147ae6bec8005777c4f1cb9f5f979e204eea6e167e"
+            },
+            {
+              "locator": "reason · 完整解析核对; inputs · 原件版本; citations · 对照原文",
+              "path": "reports/krein-approximation-20261223/reviews/A14-Window.json",
+              "role": "review",
+              "sha256": "e29a62b03d1f85258faf92e45cbbdd3ddb01597a90ea016e909906a25c6e96ed"
+            }
+          ],
+          "id": "A14-Window",
+          "kind": "result",
+          "needs": [
+            "A14"
+          ],
+          "purpose": "末段内的见证下标可以随 M 变化. 末段估计本身由中间次数的系数泛函得到, 无穷子列的存在性取自 A14.",
+          "text": "固定 $c>0$. 在复 $L^2(-1,1;dx)$ 中取 $K_cf=-f''+cf$, 定义域为满足 $f'(1)=f'(-1)=(f(1)-f(-1))/2$ 的 $H^2(-1,1)$ 函数. 记 $\\mathcal H_c^s=D(K_c^{s/2})$, $\\|f\\|_{s,c}=\\|K_c^{s/2}f\\|_2$ ($s\\ge0$), $\\operatorname{dist}_{2,c}$ 为第二层的距离. 取 $p_0=1,p_1=x$, $p_{2m+\\epsilon}=x^{2m+\\epsilon}-\\frac m{m-1}x^{2m-2+\\epsilon}$ ($m\\ge2$ 为整数, $\\epsilon=0,1$). 令 $E_M$ 为按次数递增的前 $M$ 项的线性包. 对 $\\mathcal H_c^2$ 中的序列 $(v_j)_{j\\ge1}$, 要求每个正整数 $M$ 都有 $\\operatorname{span}(v_1,\\ldots,v_M)=E_M$, 且存在与 $M$ 无关的常数 $0<a\\le b<\\infty$, 对任意复系数都满足 $a\\sum_{j=1}^M|z_j|^2\\le\\|\\sum_{j=1}^M z_jv_j\\|_{2,c}^2\\le b\\sum_{j=1}^M|z_j|^2$. 记 $\\kappa_j$ 为 $v_j$ 用原族 $p_0,p_1,p_4,p_5,\\ldots$ 唯一有限表示的非零项数.\n\n令 $D(M)=M^{1/3}(\\log M)^{2/3}$. 对任意上述基, 存在 $C=C(a,b,c)>0$, 使每个充分大的 $M$ 都有整数 $j\\in[M-CD(M),M]$ 满足 $\\kappa_j\\ge M/2-CD(M)$. 所以对每个固定的 $c>0$, 节省至少 $\\gamma\\sqrt j$ 项 (相对 $j/2$, $\\gamma>0$ 固定) 可以由同一组基在无穷多个位置实现, 却没有任何这样的基能在所有充分大的 $j$ 上实现.",
+          "title": "平方根阶的节省不能从某处起逐项实现"
+        }
+      }
+    },
+    "claim-A15": {
+      "revision": 5,
+      "value": {
+        "corrections": [],
+        "files": {
+          "reports/krein-approximation-20261223/sources/A15.md": "ebfb70044409d182fd7bcbdd143f9b1c5ee65f23bff82a93876b60a77527dbc5",
+          "results/krein-approximation/A15.md": "ae321dbe8f04616e0f18456cf82dc186da30eb703329a4e88f1eef1a1c136c47",
+          "results/krein-approximation/model.md": "59b288db4e6898da9781c3b618310210361e4e6bb903995a1a77f4d05bad4e18"
+        },
+        "item": {
+          "author_ids": [
+            "Astra.BVE.Krein.20261223"
+          ],
+          "binding": {
+            "content": "03d91748bba8b40a6e526a3d12f339466f50f4dec897a521d700519fb6cbfe1b",
+            "parents": {},
+            "version": 2
+          },
+          "files": [
+            {
+              "locator": "§§1–3, 定理 1 及半数节点的维数",
+              "path": "results/krein-approximation/A15.md",
+              "role": "proof",
+              "sha256": "ae321dbe8f04616e0f18456cf82dc186da30eb703329a4e88f1eef1a1c136c47"
+            },
+            {
+              "locator": "§§1–3, 特别是连续点值和有限初段",
+              "path": "results/krein-approximation/model.md",
+              "role": "proof",
+              "sha256": "59b288db4e6898da9781c3b618310210361e4e6bb903995a1a77f4d05bad4e18"
+            },
+            {
+              "locator": "讲义: §19.4.5, 定理 19.3, 习题 19.5 与解答 (PDF 212–216, 262)",
+              "path": "reports/krein-approximation-20261223/sources/A15.md",
+              "role": "source",
+              "sha256": "ebfb70044409d182fd7bcbdd143f9b1c5ee65f23bff82a93876b60a77527dbc5"
+            },
+            {
+              "locator": "reason · 完整解析核对; inputs · 原件版本; citations · 对照原文",
+              "path": "reports/krein-approximation-20261223/reviews/A15.json",
+              "role": "review",
+              "sha256": "ac0cd009741e022fdc81536754f176f74c69c707070b7b8c7ab21fa9a6688f53"
+            }
+          ],
+          "id": "A15",
+          "kind": "result",
+          "links": [
+            {
+              "id": "A3-KREIN-FINITE",
+              "type": "related"
+            }
+          ],
+          "needs": [],
+          "purpose": "节点只在左侧. 检验点固定在没有节点的右侧, 估计同时控制全部允许的试探多项式.",
+          "text": "固定 $c>0$. 在复 $L^2(-1,1;dx)$ 中取 $K_cf=-f''+cf$, 定义域为满足 $f'(1)=f'(-1)=(f(1)-f(-1))/2$ 的 $H^2(-1,1)$ 函数. 记 $\\mathcal H_c^s=D(K_c^{s/2})$, $\\|f\\|_{s,c}=\\|K_c^{s/2}f\\|_2$ ($s\\ge0$), $\\operatorname{dist}_{2,c}$ 为第二层的距离. 对固定 $\\delta>0$, 令 $K_\\delta=\\{f\\in\\mathcal H_c^{2+\\delta}:\\|f\\|_{2+\\delta,c}\\le1\\}$. 设 $0<\\alpha<1$ 固定, $M$ 为正整数, $k=\\lfloor\\alpha M\\rfloor\\ge2$, $x_i=-1+(i-1)/(k-1)$ ($1\\le i\\le k$). 令 $V_M=\\{f\\in\\mathcal H_c^2:f(x_i)=0,\\ 1\\le i\\le k\\}$, $E_M$ 为 $\\mathcal H_c^2$ 中次数不超过 $M+1$ 的全体多项式. 记 $b_M=\\sup_{f\\in K_\\delta\\cap V_M}\\operatorname{dist}_{2,c}(f,E_M\\cap V_M)$.\n\n若 $1/\\pi<\\alpha<1$, 则存在固定 $x_*\\in(0,1)$ 与 $\\eta>0$, 对所有充分大的 $M$ 及每个次数不超过 $M+1$ 且在全部 $x_i$ 为零的多项式 $q$, 有 $|q(x_*)|\\le e^{-\\eta M}\\|q\\|_{\\infty,[-1,1]}$. 从而 $b_M\\asymp_{c,\\delta,\\alpha}1$. 特别地, $\\alpha=1/2$ 时对每个 $M\\ge4$, 有 $\\dim(E_M\\cap V_M)=M-k$.",
+          "title": "左半区间的稠密零点使右侧出现逼近障碍"
+        }
+      }
+    },
+    "claim-A15-Threshold": {
+      "revision": 5,
+      "value": {
+        "corrections": [],
+        "files": {
+          "reports/krein-approximation-20261223/sources/A15.md": "ebfb70044409d182fd7bcbdd143f9b1c5ee65f23bff82a93876b60a77527dbc5",
+          "results/krein-approximation/A15.md": "ae321dbe8f04616e0f18456cf82dc186da30eb703329a4e88f1eef1a1c136c47",
+          "results/krein-approximation/model.md": "59b288db4e6898da9781c3b618310210361e4e6bb903995a1a77f4d05bad4e18"
+        },
+        "item": {
+          "author_ids": [
+            "Astra.BVE.Krein.20261223"
+          ],
+          "binding": {
+            "content": "642ddc216f3e4a3a8abe0c33e2891437da013b93d0651fde34216e84eeb888ed",
+            "parents": {
+              "A15": "03d91748bba8b40a6e526a3d12f339466f50f4dec897a521d700519fb6cbfe1b"
+            },
+            "version": 2
+          },
+          "files": [
+            {
+              "locator": "§§1–5, 定理 2 和超临界一侧",
+              "path": "results/krein-approximation/A15.md",
+              "role": "proof",
+              "sha256": "ae321dbe8f04616e0f18456cf82dc186da30eb703329a4e88f1eef1a1c136c47"
+            },
+            {
+              "locator": "§§1–3, 特别是紧嵌入与多项式空间",
+              "path": "results/krein-approximation/model.md",
+              "role": "proof",
+              "sha256": "59b288db4e6898da9781c3b618310210361e4e6bb903995a1a77f4d05bad4e18"
+            },
+            {
+              "locator": "研究报告: §4.3, 推论 3 (页 9)",
+              "path": "reports/krein-approximation-20261223/sources/A15.md",
+              "role": "source",
+              "sha256": "ebfb70044409d182fd7bcbdd143f9b1c5ee65f23bff82a93876b60a77527dbc5"
+            },
+            {
+              "locator": "reason · 完整解析核对; inputs · 原件版本; citations · 对照原文",
+              "path": "reports/krein-approximation-20261223/reviews/A15-Threshold.json",
+              "role": "review",
+              "sha256": "01d9cfd3efd01b792e7c86bff3d032e36fef8fd1fc4f751abff7004b1d1513ec"
+            }
+          ],
+          "id": "A15-Threshold",
+          "kind": "result",
+          "needs": [
+            "A15"
+          ],
+          "purpose": "在同样的零点和次数限制下补齐收敛方向, 包括取整后的临界网格. 这里判定是否收敛, 不给出收敛侧的最优速度.",
+          "text": "固定 $c>0$. 在复 $L^2(-1,1;dx)$ 中取 $K_cf=-f''+cf$, 定义域为满足 $f'(1)=f'(-1)=(f(1)-f(-1))/2$ 的 $H^2(-1,1)$ 函数. 记 $\\mathcal H_c^s=D(K_c^{s/2})$, $\\|f\\|_{s,c}=\\|K_c^{s/2}f\\|_2$ ($s\\ge0$), $\\operatorname{dist}_{2,c}$ 为第二层的距离. 对固定 $\\delta>0$, 令 $K_\\delta=\\{f\\in\\mathcal H_c^{2+\\delta}:\\|f\\|_{2+\\delta,c}\\le1\\}$. 设 $0<\\alpha<1$ 固定, $M$ 为正整数, $k=\\lfloor\\alpha M\\rfloor\\ge2$, $x_i=-1+(i-1)/(k-1)$ ($1\\le i\\le k$). 令 $V_M=\\{f\\in\\mathcal H_c^2:f(x_i)=0,\\ 1\\le i\\le k\\}$, $E_M$ 为 $\\mathcal H_c^2$ 中次数不超过 $M+1$ 的全体多项式. 记 $b_M=\\sup_{f\\in K_\\delta\\cap V_M}\\operatorname{dist}_{2,c}(f,E_M\\cap V_M)$.\n\n对 $M\\to\\infty$ 有\n$$\n b_M\\longrightarrow0\\quad(0<\\alpha\\le1/\\pi),\\qquad\n b_M\\asymp_{c,\\delta,\\alpha}1\\quad(1/\\pi<\\alpha<1).\n$$\n因此误差趋于零当且仅当 $\\alpha\\le1/\\pi$.",
+          "title": "左半区间等距采样的临界点属于收敛侧"
         }
       }
     },
@@ -2745,6 +3141,147 @@
         }
       }
     },
+    "ref-KreinA13Lecture": {
+      "revision": 5,
+      "value": {
+        "corrections": [],
+        "files": {
+          "reports/krein-approximation-20261223/sources/A13.md": "8b33aa5a1f3e1f16f93ade8f7022b46d3a7fd7bab7a2e01e3004f102064c9516"
+        },
+        "item": {
+          "claims": [
+            "A13"
+          ],
+          "depends": [
+            "A13"
+          ],
+          "impact": "给出整球误差的三段估计及其低频证明.",
+          "locator": "§20.6.5, 引理 20.6、命题 20.2 (PDF 230–233)",
+          "path": "reports/krein-approximation-20261223/sources/A13.md",
+          "status": "used",
+          "title": "《Sturm–Liouville 谱理论与左定空间》 · 隔项保留的整球误差",
+          "url": "https://github.com/xsoc1/sl-spectral-theory-lecture-notes/blob/213bdb20bc5c2376efe8e2073871de113831bf21/chapters/20_higher_structure.tex#L576-L737",
+          "version": "2026-12-23 v1.0.1, 213bdb2"
+        }
+      }
+    },
+    "ref-KreinA13Report": {
+      "revision": 5,
+      "value": {
+        "corrections": [],
+        "files": {
+          "reports/krein-approximation-20261223/sources/A13.md": "8b33aa5a1f3e1f16f93ade8f7022b46d3a7fd7bab7a2e01e3004f102064c9516"
+        },
+        "item": {
+          "claims": [
+            "A13-Limit"
+          ],
+          "depends": [
+            "A13-Limit"
+          ],
+          "impact": "在低频估计的基础上分出秩一主项, 计算两个首项常数.",
+          "locator": "§§2.3–2.4, 推论 1 与超临界式 (页 4–5)",
+          "path": "reports/krein-approximation-20261223/sources/A13.md",
+          "status": "used",
+          "title": "《三项定量结果的发表价值》 · 隔项保留的整球误差",
+          "version": "2026-12-23 未刊研究报告"
+        }
+      }
+    },
+    "ref-KreinA14Lecture": {
+      "revision": 5,
+      "value": {
+        "corrections": [],
+        "files": {
+          "reports/krein-approximation-20261223/sources/A14.md": "f811100f9a535a404e26fa147ae6bec8005777c4f1cb9f5f979e204eea6e167e"
+        },
+        "item": {
+          "claims": [
+            "A14"
+          ],
+          "depends": [
+            "A14"
+          ],
+          "impact": "给出所有初段的支撑下界和同一组基上的无穷子列构造.",
+          "locator": "§20.7, 引理 20.7、定理 20.7–20.8 (PDF 233–237)",
+          "path": "reports/krein-approximation-20261223/sources/A14.md",
+          "status": "used",
+          "title": "《Sturm–Liouville 谱理论与左定空间》 · 保初段的稳定换基",
+          "url": "https://github.com/xsoc1/sl-spectral-theory-lecture-notes/blob/213bdb20bc5c2376efe8e2073871de113831bf21/chapters/20_higher_structure.tex#L739-L957",
+          "version": "2026-12-23 v1.0.1, 213bdb2"
+        }
+      }
+    },
+    "ref-KreinA14Report": {
+      "revision": 5,
+      "value": {
+        "corrections": [],
+        "files": {
+          "reports/krein-approximation-20261223/sources/A14.md": "f811100f9a535a404e26fa147ae6bec8005777c4f1cb9f5f979e204eea6e167e"
+        },
+        "item": {
+          "claims": [
+            "A14-Window"
+          ],
+          "depends": [
+            "A14-Window"
+          ],
+          "impact": "用中间系数泛函在每个足够长的初段末尾定位一列, 排除最终逐项节省.",
+          "locator": "§3.3, 推论 2 (页 7)",
+          "path": "reports/krein-approximation-20261223/sources/A14.md",
+          "status": "used",
+          "title": "《三项定量结果的发表价值》 · 保初段的稳定换基",
+          "version": "2026-12-23 未刊研究报告"
+        }
+      }
+    },
+    "ref-KreinA15Lecture": {
+      "revision": 5,
+      "value": {
+        "corrections": [],
+        "files": {
+          "reports/krein-approximation-20261223/sources/A15.md": "ebfb70044409d182fd7bcbdd143f9b1c5ee65f23bff82a93876b60a77527dbc5"
+        },
+        "item": {
+          "claims": [
+            "A15"
+          ],
+          "depends": [
+            "A15"
+          ],
+          "impact": "给出左半区间采样的指数障碍, 只处理严格大于分界值的一侧.",
+          "locator": "§19.4.5, 定理 19.3, 习题 19.5 与解答 (PDF 212–216, 262)",
+          "path": "reports/krein-approximation-20261223/sources/A15.md",
+          "status": "used",
+          "title": "《Sturm–Liouville 谱理论与左定空间》 · 左半区间采样的密度分界",
+          "url": "https://github.com/xsoc1/sl-spectral-theory-lecture-notes/blob/213bdb20bc5c2376efe8e2073871de113831bf21/chapters/19_widths.tex#L364-L509",
+          "version": "2026-12-23 v1.0.1, 213bdb2"
+        }
+      }
+    },
+    "ref-KreinA15Report": {
+      "revision": 5,
+      "value": {
+        "corrections": [],
+        "files": {
+          "reports/krein-approximation-20261223/sources/A15.md": "ebfb70044409d182fd7bcbdd143f9b1c5ee65f23bff82a93876b60a77527dbc5"
+        },
+        "item": {
+          "claims": [
+            "A15-Threshold"
+          ],
+          "depends": [
+            "A15-Threshold"
+          ],
+          "impact": "以扰动的 Chebyshev 网格补齐收敛侧, 包含临界点.",
+          "locator": "§4.3, 推论 3 (页 9)",
+          "path": "reports/krein-approximation-20261223/sources/A15.md",
+          "status": "used",
+          "title": "《三项定量结果的发表价值》 · 左半区间采样的密度分界",
+          "version": "2026-12-23 未刊研究报告"
+        }
+      }
+    },
     "ref-mahar": {
       "revision": 2,
       "value": {
@@ -2897,6 +3434,28 @@
         }
       }
     },
+    "sym-fullSection": {
+      "revision": 5,
+      "value": {
+        "corrections": [],
+        "files": {},
+        "item": {
+          "meaning": "原族按次数排列的前 $M$ 个成员的线性包. 对 $M\\ge2$, 它等于 $\\Pi_{M+1}\\cap\\mathcal H_c^2$.",
+          "name": "$E_M$"
+        }
+      }
+    },
+    "sym-highBall": {
+      "revision": 5,
+      "value": {
+        "corrections": [],
+        "files": {},
+        "item": {
+          "meaning": "固定 $c,\\delta>0$ 时, $\\mathcal H_c^{2+\\delta}$ 的闭单位球. A13 与 A15 的证明中简写为 $K_\\delta$, 区别于算子 $K_c$.",
+          "name": "$\\mathcal K_\\delta$"
+        }
+      }
+    },
     "sym-modes": {
       "revision": 1,
       "value": {
@@ -2971,6 +3530,17 @@
         "item": {
           "meaning": "区间 $(0,L)$ 上 $-u''=\\lambda\\rho u$ 的两端 Dirichlet 特征值, 从 $j=1$ 递增编号. 第 $j$ 个模态有 $j-1$ 个内零点. 特征值是角频率的平方.",
           "name": "$\\lambda_j$"
+        }
+      }
+    },
+    "sym-supportSize": {
+      "revision": 5,
+      "value": {
+        "corrections": [],
+        "files": {},
+        "item": {
+          "meaning": "第 $j$ 个新基向量在原多项式族的唯一有限表示中非零系数的个数, 不是展开成单项式的项数.",
+          "name": "$\\kappa_j$"
         }
       }
     },
@@ -3050,6 +3620,84 @@
         }
       }
     },
+    "topic-cModel": {
+      "revision": 5,
+      "value": {
+        "corrections": [],
+        "files": {
+          "results/krein-approximation/model.md": "59b288db4e6898da9781c3b618310210361e4e6bb903995a1a77f4d05bad4e18"
+        },
+        "item": {
+          "claims": [
+            "A13",
+            "A13-Limit",
+            "A14",
+            "A14-Window",
+            "A15",
+            "A15-Threshold"
+          ],
+          "path": "results/krein-approximation/model.md",
+          "title": "第二左定空间的谱、宽度与原族坐标"
+        }
+      }
+    },
+    "topic-cRate": {
+      "revision": 5,
+      "value": {
+        "corrections": [],
+        "files": {
+          "results/krein-approximation/A13.md": "1880bfd9eb9eee5aa095e0a06cf0df15c0980666e3d88996695e6f47f9a6157a"
+        },
+        "item": {
+          "claims": [
+            "A13",
+            "A13-Limit"
+          ],
+          "obstacle": "临界以下, 截去频率约为根号 N 的模态会产生主阶误差, 第一缺项不够.",
+          "path": "results/krein-approximation/A13.md",
+          "revisit": "保留过渡频段, 比较缩放后的整段投影算子.",
+          "title": "隔项空间的整球误差与首项常数"
+        }
+      }
+    },
+    "topic-cSupport": {
+      "revision": 5,
+      "value": {
+        "corrections": [],
+        "files": {
+          "results/krein-approximation/A14.md": "1b0352c95e7ed3d6644e14070fe10a093037462408fff62e0fe9e71b97de3296"
+        },
+        "item": {
+          "claims": [
+            "A14",
+            "A14-Window"
+          ],
+          "obstacle": "同一基的子列构造不给出连续好列的长度, 单个中间系数泛函只保证一个见证列.",
+          "path": "results/krein-approximation/A14.md",
+          "revisit": "检验多个系数能否在一段内同时由少量列承载.",
+          "title": "保初段换基的支撑下界、子列构造与末段估计"
+        }
+      }
+    },
+    "topic-cZeros": {
+      "revision": 5,
+      "value": {
+        "corrections": [],
+        "files": {
+          "results/krein-approximation/A15.md": "ae321dbe8f04616e0f18456cf82dc186da30eb703329a4e88f1eef1a1c136c47"
+        },
+        "item": {
+          "claims": [
+            "A15",
+            "A15-Threshold"
+          ],
+          "obstacle": "紧性法先固定光滑逼近, 没有统一控制其导数, 临界网格的角间距又仅有微小余量.",
+          "path": "results/krein-approximation/A15.md",
+          "revisit": "在同一移动约束下取得对整球统一的光滑化误差和导数界.",
+          "title": "左半区间的等距取零与逼近分界"
+        }
+      }
+    },
     "topic-eRatios": {
       "revision": 2,
       "value": {
@@ -3108,11 +3756,11 @@
       }
     },
     "topic-zTexts": {
-      "revision": 3,
+      "revision": 5,
       "value": {
         "corrections": [],
         "files": {
-          "docs/manuscript-guide.md": "49488783d2cea6d2fed85a9868816ec36b6ce794e3849bb44eaa5b6d069bd4c0"
+          "docs/manuscript-guide.md": "a0d693a480679c63466e3e8b786a9e0292844041862c82b26e1553dbadcd37b5"
         },
         "item": {
           "claims": [
@@ -3125,9 +3773,96 @@
       }
     }
   },
-  "revision": 3,
+  "revision": 5,
   "schema": "mathdesk/research-v1",
   "sources": {
+    "KreinA13Lecture": {
+      "claims": [
+        "A13"
+      ],
+      "depends": [
+        "A13"
+      ],
+      "impact": "给出整球误差的三段估计及其低频证明.",
+      "locator": "§20.6.5, 引理 20.6、命题 20.2 (PDF 230–233)",
+      "path": "reports/krein-approximation-20261223/sources/A13.md",
+      "status": "used",
+      "title": "《Sturm–Liouville 谱理论与左定空间》 · 隔项保留的整球误差",
+      "url": "https://github.com/xsoc1/sl-spectral-theory-lecture-notes/blob/213bdb20bc5c2376efe8e2073871de113831bf21/chapters/20_higher_structure.tex#L576-L737",
+      "version": "2026-12-23 v1.0.1, 213bdb2"
+    },
+    "KreinA13Report": {
+      "claims": [
+        "A13-Limit"
+      ],
+      "depends": [
+        "A13-Limit"
+      ],
+      "impact": "在低频估计的基础上分出秩一主项, 计算两个首项常数.",
+      "locator": "§§2.3–2.4, 推论 1 与超临界式 (页 4–5)",
+      "path": "reports/krein-approximation-20261223/sources/A13.md",
+      "status": "used",
+      "title": "《三项定量结果的发表价值》 · 隔项保留的整球误差",
+      "version": "2026-12-23 未刊研究报告"
+    },
+    "KreinA14Lecture": {
+      "claims": [
+        "A14"
+      ],
+      "depends": [
+        "A14"
+      ],
+      "impact": "给出所有初段的支撑下界和同一组基上的无穷子列构造.",
+      "locator": "§20.7, 引理 20.7、定理 20.7–20.8 (PDF 233–237)",
+      "path": "reports/krein-approximation-20261223/sources/A14.md",
+      "status": "used",
+      "title": "《Sturm–Liouville 谱理论与左定空间》 · 保初段的稳定换基",
+      "url": "https://github.com/xsoc1/sl-spectral-theory-lecture-notes/blob/213bdb20bc5c2376efe8e2073871de113831bf21/chapters/20_higher_structure.tex#L739-L957",
+      "version": "2026-12-23 v1.0.1, 213bdb2"
+    },
+    "KreinA14Report": {
+      "claims": [
+        "A14-Window"
+      ],
+      "depends": [
+        "A14-Window"
+      ],
+      "impact": "用中间系数泛函在每个足够长的初段末尾定位一列, 排除最终逐项节省.",
+      "locator": "§3.3, 推论 2 (页 7)",
+      "path": "reports/krein-approximation-20261223/sources/A14.md",
+      "status": "used",
+      "title": "《三项定量结果的发表价值》 · 保初段的稳定换基",
+      "version": "2026-12-23 未刊研究报告"
+    },
+    "KreinA15Lecture": {
+      "claims": [
+        "A15"
+      ],
+      "depends": [
+        "A15"
+      ],
+      "impact": "给出左半区间采样的指数障碍, 只处理严格大于分界值的一侧.",
+      "locator": "§19.4.5, 定理 19.3, 习题 19.5 与解答 (PDF 212–216, 262)",
+      "path": "reports/krein-approximation-20261223/sources/A15.md",
+      "status": "used",
+      "title": "《Sturm–Liouville 谱理论与左定空间》 · 左半区间采样的密度分界",
+      "url": "https://github.com/xsoc1/sl-spectral-theory-lecture-notes/blob/213bdb20bc5c2376efe8e2073871de113831bf21/chapters/19_widths.tex#L364-L509",
+      "version": "2026-12-23 v1.0.1, 213bdb2"
+    },
+    "KreinA15Report": {
+      "claims": [
+        "A15-Threshold"
+      ],
+      "depends": [
+        "A15-Threshold"
+      ],
+      "impact": "以扰动的 Chebyshev 网格补齐收敛侧, 包含临界点.",
+      "locator": "§4.3, 推论 3 (页 9)",
+      "path": "reports/krein-approximation-20261223/sources/A15.md",
+      "status": "used",
+      "title": "《三项定量结果的发表价值》 · 左半区间采样的密度分界",
+      "version": "2026-12-23 未刊研究报告"
+    },
     "mahar": {
       "claims": [
         "B1",
@@ -3211,6 +3946,14 @@
       "meaning": "$p_0=1,\\ p_1=x$. 对 $m\\ge2$, $p_{2m}=x^{2m}-\\tfrac m{m-1}x^{2m-2}$, $p_{2m+1}=xp_{2m}$. 原族没有第 $2,3$ 项.",
       "name": "$p_j$"
     },
+    "fullSection": {
+      "meaning": "原族按次数排列的前 $M$ 个成员的线性包. 对 $M\\ge2$, 它等于 $\\Pi_{M+1}\\cap\\mathcal H_c^2$.",
+      "name": "$E_M$"
+    },
+    "highBall": {
+      "meaning": "固定 $c,\\delta>0$ 时, $\\mathcal H_c^{2+\\delta}$ 的闭单位球. A13 与 A15 的证明中简写为 $K_\\delta$, 区别于算子 $K_c$.",
+      "name": "$\\mathcal K_\\delta$"
+    },
     "modes": {
       "meaning": "取实特征函数, $\\int_0^1\\rho u_j^2=1$, $u_j'(0)>0$. 射击时另用 $u'(0)=1$ 来固定初值, 不要求同时满足质量归一化.",
       "name": "$u_j$"
@@ -3239,6 +3982,10 @@
       "meaning": "区间 $(0,L)$ 上 $-u''=\\lambda\\rho u$ 的两端 Dirichlet 特征值, 从 $j=1$ 递增编号. 第 $j$ 个模态有 $j-1$ 个内零点. 特征值是角频率的平方.",
       "name": "$\\lambda_j$"
     },
+    "supportSize": {
+      "meaning": "第 $j$ 个新基向量在原多项式族的唯一有限表示中非零系数的个数, 不是展开成单项式的项数.",
+      "name": "$\\kappa_j$"
+    },
     "switch": {
       "meaning": "$f_n=\\lambda_nu_n^2-\\lambda_{n+1}u_{n+1}^2$. 在极大密度处, 正号选 $R$, 负号选 $1$; 极小密度则相反.",
       "name": "$f_n$"
@@ -3248,7 +3995,7 @@
       "name": "$f^{(j)}(0)$"
     }
   },
-  "synced": "2026-12-21T02:42:54.997115+00:00",
+  "synced": "2026-12-23T09:14:01.750277+00:00",
   "topics": {
     "aDomain": {
       "claims": [
@@ -3276,6 +4023,48 @@
       ],
       "path": "docs/SL_integer_left_definite_riesz_systems.md",
       "title": "端点插值与积分 Legendre 基"
+    },
+    "cModel": {
+      "claims": [
+        "A13",
+        "A13-Limit",
+        "A14",
+        "A14-Window",
+        "A15",
+        "A15-Threshold"
+      ],
+      "path": "results/krein-approximation/model.md",
+      "title": "第二左定空间的谱、宽度与原族坐标"
+    },
+    "cRate": {
+      "claims": [
+        "A13",
+        "A13-Limit"
+      ],
+      "obstacle": "临界以下, 截去频率约为根号 N 的模态会产生主阶误差, 第一缺项不够.",
+      "path": "results/krein-approximation/A13.md",
+      "revisit": "保留过渡频段, 比较缩放后的整段投影算子.",
+      "title": "隔项空间的整球误差与首项常数"
+    },
+    "cSupport": {
+      "claims": [
+        "A14",
+        "A14-Window"
+      ],
+      "obstacle": "同一基的子列构造不给出连续好列的长度, 单个中间系数泛函只保证一个见证列.",
+      "path": "results/krein-approximation/A14.md",
+      "revisit": "检验多个系数能否在一段内同时由少量列承载.",
+      "title": "保初段换基的支撑下界、子列构造与末段估计"
+    },
+    "cZeros": {
+      "claims": [
+        "A15",
+        "A15-Threshold"
+      ],
+      "obstacle": "紧性法先固定光滑逼近, 没有统一控制其导数, 临界网格的角间距又仅有微小余量.",
+      "path": "results/krein-approximation/A15.md",
+      "revisit": "在同一移动约束下取得对整球统一的光滑化误差和导数界.",
+      "title": "左半区间的等距取零与逼近分界"
     },
     "dSteps": {
       "claims": [

@@ -1,0 +1,52 @@
+{
+  "attestation": {
+    "attested": true,
+    "packet_sha256": "d81a2a05cb4659a17ea19fd8e170ec8accfcf3595f68452f2caf91296629d732",
+    "reference": "MathDesk Review v1 / BVE 2026-12-23 / A13-r1 (native dispatch and completion retained by coordinator)",
+    "report_sha256": "7563cc3b9430231a20b5c0f374e8581ec43cf7daebe95c2ab92bda3da46ff9af",
+    "reviewer": "Codex.Hegel.A13-r1"
+  },
+  "citations": [
+    "KreinA13Lecture"
+  ],
+  "claim": "A13",
+  "coverage": "full",
+  "inputs": [
+    {
+      "locator": "§§1–3, 定理 1; (1)–(5)",
+      "path": "results/krein-approximation/A13.md",
+      "role": "proof",
+      "sha256": "1880bfd9eb9eee5aa095e0a06cf0df15c0980666e3d88996695e6f47f9a6157a"
+    },
+    {
+      "locator": "§§1–5, 特别是谱序与内区间估计",
+      "path": "results/krein-approximation/model.md",
+      "role": "proof",
+      "sha256": "59b288db4e6898da9781c3b618310210361e4e6bb903995a1a77f4d05bad4e18"
+    },
+    {
+      "locator": "讲义: §20.6.5, 引理 20.6、命题 20.2 (PDF 230–233)",
+      "path": "reports/krein-approximation-20261223/sources/A13.md",
+      "role": "source",
+      "sha256": "8b33aa5a1f3e1f16f93ade8f7022b46d3a7fd7bab7a2e01e3004f102064c9516"
+    }
+  ],
+  "proofs": {
+    "results/krein-approximation/A13.md": "1880bfd9eb9eee5aa095e0a06cf0df15c0980666e3d88996695e6f47f9a6157a",
+    "results/krein-approximation/model.md": "59b288db4e6898da9781c3b618310210361e4e6bb903995a1a77f4d05bad4e18"
+  },
+  "reason": "陈述核对：独立回读、claims.json、manifest.json、证明稿 A13.md 第 5–28 行及原件快照第 14–175 行（讲义 §20.6.5，引理 20.6、命题 20.2）一致。核对了复数底域、未归一化的 Lebesgue 测度、两端边界条件、固定 c>0 与 δ>0、目标球和误差所在的不同层、保留次数及维数、三段双边阶、精确宽度和比值极限。讲义末段的 λ_{2N+3} 是全谱序号，模型稿以 Λ 区别于频率下标，数值一致。\n共同模型（model.md §§1–3）：分部积分的边界型为 [f·conj(g′)−f′·conj(g)]。伴随域中的 g 由分布方程得到 g″∈L²，扣除二次原函数即为仿射函数，故有 H² 正则性；用仿射 f 独立指定两个端值，边界型消失恰给出 g 的两条原边界条件。能量为 ‖f′‖²−|Δf|²/2+c‖f‖²，因 |Δf|²≤2‖f′‖² 而下有界于 c‖f‖²。自伴性与严格正下界保证满射及有界逆；‖f″‖≤2‖K_cf‖，由原点积分余项控制非仿射部分，再以 L² 范数控制仿射系数，得到 H² 范数等价和 C¹ 控制，紧嵌入给出紧逆。反射保持定义域，正频偶、奇支分别满足 f′(1)=0 和 f′(1)=f(1)，频率依次为 kπ 和 μ_k∈(kπ,kπ+π/2)，tan μ_k=μ_k；零频单独给出二维仿射空间。正弦平方积分为 μ_k²/(1+μ_k²)，余弦为 1，振幅一致有界。紧自伴逆的谱定理保证完备性。φ_ω=e_ω/λ_ω 在第二层正交归一，高阶范数平方中的权为 λ_ω^δ。谱截断给出宽度上界，在前 m+1 个方向内取垂直于任意复 m 维空间的第二层单位向量并乘 Λ_{m+1}^{−δ/2} 给出反界。取 m=2N+2 即得所述宽度。另核对了多项式边界消去、不同首项次数、x² 与 x³ 上的边界泛函矩阵满秩，以及 f″ 的两个矩恰为 f′(1)−f′(−1) 和 f′(1)+f′(−1)−Δf，故原族初段的维数与零点积分坐标均成立。\n变换与距离（model.md §§4–5）：由 xp_j′−εp_j=(j−ε)x^{j−2}(x²−1) 得 T_εp_j=(j−ε)(j−3+ε)x^{j−4}，相应仿射项被消去。展开 T_1 后原点的 1/x 消失，内区间估计由分母下界和第二层范数等价得到。零初值时积分给出 v″=(x²−1)h+2x^{1−ε}∫₀ˣt^εh(t)dt，右端半区间范数≤3‖h‖；再积分得到反向估计。J_ε 在相应幂族上确为零初值右逆，偶幂稠密由 x² 换元得到，奇幂稠密由正交补乘 x 归约到偶幂；有界延拓后可在每个内区间验证右逆关系。这里不能假设 T_0 在整个第二层上取值于无权 L²，例如 f=(1−x²)^{5/2} 属于算子域，而 T_0f=5(1−2x²)/√(1−x²) 不属于 L²(0,1)。证明稿 (1) 明确要求变换可积，下界泛函只用内区间，避开了这一反例。幂距离公式中有理函数采用共轭系数，因内积第一变量线性，F(j)=(x^j,r)；分子在 S 上的零点及 −k−1 处留数 1 唯一确定乘积，F(k)=‖r‖²。k∈S 时距离为零，空集及复系数的缺项不等式也成立。\n低频一致估计（A13.md 第 47–125 行）：逐支展开得 h_d=−(d+1+ε)Σ_{l=1}^{m+1}2l u_{2l+ε}，d=2m+ε；全和由端点条件消失。交错项绝对值的相邻比为 ω²/[2l(2l+1+2ε)]，严格递减，故增长段倒读有限和、下降段改取尾和都给出上界 b_{m+1}。利用 (d+1+ε)(d+2−ε)=(d+1)(d+2) 和 ω²/λ_ω≤1 得 |h_d|≤Cω^d/d!，并保证固定频率下的绝对一致收敛。幂距离乘积中 j>d 的因子为 1−(2d+1)/(4j+d+ε+1)，求对数并积分比较得到 D_{d,N}^ε≤[2(d+1)/N]^{(2d+1)/4}；N≤d+1 或已保留时也成立。与阶乘下界合并，余下的次数因子可吸收入 C₁^d，故 (2) 的常数确实不随 d、ω、N 改变。固定 C₁b≤1/2 后，投影残量从次数 2+ε 起按几何级数求和，包括越过截断的同余项；用 J_ε 补齐仿射初值即得 (1)、(3)。\n整球上下界（第 127–182 行）：无限高频尾由谱权和第二层投影的压缩性控制为 (c+b²N)^{−δ/2}，低频用加权 Cauchy–Schwarz，不要求各投影残量正交，所得平方和为 O(N^{−5/2}Σ_{k≤b√N/π}k^{4−2δ})。独立计算 D_N=Γ(3/4)Γ(N−1/2)/[2√(5π)Γ(N+3/4)]，N=1 时为 2/(3√5)，渐近为 Γ(3/4)N^{−5/4}/(2√(5π))。半长区间缩放使二次幂残量乘 2^{−5/2}。F_N 对第二层一致有界且在 U_N 上消失。偶支 h₂=(3ω²−ω⁴/2)/(c+ω²)，其绝对值除以 ω² 至少为 (π²/2−3)/(π²+c)>0；N≥2 才同时消去常数与四次项，此后六次以上余项相对主项至多 C′(ω/√N)^4。先固定足够小的 b，即可在整个低频窗同时取得下界。对足够大的 N，取有限个高阶正交归一向量 ψ_k，以 conj(F_N(ψ_k)) 为系数并归一化，得到同一泛函的平方和下界，复数情形无相位损失。三段幂和分别与 N^{(5−2δ)/2}、log N、1 同阶，开平方后与上界匹配。宽度为 N^{−δ} 阶，三段比值均发散；δ=0 时整球与宽度误差均为 1，说明正光滑度限制必要。以上核验覆盖解析证明全链，未发现缺口。",
+  "references": {
+    "KreinA13Lecture": {
+      "locator": "§20.6.5, 引理 20.6、命题 20.2 (PDF 230–233)",
+      "path": "reports/krein-approximation-20261223/sources/A13.md",
+      "title": "《Sturm–Liouville 谱理论与左定空间》 · 隔项保留的整球误差 · 2026-12-23 v1.0.1, 213bdb2",
+      "url": "https://github.com/xsoc1/sl-spectral-theory-lecture-notes/blob/213bdb20bc5c2376efe8e2073871de113831bf21/chapters/20_higher_structure.tex#L576-L737",
+      "usage": "给出整球误差的三段估计及其低频证明."
+    }
+  },
+  "reviewer": "Codex.Hegel.A13-r1",
+  "schema": "mathdesk/natural-review-v1",
+  "statement": "固定 $c>0$. 在复 $L^2(-1,1;dx)$ 中取 $K_cf=-f''+cf$, 定义域为满足 $f'(1)=f'(-1)=(f(1)-f(-1))/2$ 的 $H^2(-1,1)$ 函数. 记 $\\mathcal H_c^s=D(K_c^{s/2})$, $\\|f\\|_{s,c}=\\|K_c^{s/2}f\\|_2$ ($s\\ge0$), $\\operatorname{dist}_{2,c}$ 为第二层的距离. 取 $p_0=1,p_1=x$, $p_{2m+\\epsilon}=x^{2m+\\epsilon}-\\frac m{m-1}x^{2m-2+\\epsilon}$ ($m\\ge2$ 为整数, $\\epsilon=0,1$). 对固定 $\\delta>0$, 令 $K_\\delta=\\{f\\in\\mathcal H_c^{2+\\delta}:\\|f\\|_{2+\\delta,c}\\le1\\}$. 对正整数 $N$, 记 $U_N=\\operatorname{span}\\{1,x,p_{4j},p_{4j+1}:1\\le j\\le N\\}$, $e_N(\\delta)=\\sup_{f\\in K_\\delta}\\operatorname{dist}_{2,c}(f,U_N)$.\n\n当 $N\\to\\infty$ 时,\n$$\ne_N(\\delta)\\asymp_{c,\\delta}\\begin{cases}\nN^{-\\delta/2},&0<\\delta<5/2,\\\\\nN^{-5/4}\\sqrt{\\log N},&\\delta=5/2,\\\\\nN^{-5/4},&\\delta>5/2.\n\\end{cases}\n$$\n相同维数 $2N+2$ 的 Kolmogorov 宽度为 $(c+(N+1)^2\\pi^2)^{-\\delta/2}$. 对每个固定的 $\\delta>0$, 两者之比趋于无穷.",
+  "verdict": "APPROVED"
+}

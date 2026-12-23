@@ -4,6 +4,8 @@
 
 三处容易混淆的结论: [有限跳点不保证常密度的渐近首项](../results/B2/steps.md); [单阱上界在第二对失效](../results/B2/single-well.md); [第十二谱隙的严格上界只排除旧表值](../results/revisions/Gap12.md). 个别算式的形式核验不代表整篇论证, 具体范围见[形式化说明](../formal/README.md).
 
+**另读: 定量逼近.** [A13–A15 的三份合并证明](../results/krein-approximation/README.md)分别讨论隔项保留、保初段换基和等距零点. 每份先列讲义的结果, 再列研究报告的加强结论. [原件与逐项复核](../reports/krein-approximation-20261223/README.md)另表, 不计入下列 42 稿.
+
 ## 稀疏多项式的闭包与替代基
 
 | 现用论证 | 版本与位置 | 复查 |

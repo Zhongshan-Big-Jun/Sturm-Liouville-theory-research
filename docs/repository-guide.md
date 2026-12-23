@@ -1,10 +1,10 @@
 # 目录, 文档与复现
 
-[中文首页](../README.md) | [English](../README_EN.md) | [问题地图](../problems/README.md) | [当前续接](../state/RESUME.md)
+[中文首页](../README.md) | [English](../README_EN.md) | [问题地图](../problems/map.md) | [当前续接](../state/README.md)
 
 ## 文档与目录职责
 
-首页负责介绍, [问题地图](../problems/README.md) 负责当前编号、证据和缺口. [旧研究图](../research_map.md) 与 [原证明导航](research-guide.md) 已被历史审查绑定, 按当时版本读取. [现用版本表](../reports/closure-20261215/README.md) 连接首次复审和修订文本, 优先于旧标签. [PROJECT](../PROJECT.md) 说明定位, [AGENTS](../AGENTS.md) 说明工作规则, [RESUME](../state/RESUME.md)/[current.json](../state/current.json) 承担人工/机器续接; [会话日志](../state/AGENTS_SESSION_LOG.md) 保存详细过程. [项目理解](PROJECT_UNDERSTANDING.md) 保留数学理解和人的批注, 不作另一份状态台账.
+首页负责介绍, [问题地图](../problems/map.md) 负责当前编号、证据和缺口. [旧研究图](../research_map.md) 与 [原证明导航](research-guide.md) 已被历史审查绑定, 按当时版本读取. [现用版本表](../reports/closure-20261215/README.md) 连接首次复审和修订文本, 覆盖先前 42 稿. [PROJECT](../PROJECT.md) 说明定位, [AGENTS](../AGENTS.md) 说明工作规则, [当前接续](../state/README.md)/[current.json](../state/current.json) 承担人工/机器续接; [会话日志](../state/updates-202612.md) 保存详细过程. [项目理解](PROJECT_UNDERSTANDING.md) 保留数学理解和人的批注, 不作另一份状态台账.
 
 | 位置 | 内容与使用者 |
 | --- | --- |
@@ -14,9 +14,9 @@
 | [blueprint](../blueprint/) | canonical 图, inventory, submissions, 审查和接收历史 |
 | [research/artifacts](../research/artifacts/), [research/runs](../research/runs/), [runs](../runs/) | 活动/冻结工件及不同布局时期的 run; 各路径可能被证据精确绑定 |
 | [scripts](../scripts/README.md), [misc](../misc/) | 数值诊断, 有理证书, 历史实现; 当前/退役用途见脚本导航 |
-| [results](../results/) | 按问题保存后继证明与反例; 原稿在 docs 留档 |
+| [results](../results/) | 按问题保存后继证明与反例; [A13–A15](../results/krein-approximation/README.md)由讲义与报告整理, 逐项对照[出处与审阅](../reports/krein-approximation-20261223/README.md) |
 | [formal](../formal/README.md) | 新 Lean 交付与旧符号检索; 在仓库根目录构建, 三个核验包位于 research/artifacts 下的 B2, Well, Corrections 日期目录 |
-| [lean-proof](../lean-proof/STATUS.md) | 历史工程与脚手架. 保留原路径供审查复现, 不从此处取当前批准 |
+| [lean-proof](../lean-proof/STATUS.md) | 历史工程与脚手架. 从[恢复步骤](../formal/legacy-portable/README.md)取原归档、缺失模块及配置, [逐日记录](../reports/legacy-20261223/README.md)说明历史范围 |
 | [papers](../papers/), [literature](../literature/), [research_cache](../research_cache/) | 来源及读取资料, 保留版本/许可/实际读取范围 |
 | [collaborator_min_direction_verification](../collaborator_min_direction_verification/) | 合作者最小方向结果的核验上下文 |
 | [state](../state/), [reports](../reports/), [docs/history](history/) | 续接/历史状态, 实际交付/失败记录, 未覆盖的原字节快照 |
@@ -63,4 +63,4 @@ Blueprint 读取与维护通过当前安装插件的 runtime/blueprintctl.py: �
 
 ## 历史入口
 
-[2026-09-09 整理报告](../reports/repository-cleanup-20260909/REPORT.md) 与 [旧清单](../reports/repository-cleanup-20260909/cleanup-manifest.json) 保留当时删除/保护记录. 2026-12-15 仅移除已归档且不受证据绑定的旧编译缓存, 见 [退役说明](../formal/README.md). [2026-10-08 维护记录](../state/AGENTS_SESSION_LOG.md#2026-10-08-仓库入口与续接整理) 和 [原字节快照清单](history/entry-snapshots-20261008.json) 保存当时范围, 引用/绑定检查和验证结果; [最早中文](history/README.pre-v2.zh.txt)/[英文](history/README.pre-v2.en.txt) 快照不覆盖. 历史未提交/未发布状态保持当时语境, 后续发布看 [RESUME](../state/RESUME.md).
+[2026-09-09 整理报告](../reports/repository-cleanup-20260909/REPORT.md) 与 [旧清单](../reports/repository-cleanup-20260909/cleanup-manifest.json) 保留当时删除/保护记录. 2026-12-15 仅移除已归档且不受证据绑定的旧编译缓存, 见 [退役说明](../formal/README.md). [2026-10-08 维护记录](../state/AGENTS_SESSION_LOG.md#2026-10-08-仓库入口与续接整理) 和 [原字节快照清单](history/entry-snapshots-20261008.json) 保存当时范围, 引用/绑定检查和验证结果; [最早中文](history/README.pre-v2.zh.txt)/[英文](history/README.pre-v2.en.txt) 快照不覆盖. 历史未提交/未发布状态保持当时语境, 后续发布看 [当前接续](../state/README.md).
